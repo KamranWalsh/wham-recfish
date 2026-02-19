@@ -99,11 +99,11 @@ fix_pars =  list(
   c(2:8), #8 rec disc 
   c(4:5), #9 comm land 
   c(3), #10 comm disc 
-  c(4:6), #11 rec land 
+  c(4:7), #11 rec land 
   c(3:8), #12 rec disc 
-  c(4:8), #13 comm land 
+  c(4:7), #13 comm land 
   c(3), #14 comm disc 
-  c(4:6), #15 rec land 
+  c(4:7), #15 rec land 
   c(3:7), #16 rec disc 
   
   #indices
