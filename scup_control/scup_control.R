@@ -8,6 +8,12 @@ library(wham) #make sure this is WHAM-growth or else some of the syntax below ne
 #read data 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
 
+asap3$dat$use_index_acomp
+
+asap3$dat$use_index_acomp <- c(1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0)
+
+asap3$dat$use_index <- c(1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0)
+
 #selectivity <- for NECWIN and FALL only
 selectivity1 <-list(model = list(
   #fleet
@@ -177,7 +183,7 @@ input_asap <- prepare_wham_input(asap3,
                                  #catchability = catchability, 
                                  recruit_model = 2,
                                  NAA_re = list(sigma="rec", cor="iid",
-                                               N1_model = 0
+                                               N1_model = 0 #age-specific-fe in later versions of WHAM 
                                  ), 
                                  age_comp = "multinomial" 
 ) 
