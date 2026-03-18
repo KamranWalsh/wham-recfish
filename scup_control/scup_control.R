@@ -8,8 +8,6 @@ library(wham) #make sure this is WHAM-growth or else some of the syntax below ne
 #read data 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
 
-asap3$dat$use_index_acomp
-
 asap3$dat$use_index_acomp <- c(1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0)
 
 asap3$dat$use_index <- c(1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0)
