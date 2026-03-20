@@ -75,6 +75,102 @@ re = list(
 )
 )
 
+#try this to test 
+selectivity1 <-list(model = list(
+  #fleet
+  "age-specific","age-specific","age-specific","age-specific",
+  "age-specific","age-specific","age-specific","age-specific",
+  "age-specific","age-specific","age-specific","age-specific",
+  "age-specific","age-specific","age-specific","age-specific",
+  
+  #index
+  "age-specific","decreasing-logistic"#,"age-specific","age-specific",
+  #"age-specific","age-specific","age-specific","age-specific",
+  #"age-specific","age-specific","age-specific","age-specific"
+),
+fix_pars =  list(
+  #fleets
+  
+  #blocks 
+  c(4:6), #1 comm land 
+  c(4:6), #2 comm land 
+  c(3),   #3 comm disc 
+  c(3:8), #4 comm disc 
+  c(4:8), #5 rec land 
+  c(4:7), #6 rec land 
+  c(2),   #7 rec disc 
+  c(2:8), #8 rec disc 
+  c(4:6), #9 comm land 
+  c(3),   #10 comm disc 
+  c(4:7), #11 rec land 
+  c(3:8), #12 rec disc 
+  c(4:6), #13 comm land 
+  c(3),   #14 comm disc 
+  c(4:6), #15 rec land 
+  c(3:7), #16 rec disc 
+  
+  #indices <- from ASAP except for NECFAL being decreasing logistic 
+  c(1:2,4:8),         #NECWIN
+  NULL #c(1,6:8)#,           #NECFAL
+  #c(1:4),            #CTDEEP spr
+  #c(1,6:8),          #CTDEEP fal
+  #c(1,4:8),          #NYDEC
+  #c(1:8),            #MAFAL
+  #c(1:8),            #NJKG
+  #c(2:8),            #URIGSO
+  #c(1:8),            #VIMSYOY
+  #c(1:2,4:8),        #NEAMAP spr
+  #c(1,4:8),          #NEAMAP fal
+  #c(1,3:4)           #RIcoop
+  
+),
+re = list(
+  #fleets
+  "none", "none", "none", "none",
+  "none", "none", "none", "none",
+  "none", "none", "none", "none",
+  "none", "none", "none", "none",
+  
+  #indices
+  "none", "none"#,"none", "none",
+  #"none", "none","none", "none",
+  #"none", "none","none", "none"
+),
+initial_pars = list(
+  #fleets
+  c(0.05,0.2,0.5,1,1,1,1,1),         #1 comm land 
+  c(0.05,0.2,0.5,1,1,1,1,1),         #2 comm land 
+  c(0.25,0.5,1,0.1,0.1,0.1,0.1,0.1), #3 comm disc 
+  c(0.25,0.5,1,0.1,0.1,0.1,0.1,0.1), #4 comm disc 
+  c(0.05,0.2,0.5,1,1,1,1,1),         #5 rec land 
+  c(0.05,0.2,0.5,1,1,1,1,1),         #6 rec land 
+  c(0.5,1,0.5,0.1,0.1,0.1,0.1,0.1),  #7 rec disc 
+  c(0.5,1,0.5,0.1,0.1,0.1,0.1,0.1),  #8 rec disc 
+  c(0.05,0.2,0.5,1,1,1,1,1),         #9 comm land 
+  c(0.25,0.5,1,0.1,0.1,0.1,0.1,0.1), #10 comm disc 
+  c(0.05,0.2,0.5,1,1,1,1,1),         #11 rec land 
+  c(0.5,1,1,0.5,0.1,0.1,0.1,0.1),    #12 rec disc 
+  c(0.05,0.2,0.5,1,1,1,1,1),         #13 comm land 
+  c(0.25,0.5,1,0.1,0.1,0.1,0.1,0.1), #14 comm disc 
+  c(0.05,0.2,0.5,1,1,1,1,1),         #15 rec land 
+  c(0.5,1,1,0.5,0.1,0.1,0.1,0.1),    #16 rec disc 
+  
+  #indices
+  c(0,1,1,0.1,0.1,0.1,0.1,0.1), #1 NECWIN
+  c(2,0.3)#, #3 NECFAL
+  #c(0,1,1,1,1,1,1,1), #4 CTDEEP spr
+  #c(1,1,1,1,1,0.03,0.03,0.03), #5 CTDEEP fal
+  #c(1,1,1,0,0,0,0,0), #6 NYDEC
+  #c(1,1,1,0,0,0,0,0), #8 MAFAL
+  #c(1,1,1,0,0,0,0,0), #11 NJKG
+  #c(1,1,1,0,0,0,0,0), #12 URIGSO
+  #c(1,0,0,0,0,0,0,0), #14 VIMSYOY
+  #c(0,1,1,0,0,0,0,0), #15 NEAMAP spr
+  #c(1,1,1,0,0,0,0,0), #16 NEAMAP fal
+  #c(0.01,0.5,1,1,1,1,1,1) #17 RIcoop
+)
+)
+
 #selectivity <- this configuration for all surveys converges when initial pars for older ages in landing blocks are lowered; for rec+1 the last comm land and rec land sel blocks need to be fixed at 4:8 
 selectivity1 <-list(model = list(
   #fleet

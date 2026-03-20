@@ -3,7 +3,7 @@
 #still need to track down exactly where the tiny deviations in some assessment quantities between this method and reading in the ASAP file are coming from 
 
 library(readxl)
-library(wham)
+library(wham) #growth branch, otherwise some syntax below would need to be edited
 library(ggplot2)
 library(dplyr)
 library(readr) 
@@ -15,7 +15,7 @@ library(purrr)
 #asap for things we need from it 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
 
-input_asap <- prepare_wham_input(asap3) 
+#input_asap <- prepare_wham_input(asap3) 
 
 ###### form recreational length comps #####
 
@@ -607,6 +607,7 @@ input_data$use_indices[original_missing] <- 0 #substitute all gaps with 0s
 #CTFAL has year where there is CV but no data; ASAP just turns that year off; hard code for now to turn that CTFAL year into 0
 input_data$use_indices[,4][27] <- 0
 input_data$index_Neff = matrix(indices_agecomp_bound$index_neff, ncol = input_data$n_indices, nrow = n_years)
+input_data$index_Neff[input_data$index_Neff == 0] = -999 #this seems interchangeable
 
 #not sure if this is right but going with it for now; check prepare_wham_input from ASAP read-in to see what it does with this <- turns to 0s?
 indices_agecomp_bound2 <- indices_agecomp_bound %>%
@@ -662,7 +663,7 @@ input_data$selblock_pointer_indices = input_asap$data$selblock_pointer_indices
 
 #other things
 input_data$fracyr_SSB <- input_asap$data$fracyr_SSB 
-input_data$Fbar_ages = 1:8
+#input_data$Fbar_ages = 1:8
 input_data$bias_correct_process = 1 # do process bias correction, 0 = no, 1 = yes
 input_data$bias_correct_observation = 1
 
@@ -678,7 +679,7 @@ input_data$N1_ini <- asap3$dat$N1_ini
 #temporary workaround to toggle indices on and off until I figure out how to make use_indices from the manual data entry work for entire indices like it does when reading in ASAP file: 
 
 #switch
-ReducedIndex = "No"
+ReducedIndex = "Yes"
 
 if(ReducedIndex == "Yes"){
   input_data$use_index_paa <- input_data$use_index_paa[,1:2] #pull the index columns that you want 
@@ -696,11 +697,12 @@ if(ReducedIndex == "Yes"){
   input_data$q <- input_data$q[1:2]
 }
 
-#after prepare_wham_input (not sure where else to specify this)
+### after prepare_wham_input (not sure where else to specify this) ###
 
-#assuming the input file was called input1
+#assuming the prepare_wham_input file was called input1
 input1$par$mean_rec_pars <- input_asap$par$mean_rec_pars
 input1$par$log_F1 <- input_asap$par$log_F1
+input1$data$Fbar_ages <- 5
 
-#run model 
+### run model ###
 

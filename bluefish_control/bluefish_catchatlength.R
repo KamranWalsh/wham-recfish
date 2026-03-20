@@ -86,18 +86,22 @@ reclen_ab1 <- reclen %>%
     fill = list(LENGTH_FREQ = 0)
   )
 
-#calculate catch-at-length of recreational landings 
+#plot pooled length frequencies
+reclen_ab1_plot <- reclen_ab1 %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+plot(reclen_ab1_plot$proportion ~ reclen_ab1_plot$LENGTH, type = "h", lwd = 2) 
+#looks the same as Wood 2022a WP and assessment report plots
+
+#calculate catch-at-length of recreational landings <- not necessary if ab1s are already expanded
 recland_catchatlength <- reclen_ab1 %>%
   left_join(recland_year_num, by = c("YEAR")) %>%
   group_by(YEAR) %>% # add dataframe
   mutate(p = LENGTH_FREQ/sum(LENGTH_FREQ)) %>% #calculate proportion at length for each year
   ungroup() %>%
   mutate(catchatlength_land = p * TOTAL_NUM_LAND)
-
-recland_catchatlength_test <- recland_catchatlength %>% filter(YEAR == 1985)
-plot(recland_catchatlength_test$catchatlength_land ~ recland_catchatlength_test$LENGTH, type = "h", lwd = 2)
-#this looks about the same as the Wood 2022a WP plots
-#however, when I add everything together it looks different 
 
 #calculate aggregate biomass of recreational landings from catch-at-length
 recland_year_aggregate_ab1 <- recland_catchatlength %>%
@@ -108,6 +112,7 @@ recland_year_aggregate_ab1 <- recland_catchatlength %>%
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_LAND = sum(recland_biomass_kg, na.rm = TRUE),
             TOTAL_MT_LAND = sum(recland_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
+#not the same as in assessment report but L-W relationship in this example is different 
 
 ######## recreational discards #########
 
@@ -133,6 +138,15 @@ reclen_b2 <- reclen %>%
     fill = list(LENGTH_FREQ = 0)
   )
 
+#plot pooled length frequencies
+reclen_b2_plot <- reclen_b2 %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+plot(reclen_b2_plot$proportion ~ reclen_b2_plot$LENGTH, type = "h", lwd = 2) 
+#looks the same as Wood 2022a WP and assessment report plots
+
 #calculate catch-at-length using b2 length frequencies 
 recdisc_catchatlength_b2 <- reclen_b2 %>%
   filter(YEAR >= 1985) %>% #don't need anything less than that
@@ -141,9 +155,6 @@ recdisc_catchatlength_b2 <- reclen_b2 %>%
   mutate(p = LENGTH_FREQ/sum(LENGTH_FREQ)) %>% #calculate proportion at length for each year
   ungroup() %>%
   mutate(catchatlength_discard = p * recdisc_dead) #scale proportions by total catch in numbers
-
-recdisc_catchatlength_b2_test <- recdisc_catchatlength_b2 #%>% filter(YEAR == 1985)
-plot(recdisc_catchatlength_b2_test$catchatlength_discard ~ recdisc_catchatlength_b2_test$LENGTH, type = "h", lwd = 2)
 
 # calculate aggregate biomass of discards using L-W and b2 length frequencies 
 recdisc_biomass_b2 <- recdisc_catchatlength_b2 %>%
@@ -309,11 +320,10 @@ comcatch_biomass <- comcatchatlength %>%
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_CATCH = sum(comcatch_biomass_kg, na.rm = TRUE),
             TOTAL_MT_CATCH = sum(comcatch_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
+
 #this appears to be adding up properly
 
 ############### PUTTING STRATIFICATION INTO THE CATCH-AT-LENGTH CALCULATIONS ###############
-
-#stick with recreational to start until commercial methodology is solidified 
 
 ######## recreational landings #########
 
@@ -348,6 +358,42 @@ reclen_ab1_strat <- reclen %>%
   fill(HALF, REGION, .direction = "downup") %>%
   ungroup()
 
+#make figures from WP and assessment report 
+
+#pooled
+reclen_ab1_strat_plot <- reclen_ab1_strat %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+plot(reclen_ab1_strat_plot$TOTALLENGTHBIN~reclen_ab1_strat_plot$LENGTH, type = "h", lwd = 2)
+
+#by region and season 
+north1 <- reclen_ab1_strat %>% filter(REGION == "NORTH", HALF == 1) %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+north2 <- reclen_ab1_strat %>% filter(REGION == "NORTH", HALF == 2) %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+south1 <- reclen_ab1_strat %>% filter(REGION == "SOUTH", HALF == 1) %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+south2 <- reclen_ab1_strat %>% filter(REGION == "SOUTH", HALF == 2) %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+plot(north1$proportion ~ north1$LENGTH, type = "h", lwd = 2)
+plot(north2$proportion ~ north2$LENGTH, type = "h", lwd = 2)
+plot(south1$proportion ~ south1$LENGTH, type = "h", lwd = 2)
+plot(south2$proportion ~ south2$LENGTH, type = "h", lwd = 2)
+
 #calculate catch-at-length of recreational landings using region-season length frequencies
 recland_catchatlength_strat <- reclen_ab1_strat %>%
   mutate(HALF = as.character(HALF)) %>%
@@ -357,8 +403,7 @@ recland_catchatlength_strat <- reclen_ab1_strat %>%
   ungroup() %>%
   mutate(catchatlength_land = p * TOTAL_NUM_LAND)
 
-recland_catchatlength_strat_test <- recland_catchatlength_strat %>% filter(YEAR == 1985)
-plot(recland_catchatlength_strat$ ~ recland_catchatlength_strat$LENGTH, type = "h", lwd = 2)
+sum(recland_catchatlength_strat$catchatlength_land)
 
 #calculate aggregate biomass of recreational landings from catch-at-length and seasonal L-W parameters
 recland_year_aggregate_ab1_strat <- recland_catchatlength_strat %>%
@@ -369,50 +414,103 @@ recland_year_aggregate_ab1_strat <- recland_catchatlength_strat %>%
   summarise(TOTAL_KGS_LAND = sum(recland_biomass_kg, na.rm = TRUE),
             TOTAL_MT_LAND = sum(recland_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
 
-##### stratify only by season 
+######## recreational discards #########
 
-#stratify data 
-recland_num_strat_season <- recland_num %>%
-  mutate(HALF_clean = str_squish(Wave),
+##### stratify by region and season 
+
+#stratify the data 
+recdisc_num_strat <- recdisc_num %>%
+  mutate(STATE_clean = str_squish(State),  
+         HALF_clean = str_squish(Wave),
+         REGION = ifelse(STATE_clean %in% c("MAINE", "NEW HAMPSHIRE", "MASSACHUSETTS", "RHODE ISLAND",
+                                            "CONNECTICUT", "NEW YORK", "NEW JERSEY", "DELAWARE", 
+                                            "MARYLAND", "VIRGINIA"),"NORTH","SOUTH"),
          HALF = ifelse(HALF_clean %in% c("JANUARY/FEBRUARY", "MARCH/APRIL", "MAY/JUNE"),"1","2")) %>%
-  group_by(Year, HALF) %>%
-  summarise(TOTAL_NUM_LAND = sum(`Total Harvest (A+B1)`, na.rm = TRUE)) %>%
+  group_by(Year, REGION, HALF) %>%
+  summarise(TOTAL_NUM_DISC_B2 = sum(`Released Alive (B2)`, na.rm = TRUE),
+            TOTAL_NUM_DISC = TOTAL_NUM_DISC_B2*0.094) %>%
   rename(YEAR = Year)
 
-#get ab1 length frequencies stratified by season 
-reclen_ab1_strat_season <- reclen %>%
-  filter(DISPOSITION == "HARVEST") %>%
-  group_by(YEAR, LENGTH, HALF) %>% 
+#calculate discards at length 
+
+#get b2 length frequencies stratified by region and season 
+reclen_b2_strat <- reclen %>%
+  filter(DISPOSITION == "RELEASE") %>%
+  group_by(YEAR, LENGTH, HALF, REGION) %>% 
   summarise(LENGTH_FREQ = sum(NUMBER), .groups = "drop") %>%
   complete(
     YEAR,
     HALF,
+    REGION,
     LENGTH = minlengthbin:maxlengthbin,
     fill = list(LENGTH_FREQ = 0)
   ) %>%
   group_by(YEAR) %>%
-  fill(HALF,.direction = "downup") %>%
+  fill(HALF, REGION, .direction = "downup") %>%
   ungroup()
 
-#calculate catch-at-length of recreational landings using season length frequencies
-recland_catchatlength_strat_season <- reclen_ab1_strat_season %>%
-  mutate(HALF = as.character(HALF)) %>%
-  left_join(recland_num_strat_season, by = c("YEAR", "HALF")) %>% # add dataframe
-  group_by(YEAR, HALF) %>% 
-  mutate(p = LENGTH_FREQ/sum(LENGTH_FREQ)) %>% #calculate proportion at length for each year
-  ungroup() %>%
-  mutate(catchatlength_land = p * TOTAL_NUM_LAND)
-  
-recland_catchatlength_strat_season_test <- recland_catchatlength_strat_season %>% filter(YEAR == 1985)
-plot(recland_catchatlength_strat_season$p ~ recland_catchatlength_strat_season$LENGTH, type = "h", lwd = 2)
+#make figures from WP and assessment report 
 
-#calculate aggregate biomass of recreational landings from catch-at-length and seasonal L-W parameters
-recland_year_aggregate_ab1_strat_season <- recland_catchatlength_strat_season %>%
+#pooled
+reclen_b2_strat_plot <- reclen_b2_strat %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+plot(reclen_b2_strat_plot$TOTALLENGTHBIN~reclen_b2_strat_plot$LENGTH, type = "h", lwd = 2)
+
+#by region and season 
+north1 <- reclen_b2_strat %>% filter(REGION == "NORTH", HALF == 1) %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+north2 <- reclen_b2_strat %>% filter(REGION == "NORTH", HALF == 2) %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+south1 <- reclen_b2_strat %>% filter(REGION == "SOUTH", HALF == 1) %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+south2 <- reclen_b2_strat %>% filter(REGION == "SOUTH", HALF == 2) %>%
+  group_by(LENGTH) %>%
+  summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+
+plot(north1$proportion ~ north1$LENGTH, type = "h", lwd = 2)
+plot(north2$proportion ~ north2$LENGTH, type = "h", lwd = 2)
+plot(south1$proportion ~ south1$LENGTH, type = "h", lwd = 2)
+plot(south2$proportion ~ south2$LENGTH, type = "h", lwd = 2)
+
+#calculate catch-at-length of recreational discards using region-season length frequencies
+recdisc_catchatlength_strat <- reclen_b2_strat %>%
+  filter(YEAR >= 1985) %>% #don't need anything less than that
+  mutate(HALF = as.character(HALF)) %>%
+  left_join(recdisc_num_strat, by = c("YEAR", "REGION", "HALF")) %>% # add dataframe
+  group_by(YEAR, REGION, HALF) %>% 
+  mutate(p = LENGTH_FREQ/sum(LENGTH_FREQ)) %>% #calculate proportion at length for each year
+  replace(is.na(.), 0) %>% #maybe this needs to be moved up so we don't have NAs
+  ungroup() %>%
+  mutate(catchatlength_disc = p * TOTAL_NUM_DISC) %>%
+  group_by(YEAR) %>%
+  summarise(totaldiscards = sum(catchatlength_disc))
+
+#calculate aggregate biomass of recreational discards from catch-at-length and seasonal L-W parameters
+recdisc_year_aggregate_b2_strat <- recdisc_catchatlength_strat %>%
   left_join(LW_bound, by = "HALF") %>% #join data frame
   mutate(w_mean = a * (LENGTH^b)) %>% #convert each length bin to mean weight 
-  mutate(recland_biomass_kg = catchatlength_land * w_mean) %>% # convert catch in numbers to catch in weight (kg)
+  mutate(recdisc_biomass_kg = catchatlength_disc * w_mean) %>% # convert catch in numbers to catch in weight (kg)
   group_by(YEAR) %>%
-  summarise(TOTAL_KGS_LAND = sum(recland_biomass_kg, na.rm = TRUE),
-            TOTAL_MT_LAND = sum(recland_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
+  summarise(TOTAL_KGS_DISC = sum(recdisc_biomass_kg, na.rm = TRUE),
+            TOTAL_MT_DISC = sum(recdisc_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
 
+## total recreational catch 
+
+reccatch_biomass_strat <- recdisc_year_aggregate_b2_strat %>% 
+  left_join(recland_year_aggregate_ab1_strat, by = "YEAR") %>%
+  mutate(TOTAL_KGS_CATCH = TOTAL_KGS_DISC+TOTAL_KGS_LAND,
+         TOTAL_MT_CATCH = TOTAL_MT_DISC+TOTAL_MT_LAND)
 
