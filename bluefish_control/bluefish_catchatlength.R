@@ -395,7 +395,7 @@ plot(north2$proportion ~ north2$LENGTH, type = "h", lwd = 2)
 plot(south1$proportion ~ south1$LENGTH, type = "h", lwd = 2)
 plot(south2$proportion ~ south2$LENGTH, type = "h", lwd = 2)
 
-#calculate catch-at-length of recreational landings using region-season length frequencies
+#calculate catch-at-length of recreational landings using region-season length frequencies <- not necessary if ab1s are already expanded
 recland_catchatlength_strat <- reclen_ab1_strat %>%
   mutate(HALF = as.character(HALF)) %>%
   left_join(recland_num_strat, by = c("YEAR", "REGION", "HALF")) %>% # add dataframe
@@ -414,7 +414,7 @@ recland_year_aggregate_ab1_strat <- recland_catchatlength_strat %>%
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_LAND = sum(recland_biomass_kg, na.rm = TRUE),
             TOTAL_MT_LAND = sum(recland_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
-View(recland_year_aggregate_ab1_strat)
+#View(recland_year_aggregate_ab1_strat)
 
 ######## recreational discards #########
 
@@ -571,6 +571,6 @@ reccatch_biomass_strat <- recdisc_year_aggregate_b2_strat %>%
   left_join(recland_year_aggregate_ab1_strat, by = "YEAR") %>%
   mutate(TOTAL_KGS_CATCH = TOTAL_KGS_DISC+TOTAL_KGS_LAND,
          TOTAL_MT_CATCH = TOTAL_MT_DISC+TOTAL_MT_LAND)
-View(reccatch_biomass_strat)
+#View(reccatch_biomass_strat)
 
 #this actually seems like the closest so far

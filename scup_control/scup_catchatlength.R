@@ -1,6 +1,6 @@
 
 #code for forming matrices and input data for scup WHAM-growth using expanded length frequencies 
-#still need to track down exactly where the tiny deviations in some assessment quantities between this method and reading in the ASAP file are coming from 
+#still need to track down exactly where the tiny deviations in some assessment quantities between this method and reading in the ASAP file are coming from <- seemed like some were coming from length bin definitions even in age-structured models
 
 library(readxl)
 library(wham) #growth branch, otherwise some syntax below would need to be edited

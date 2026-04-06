@@ -1,0 +1,662 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{caption,graphics}
+\usepackage{makecell}
+\usepackage{lscape}
+\renewcommand\figurename{Fig.}
+\captionsetup{labelsep=period, singlelinecheck=false}
+\newcommand{\changesize}[1]{\fontsize{#1pt}{#1pt}\selectfont}
+\renewcommand{\arraystretch}{1.5}
+\renewcommand\theadfont{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={WHAM figures and tables},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{WHAM figures and tables}
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+\maketitle
+
+\subsection{WHAM Tables}\label{wham-tables}
+
+\begin{verbatim}
+                                  Estimate   Std. Error 95\\% CI lower 95\\% CI upper
+\end{verbatim}
+
+stock 1 Mean Recruitment 1.114448e+05 1.695272e+04 8.271366e+04
+1.501560e+05 stock 1 NAA \(\\sigma\) (age 1) 4.895826e-01 7.502637e-02
+3.625627e-01 6.611026e-01 stock 1 NAA \(\\sigma\) (ages 2-8+)
+3.951825e-01 3.555484e-02 3.312947e-01 4.713906e-01 NECWIN fully
+selected q 5.701279e-04 1.221436e-04 3.746380e-04 8.676263e-04 NECSPR
+fully selected q 1.117799e-04 1.974517e-05 7.906875e-05 1.580239e-04
+NECFAL fully selected q 5.681181e-04 9.073926e-05 4.154183e-04
+7.769476e-04 Estimate Std. Error 95\textbackslash\% CI lower stock 1
+Mean Recruitment \(111444.845\) \(16952.725\) \(82713.659\) stock 1 NAA
+\(\\sigma\) (age 1) \(0.490\) \(0.075\) \(0.363\) stock 1 NAA
+\(\\sigma\) (ages 2-8+) \(0.395\) \(0.036\) \(0.331\) NECWIN fully
+selected q \(5.701\\times 10^{-4}\) \(1.221\\times 10^{-4}\)
+\(3.746\\times 10^{-4}\) NECSPR fully selected q
+\(1.118\\times 10^{-4}\) \(1.974\\times 10^{-5}\)
+\(7.907\\times 10^{-5}\) NECFAL fully selected q
+\(5.681\\times 10^{-4}\) \(9.074\\times 10^{-5}\)
+\(4.154\\times 10^{-4}\) 95\textbackslash\% CI upper stock 1 Mean
+Recruitment \(150156.017\) stock 1 NAA \(\\sigma\) (age 1) \(0.661\)
+stock 1 NAA \(\\sigma\) (ages 2-8+) \(0.471\) NECWIN fully selected q
+\(8.676\\times 10^{-4}\) NECSPR fully selected q
+\(1.580\\times 10^{-4}\) NECFAL fully selected q
+\(7.769\\times 10^{-4}\)
+
+\begin{landscape}
+\begin{longtable}[t]{lrrrr}
+\caption{\label{tab:par-table}Parameter estimates, standard errors, and confidence intervals. Rounded to 3 decimal places.}\\
+\toprule
+  & Estimate & Std. Error & 95\% CI lower & 95\% CI upper\\
+\midrule
+\endfirsthead
+\caption[]{Parameter estimates, standard errors, and confidence intervals. Rounded to 3 decimal places. \textit{(continued)}}\\
+\toprule
+  & Estimate & Std. Error & 95\% CI lower & 95\% CI upper\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\endlastfoot
+stock 1 Mean Recruitment & $111444.845$ & $16952.725$ & $82713.659$ & $150156.017$\\
+stock 1 NAA $\sigma$ (age 1) & $0.490$ & $0.075$ & $0.363$ & $0.661$\\
+stock 1 NAA $\sigma$ (ages 2-8+) & $0.395$ & $0.036$ & $0.331$ & $0.471$\\
+NECWIN fully selected q & $5.701\times 10^{-4}$ & $1.221\times 10^{-4}$ & $3.746\times 10^{-4}$ & $8.676\times 10^{-4}$\\
+NECSPR fully selected q & $1.118\times 10^{-4}$ & $1.974\times 10^{-5}$ & $7.907\times 10^{-5}$ & $1.580\times 10^{-4}$\\
+\addlinespace
+NECFAL fully selected q & $5.681\times 10^{-4}$ & $9.074\times 10^{-5}$ & $4.154\times 10^{-4}$ & $7.769\times 10^{-4}$\\
+URIGSO fully selected q & $0.001$ & $1.877\times 10^{-4}$ & $9.192\times 10^{-4}$ & $0.002$\\
+NEAMAP Spring fully selected q & $1.448\times 10^{-4}$ & $3.274\times 10^{-5}$ & $9.297\times 10^{-5}$ & $2.255\times 10^{-4}$\\
+NEAMAP Fall fully selected q & $7.428\times 10^{-5}$ & $1.399\times 10^{-5}$ & $5.136\times 10^{-5}$ & $1.074\times 10^{-4}$\\
+COMLAND $a_{50}$ (Block 1) & $3.157$ & $0.039$ & $3.081$ & $3.234$\\
+\addlinespace
+COMLAND 1/slope (increasing) (Block 1) & $0.269$ & $0.012$ & $0.246$ & $0.295$\\
+COMDISC Selectivity for age 1 (Block 2) & $0.144$ & $0.030$ & $0.094$ & $0.214$\\
+COMDISC Selectivity for age 2 (Block 2) & $0.326$ & $0.057$ & $0.226$ & $0.446$\\
+COMDISC Selectivity for age 3 (Block 2) & $1.000$ & -- & -- & --\\
+COMDISC Selectivity for age 4 (Block 2) & $0.407$ & $0.127$ & $0.197$ & $0.658$\\
+\addlinespace
+COMDISC Selectivity for age 5 (Block 2) & $0.025$ & $0.051$ & $4.624\times 10^{-4}$ & $0.593$\\
+COMDISC Selectivity for age 6 (Block 2) & $0.020$ & $0.070$ & $1.869\times 10^{-5}$ & $0.957$\\
+COMDISC Selectivity for age 7 (Block 2) & $0.084$ & $0.227$ & $2.832\times 10^{-4}$ & $0.967$\\
+COMDISC Selectivity for age 8+ (Block 2) & $0.000$ & -- & -- & --\\
+COMDISC Selectivity for age 1 (Block 3) & $0.042$ & $0.014$ & $0.022$ & $0.079$\\
+\addlinespace
+COMDISC Selectivity for age 2 (Block 3) & $0.333$ & $0.068$ & $0.214$ & $0.476$\\
+COMDISC Selectivity for age 3 (Block 3) & $1.000$ & -- & -- & --\\
+COMDISC Selectivity for age 4 (Block 3) & $0.324$ & $0.094$ & $0.171$ & $0.525$\\
+COMDISC Selectivity for age 5 (Block 3) & $0.190$ & $0.089$ & $0.071$ & $0.420$\\
+COMDISC Selectivity for age 6 (Block 3) & $0.132$ & $0.100$ & $0.027$ & $0.457$\\
+\addlinespace
+COMDISC Selectivity for age 7 (Block 3) & $0.101$ & $0.149$ & $0.004$ & $0.737$\\
+COMDISC Selectivity for age 8+ (Block 3) & $0.100$ & -- & -- & --\\
+RECLAND Mean $a_{50}$ (Block 4) & $3.030$ & $0.091$ & $2.853$ & $3.212$\\
+RECLAND Mean 1/slope (increasing) (Block 4) & $0.334$ & $0.024$ & $0.290$ & $0.385$\\
+RECDISC Selectivity for age 1 (Block 5) & $0.113$ & $0.038$ & $0.057$ & $0.212$\\
+\addlinespace
+RECDISC Selectivity for age 2 (Block 5) & $1.000$ & -- & -- & --\\
+RECDISC Selectivity for age 3 (Block 5) & $0.174$ & $0.083$ & $0.063$ & $0.396$\\
+RECDISC Selectivity for age 4 (Block 5) & $0.000$ & -- & -- & --\\
+RECDISC Selectivity for age 5 (Block 5) & $0.000$ & -- & -- & --\\
+RECDISC Selectivity for age 6 (Block 5) & $0.000$ & -- & -- & --\\
+\addlinespace
+RECDISC Selectivity for age 7 (Block 5) & $0.000$ & -- & -- & --\\
+RECDISC Selectivity for age 8+ (Block 5) & $0.000$ & -- & -- & --\\
+RECDISC Selectivity for age 1 (Block 6) & $0.001$ & $0.004$ & $6.012\times 10^{-6}$ & $0.215$\\
+RECDISC Selectivity for age 2 (Block 6) & $0.060$ & $0.032$ & $0.020$ & $0.164$\\
+RECDISC Selectivity for age 3 (Block 6) & $0.500$ & -- & -- & --\\
+\addlinespace
+RECDISC Selectivity for age 4 (Block 6) & $0.369$ & $0.162$ & $0.130$ & $0.695$\\
+RECDISC Selectivity for age 5 (Block 6) & $0.108$ & $0.092$ & $0.018$ & $0.440$\\
+RECDISC Selectivity for age 6 (Block 6) & $0.049$ & $0.081$ & $0.002$ & $0.610$\\
+RECDISC Selectivity for age 7 (Block 6) & $0.033$ & $0.120$ & $2.031\times 10^{-5}$ & $0.983$\\
+RECDISC Selectivity for age 8+ (Block 6) & $0.006$ & $0.103$ & $1.010\times 10^{-16}$ & $1.000$\\
+\addlinespace
+COMDISC Selectivity for age 1 (Block 7) & $0.090$ & $0.037$ & $0.040$ & $0.193$\\
+COMDISC Selectivity for age 2 (Block 7) & $0.604$ & $0.143$ & $0.320$ & $0.832$\\
+COMDISC Selectivity for age 3 (Block 7) & $1.000$ & -- & -- & --\\
+COMDISC Selectivity for age 4 (Block 7) & $0.674$ & $0.183$ & $0.287$ & $0.914$\\
+COMDISC Selectivity for age 5 (Block 7) & $0.188$ & $0.088$ & $0.070$ & $0.418$\\
+\addlinespace
+COMDISC Selectivity for age 6 (Block 7) & $0.100$ & $0.079$ & $0.019$ & $0.383$\\
+COMDISC Selectivity for age 7 (Block 7) & $0.105$ & $0.114$ & $0.011$ & $0.558$\\
+COMDISC Selectivity for age 8+ (Block 7) & $0.120$ & $0.143$ & $0.010$ & $0.658$\\
+RECDISC Selectivity for age 1 (Block 8) & $0.014$ & $0.023$ & $5.630\times 10^{-4}$ & $0.262$\\
+RECDISC Selectivity for age 2 (Block 8) & $0.218$ & $0.109$ & $0.074$ & $0.493$\\
+\addlinespace
+RECDISC Selectivity for age 3 (Block 8) & $1.000$ & -- & -- & --\\
+RECDISC Selectivity for age 4 (Block 8) & $1.000$ & $0.001$ & $0.000$ & $1.000$\\
+RECDISC Selectivity for age 5 (Block 8) & $0.593$ & $0.307$ & $0.107$ & $0.946$\\
+RECDISC Selectivity for age 6 (Block 8) & $0.234$ & $0.237$ & $0.022$ & $0.804$\\
+RECDISC Selectivity for age 7 (Block 8) & $0.093$ & $0.214$ & $6.918\times 10^{-4}$ & $0.938$\\
+\addlinespace
+RECDISC Selectivity for age 8+ (Block 8) & $0.122$ & $0.301$ & $5.645\times 10^{-4}$ & $0.972$\\
+COMDISC Selectivity for age 1 (Block 9) & $0.300$ & $0.090$ & $0.155$ & $0.499$\\
+COMDISC Selectivity for age 2 (Block 9) & $0.747$ & $0.169$ & $0.339$ & $0.944$\\
+COMDISC Selectivity for age 3 (Block 9) & $1.000$ & -- & -- & --\\
+COMDISC Selectivity for age 4 (Block 9) & $0.597$ & $0.143$ & $0.316$ & $0.826$\\
+\addlinespace
+COMDISC Selectivity for age 5 (Block 9) & $0.280$ & $0.083$ & $0.148$ & $0.466$\\
+COMDISC Selectivity for age 6 (Block 9) & $0.148$ & $0.055$ & $0.069$ & $0.290$\\
+COMDISC Selectivity for age 7 (Block 9) & $0.084$ & $0.044$ & $0.029$ & $0.219$\\
+COMDISC Selectivity for age 8+ (Block 9) & $0.052$ & $0.033$ & $0.015$ & $0.167$\\
+RECDISC Selectivity for age 1 (Block 10) & $0.010$ & $0.023$ & $8.396\times 10^{-5}$ & $0.524$\\
+\addlinespace
+RECDISC Selectivity for age 2 (Block 10) & $0.162$ & $0.103$ & $0.042$ & $0.461$\\
+RECDISC Selectivity for age 3 (Block 10) & $1.000$ & -- & -- & --\\
+RECDISC Selectivity for age 4 (Block 10) & $1.000$ & $0.001$ & $0.000$ & $1.000$\\
+RECDISC Selectivity for age 5 (Block 10) & $0.584$ & $0.226$ & $0.185$ & $0.897$\\
+RECDISC Selectivity for age 6 (Block 10) & $0.295$ & $0.152$ & $0.091$ & $0.637$\\
+\addlinespace
+RECDISC Selectivity for age 7 (Block 10) & $0.161$ & $0.123$ & $0.031$ & $0.534$\\
+RECDISC Selectivity for age 8+ (Block 10) & $0.072$ & $0.079$ & $0.007$ & $0.445$\\
+NECWIN Selectivity for age 1 (Block 11) & $0.000$ & -- & -- & --\\
+NECWIN Selectivity for age 2 (Block 11) & $1.000$ & $2.705\times 10^{-5}$ & $0.000$ & $1.000$\\
+NECWIN Selectivity for age 3 (Block 11) & $0.241$ & $0.040$ & $0.172$ & $0.327$\\
+\addlinespace
+NECWIN Selectivity for age 4 (Block 11) & $0.100$ & -- & -- & --\\
+NECWIN Selectivity for age 5 (Block 11) & $0.100$ & -- & -- & --\\
+NECWIN Selectivity for age 6 (Block 11) & $0.100$ & -- & -- & --\\
+NECWIN Selectivity for age 7 (Block 11) & $0.100$ & -- & -- & --\\
+NECWIN Selectivity for age 8+ (Block 11) & $0.100$ & -- & -- & --\\
+\addlinespace
+NECSPR Selectivity for age 1 (Block 12) & $0.000$ & -- & -- & --\\
+NECSPR Selectivity for age 2 (Block 12) & $1.000$ & -- & -- & --\\
+NECSPR Selectivity for age 3 (Block 12) & $0.000$ & -- & -- & --\\
+NECSPR Selectivity for age 4 (Block 12) & $0.000$ & -- & -- & --\\
+NECSPR Selectivity for age 5 (Block 12) & $0.000$ & -- & -- & --\\
+\addlinespace
+NECSPR Selectivity for age 6 (Block 12) & $0.000$ & -- & -- & --\\
+NECSPR Selectivity for age 7 (Block 12) & $0.000$ & -- & -- & --\\
+NECSPR Selectivity for age 8+ (Block 12) & $0.000$ & -- & -- & --\\
+NECFAL $a_{50}$ (Block 13) & $0.479$ & $0.256$ & $0.164$ & $1.302$\\
+NECFAL -1/slope (decreasing) (Block 13) & $1.368$ & $0.134$ & $1.125$ & $1.650$\\
+\addlinespace
+URIGSO Selectivity for age 1 (Block 14) & $0.000$ & -- & -- & --\\
+URIGSO Selectivity for age 2 (Block 14) & $1.000$ & -- & -- & --\\
+URIGSO Selectivity for age 3 (Block 14) & $1.000$ & -- & -- & --\\
+URIGSO Selectivity for age 4 (Block 14) & $0.000$ & -- & -- & --\\
+URIGSO Selectivity for age 5 (Block 14) & $0.000$ & -- & -- & --\\
+\addlinespace
+URIGSO Selectivity for age 6 (Block 14) & $0.000$ & -- & -- & --\\
+URIGSO Selectivity for age 7 (Block 14) & $0.000$ & -- & -- & --\\
+URIGSO Selectivity for age 8+ (Block 14) & $0.000$ & -- & -- & --\\
+NEAMAP Spring Selectivity for age 1 (Block 15) & $0.000$ & -- & -- & --\\
+NEAMAP Spring Selectivity for age 2 (Block 15) & $1.000$ & -- & -- & --\\
+\addlinespace
+NEAMAP Spring Selectivity for age 3 (Block 15) & $0.000$ & -- & -- & --\\
+NEAMAP Spring Selectivity for age 4 (Block 15) & $0.000$ & -- & -- & --\\
+NEAMAP Spring Selectivity for age 5 (Block 15) & $0.000$ & -- & -- & --\\
+NEAMAP Spring Selectivity for age 6 (Block 15) & $0.000$ & -- & -- & --\\
+NEAMAP Spring Selectivity for age 7 (Block 15) & $0.000$ & -- & -- & --\\
+\addlinespace
+NEAMAP Spring Selectivity for age 8+ (Block 15) & $0.000$ & -- & -- & --\\
+NEAMAP Fall Selectivity for age 1 (Block 16) & $1.000$ & -- & -- & --\\
+NEAMAP Fall Selectivity for age 2 (Block 16) & $1.000$ & -- & -- & --\\
+NEAMAP Fall Selectivity for age 3 (Block 16) & $0.000$ & -- & -- & --\\
+NEAMAP Fall Selectivity for age 4 (Block 16) & $0.000$ & -- & -- & --\\
+\addlinespace
+NEAMAP Fall Selectivity for age 5 (Block 16) & $0.000$ & -- & -- & --\\
+NEAMAP Fall Selectivity for age 6 (Block 16) & $0.000$ & -- & -- & --\\
+NEAMAP Fall Selectivity for age 7 (Block 16) & $0.000$ & -- & -- & --\\
+NEAMAP Fall Selectivity for age 8+ (Block 16) & $0.000$ & -- & -- & --\\
+RECLAND Selectivity RE $\sigma$ (Block 4) & $0.195$ & $0.030$ & $0.145$ & $0.263$\\*
+\end{longtable}
+\end{landscape}
+
+\subsubsection{Abundance at age}\label{abundance-at-age}
+
+\begin{longtable}[t]{lrrrrrrrr}
+\caption{\label{tab:stock_1-region_1-NAA-table}Abundance at age (1000s) for stock 1 in region 1.}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endfirsthead
+\caption[]{Abundance at age (1000s) for stock 1 in region 1. \textit{(continued)}}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\endlastfoot
+1984 & 118663 & 141209 & 36360 & 14223 & 10265 & 4742 & 1631 & 541\\
+1985 & 208017 & 143392 & 40277 & 16902 & 4696 & 2732 & 1486 & 645\\
+1986 & 139041 & 88441 & 105117 & 15397 & 4604 & 1034 & 593 & 528\\
+1987 & 71195 & 123761 & 56974 & 24647 & 5192 & 1985 & 361 & 357\\
+1988 & 90107 & 65355 & 55687 & 20934 & 5513 & 1229 & 544 & 196\\
+\addlinespace
+1989 & 121143 & 114334 & 39307 & 16042 & 3580 & 1281 & 332 & 197\\
+1990 & 166329 & 72521 & 65176 & 16537 & 3302 & 1045 & 369 & 142\\
+1991 & 158994 & 143318 & 42959 & 25606 & 5386 & 1075 & 363 & 174\\
+1992 & 54468 & 105113 & 52564 & 9704 & 6825 & 1264 & 214 & 98\\
+1993 & 54757 & 22897 & 50031 & 13882 & 2319 & 1493 & 228 & 57\\
+\addlinespace
+1994 & 146422 & 45974 & 21943 & 10009 & 2193 & 584 & 361 & 70\\
+1995 & 99859 & 86192 & 22885 & 5115 & 1582 & 260 & 68 & 46\\
+1996 & 49159 & 38445 & 35192 & 6010 & 1666 & 563 & 57 & 24\\
+1997 & 107849 & 23500 & 21597 & 11568 & 1725 & 397 & 174 & 21\\
+1998 & 85042 & 84034 & 15089 & 8998 & 4129 & 720 & 141 & 71\\
+\addlinespace
+1999 & 120848 & 47515 & 46121 & 14311 & 3681 & 1358 & 326 & 92\\
+2000 & 114843 & 89198 & 37493 & 27733 & 6613 & 1932 & 762 & 236\\
+2001 & 151283 & 93609 & 47519 & 26709 & 9779 & 2881 & 1500 & 565\\
+2002 & 163933 & 136266 & 38894 & 44147 & 17229 & 4877 & 1860 & 944\\
+2003 & 137967 & 72704 & 42635 & 32144 & 36917 & 11615 & 3508 & 1416\\
+\addlinespace
+2004 & 78113 & 123030 & 35201 & 35297 & 33035 & 20304 & 5293 & 2007\\
+2005 & 124755 & 100026 & 35869 & 21053 & 24421 & 26028 & 9816 & 2981\\
+2006 & 261073 & 145545 & 57783 & 27477 & 13975 & 16546 & 15311 & 5534\\
+2007 & 212656 & 225945 & 99638 & 42922 & 18974 & 10761 & 13229 & 10017\\
+2008 & 109859 & 195914 & 125342 & 86222 & 36725 & 11701 & 9495 & 11587\\
+\addlinespace
+2009 & 140056 & 137764 & 104963 & 105421 & 68405 & 22685 & 8258 & 12150\\
+2010 & 107520 & 71313 & 113424 & 94382 & 91517 & 41735 & 12327 & 15645\\
+2011 & 139855 & 97212 & 51895 & 73535 & 75250 & 57639 & 19544 & 13706\\
+2012 & 96983 & 177334 & 73112 & 41472 & 72821 & 51635 & 29462 & 15606\\
+2013 & 90551 & 58810 & 134603 & 62024 & 52723 & 59364 & 27924 & 23289\\
+\addlinespace
+2014 & 150419 & 93780 & 60724 & 90186 & 66437 & 49166 & 33763 & 28152\\
+2015 & 262869 & 147322 & 69378 & 55202 & 91391 & 56151 & 33766 & 46181\\
+2016 & 122984 & 271844 & 210632 & 65107 & 69805 & 66939 & 30114 & 55988\\
+2017 & 96167 & 180750 & 274339 & 197388 & 75203 & 72392 & 52576 & 65947\\
+2018 & 108236 & 83942 & 162619 & 328228 & 238958 & 77465 & 65008 & 87664\\
+\addlinespace
+2019 & 32923 & 150000 & 64570 & 194969 & 391136 & 224036 & 66683 & 129160\\
+2020 & 110574 & 45276 & 107390 & 71934 & 290492 & 392761 & 165614 & 151271\\
+2021 & 110425 & 114360 & 56646 & 110588 & 91782 & 316070 & 317713 & 206944\\
+2022 & 65865 & 149597 & 95979 & 75067 & 96125 & 93622 & 208696 & 310284\\*
+\end{longtable}
+
+\subsubsection{Fishing mortality at age by
+region}\label{fishing-mortality-at-age-by-region}
+
+\begin{longtable}[t]{lrrrrrrrr}
+\caption{\label{tab:region_1-region-FAA-table}Total fishing mortality at age in region 1.}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endfirsthead
+\caption[]{Total fishing mortality at age in region 1. \textit{(continued)}}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\endlastfoot
+1984 & 0.064 & 0.176 & 0.844 & 1.169 & 1.044 & 1.042 & 1.070 & 1.034\\
+1985 & 0.057 & 0.199 & 0.980 & 1.426 & 1.337 & 1.337 & 1.360 & 1.330\\
+1986 & 0.044 & 0.156 & 0.734 & 1.019 & 0.948 & 0.948 & 0.965 & 0.943\\
+1987 & 0.047 & 0.146 & 0.801 & 1.256 & 1.194 & 1.195 & 1.215 & 1.189\\
+1988 & 0.056 & 0.151 & 0.820 & 1.262 & 1.169 & 1.169 & 1.193 & 1.161\\
+\addlinespace
+1989 & 0.038 & 0.162 & 0.796 & 1.181 & 1.135 & 1.135 & 1.149 & 1.131\\
+1990 & 0.040 & 0.135 & 0.703 & 1.027 & 0.961 & 0.961 & 0.977 & 0.955\\
+1991 & 0.050 & 0.179 & 0.982 & 1.540 & 1.476 & 1.476 & 1.496 & 1.470\\
+1992 & 0.043 & 0.156 & 0.946 & 1.539 & 1.487 & 1.487 & 1.505 & 1.482\\
+1993 & 0.043 & 0.164 & 0.769 & 1.210 & 1.153 & 1.153 & 1.169 & 1.148\\
+\addlinespace
+1994 & 0.048 & 0.182 & 1.187 & 2.066 & 2.020 & 2.020 & 2.040 & 2.014\\
+1995 & 0.030 & 0.102 & 0.756 & 1.403 & 1.379 & 1.380 & 1.392 & 1.376\\
+1996 & 0.027 & 0.106 & 0.645 & 1.196 & 1.190 & 1.192 & 1.202 & 1.189\\
+1997 & 0.011 & 0.100 & 0.511 & 0.762 & 0.762 & 0.751 & 0.744 & 0.744\\
+1998 & 0.008 & 0.074 & 0.375 & 0.589 & 0.597 & 0.589 & 0.584 & 0.584\\
+\addlinespace
+1999 & 0.006 & 0.062 & 0.257 & 0.322 & 0.319 & 0.314 & 0.311 & 0.311\\
+2000 & 0.003 & 0.044 & 0.289 & 0.375 & 0.366 & 0.361 & 0.359 & 0.358\\
+2001 & 0.007 & 0.060 & 0.281 & 0.342 & 0.332 & 0.322 & 0.317 & 0.315\\
+2002 & 0.004 & 0.034 & 0.185 & 0.246 & 0.234 & 0.227 & 0.223 & 0.222\\
+2003 & 0.001 & 0.018 & 0.167 & 0.333 & 0.335 & 0.331 & 0.329 & 0.328\\
+\addlinespace
+2004 & 0.004 & 0.038 & 0.199 & 0.263 & 0.247 & 0.239 & 0.235 & 0.233\\
+2005 & 0.002 & 0.019 & 0.108 & 0.154 & 0.145 & 0.140 & 0.138 & 0.137\\
+2006 & 0.004 & 0.032 & 0.120 & 0.201 & 0.180 & 0.169 & 0.166 & 0.168\\
+2007 & 0.004 & 0.027 & 0.086 & 0.168 & 0.162 & 0.156 & 0.155 & 0.156\\
+2008 & 0.005 & 0.038 & 0.088 & 0.107 & 0.080 & 0.072 & 0.071 & 0.072\\
+\addlinespace
+2009 & 0.007 & 0.046 & 0.100 & 0.120 & 0.088 & 0.080 & 0.079 & 0.080\\
+2010 & 0.006 & 0.042 & 0.098 & 0.134 & 0.109 & 0.100 & 0.099 & 0.100\\
+2011 & 0.004 & 0.028 & 0.080 & 0.131 & 0.120 & 0.114 & 0.113 & 0.114\\
+2012 & 0.003 & 0.022 & 0.074 & 0.126 & 0.114 & 0.107 & 0.106 & 0.107\\
+2013 & 0.010 & 0.028 & 0.080 & 0.144 & 0.140 & 0.134 & 0.131 & 0.129\\
+\addlinespace
+2014 & 0.008 & 0.021 & 0.068 & 0.115 & 0.108 & 0.103 & 0.100 & 0.099\\
+2015 & 0.012 & 0.033 & 0.083 & 0.132 & 0.123 & 0.115 & 0.111 & 0.109\\
+2016 & 0.012 & 0.031 & 0.073 & 0.102 & 0.090 & 0.083 & 0.079 & 0.077\\
+2017 & 0.015 & 0.040 & 0.077 & 0.095 & 0.081 & 0.072 & 0.068 & 0.066\\
+2018 & 0.011 & 0.029 & 0.054 & 0.061 & 0.050 & 0.045 & 0.042 & 0.040\\
+\addlinespace
+2019 & 0.012 & 0.030 & 0.054 & 0.059 & 0.047 & 0.041 & 0.038 & 0.036\\
+2020 & 0.011 & 0.028 & 0.051 & 0.052 & 0.040 & 0.034 & 0.031 & 0.030\\
+2021 & 0.010 & 0.027 & 0.051 & 0.058 & 0.046 & 0.040 & 0.037 & 0.035\\
+2022 & 0.012 & 0.032 & 0.064 & 0.072 & 0.058 & 0.050 & 0.046 & 0.044\\*
+\end{longtable}
+
+\subsubsection{Fishing mortality at age by
+fleet}\label{fishing-mortality-at-age-by-fleet}
+
+\begin{longtable}[t]{lrrrrrrrr}
+\caption{\label{tab:COMLAND-fleet-FAA-table}Total fishing mortality at age in COMLAND.}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endfirsthead
+\caption[]{Total fishing mortality at age in COMLAND. \textit{(continued)}}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\endlastfoot
+1984 & 0.000 & 0.013 & 0.341 & 0.911 & 0.950 & 0.951 & 0.951 & 0.951\\
+1985 & 0.000 & 0.013 & 0.343 & 0.918 & 0.957 & 0.958 & 0.958 & 0.958\\
+1986 & 0.000 & 0.008 & 0.218 & 0.583 & 0.608 & 0.609 & 0.609 & 0.609\\
+1987 & 0.000 & 0.011 & 0.283 & 0.757 & 0.790 & 0.791 & 0.791 & 0.791\\
+1988 & 0.000 & 0.011 & 0.290 & 0.777 & 0.810 & 0.811 & 0.811 & 0.811\\
+\addlinespace
+1989 & 0.000 & 0.010 & 0.258 & 0.689 & 0.718 & 0.719 & 0.719 & 0.719\\
+1990 & 0.000 & 0.009 & 0.247 & 0.661 & 0.689 & 0.690 & 0.690 & 0.690\\
+1991 & 0.000 & 0.014 & 0.374 & 0.999 & 1.042 & 1.043 & 1.043 & 1.043\\
+1992 & 0.000 & 0.014 & 0.386 & 1.033 & 1.077 & 1.079 & 1.079 & 1.079\\
+1993 & 0.000 & 0.013 & 0.337 & 0.901 & 0.940 & 0.941 & 0.941 & 0.941\\
+\addlinespace
+1994 & 0.001 & 0.023 & 0.605 & 1.619 & 1.688 & 1.690 & 1.690 & 1.690\\
+1995 & 0.000 & 0.016 & 0.431 & 1.153 & 1.202 & 1.203 & 1.203 & 1.203\\
+1996 & 0.000 & 0.011 & 0.304 & 0.813 & 0.847 & 0.848 & 0.848 & 0.848\\
+1997 & 0.000 & 0.007 & 0.184 & 0.492 & 0.513 & 0.513 & 0.513 & 0.513\\
+1998 & 0.000 & 0.005 & 0.142 & 0.380 & 0.397 & 0.397 & 0.397 & 0.397\\
+\addlinespace
+1999 & 0.000 & 0.002 & 0.062 & 0.166 & 0.173 & 0.173 & 0.173 & 0.173\\
+2000 & 0.000 & 0.001 & 0.032 & 0.086 & 0.090 & 0.090 & 0.090 & 0.090\\
+2001 & 0.000 & 0.001 & 0.037 & 0.098 & 0.102 & 0.102 & 0.102 & 0.102\\
+2002 & 0.000 & 0.002 & 0.044 & 0.117 & 0.122 & 0.122 & 0.122 & 0.122\\
+2003 & 0.000 & 0.002 & 0.045 & 0.120 & 0.125 & 0.126 & 0.126 & 0.126\\
+\addlinespace
+2004 & 0.000 & 0.001 & 0.035 & 0.093 & 0.097 & 0.097 & 0.097 & 0.097\\
+2005 & 0.000 & 0.001 & 0.031 & 0.083 & 0.087 & 0.087 & 0.087 & 0.087\\
+2006 & 0.000 & 0.001 & 0.037 & 0.098 & 0.102 & 0.102 & 0.102 & 0.102\\
+2007 & 0.000 & 0.001 & 0.030 & 0.079 & 0.082 & 0.083 & 0.083 & 0.083\\
+2008 & 0.000 & 0.000 & 0.012 & 0.031 & 0.033 & 0.033 & 0.033 & 0.033\\
+\addlinespace
+2009 & 0.000 & 0.001 & 0.015 & 0.040 & 0.042 & 0.042 & 0.042 & 0.042\\
+2010 & 0.000 & 0.001 & 0.016 & 0.043 & 0.045 & 0.045 & 0.045 & 0.045\\
+2011 & 0.000 & 0.001 & 0.023 & 0.062 & 0.065 & 0.065 & 0.065 & 0.065\\
+2012 & 0.000 & 0.001 & 0.024 & 0.065 & 0.067 & 0.067 & 0.067 & 0.067\\
+2013 & 0.000 & 0.001 & 0.027 & 0.072 & 0.075 & 0.075 & 0.075 & 0.075\\
+\addlinespace
+2014 & 0.000 & 0.001 & 0.022 & 0.059 & 0.062 & 0.062 & 0.062 & 0.062\\
+2015 & 0.000 & 0.001 & 0.022 & 0.059 & 0.062 & 0.062 & 0.062 & 0.062\\
+2016 & 0.000 & 0.001 & 0.017 & 0.044 & 0.046 & 0.046 & 0.046 & 0.046\\
+2017 & 0.000 & 0.000 & 0.012 & 0.031 & 0.033 & 0.033 & 0.033 & 0.033\\
+2018 & 0.000 & 0.000 & 0.007 & 0.019 & 0.019 & 0.019 & 0.019 & 0.019\\
+\addlinespace
+2019 & 0.000 & 0.000 & 0.006 & 0.017 & 0.018 & 0.018 & 0.018 & 0.018\\
+2020 & 0.000 & 0.000 & 0.005 & 0.014 & 0.014 & 0.015 & 0.015 & 0.015\\
+2021 & 0.000 & 0.000 & 0.006 & 0.015 & 0.015 & 0.015 & 0.015 & 0.015\\
+2022 & 0.000 & 0.000 & 0.006 & 0.017 & 0.018 & 0.018 & 0.018 & 0.018\\*
+\end{longtable}
+
+\begin{longtable}[t]{lrrrrrrrr}
+\caption{\label{tab:COMDISC-fleet-FAA-table}Total fishing mortality at age in COMDISC.}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endfirsthead
+\caption[]{Total fishing mortality at age in COMDISC. \textit{(continued)}}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\endlastfoot
+1984 & 0.062 & 0.141 & 0.432 & 0.176 & 0.011 & 0.009 & 0.036 & 0.000\\
+1985 & 0.051 & 0.116 & 0.355 & 0.145 & 0.009 & 0.007 & 0.030 & 0.000\\
+1986 & 0.039 & 0.088 & 0.270 & 0.110 & 0.007 & 0.005 & 0.023 & 0.000\\
+1987 & 0.044 & 0.100 & 0.307 & 0.125 & 0.008 & 0.006 & 0.026 & 0.000\\
+1988 & 0.054 & 0.123 & 0.376 & 0.153 & 0.010 & 0.008 & 0.032 & 0.000\\
+\addlinespace
+1989 & 0.031 & 0.070 & 0.214 & 0.087 & 0.005 & 0.004 & 0.018 & 0.000\\
+1990 & 0.037 & 0.084 & 0.259 & 0.105 & 0.007 & 0.005 & 0.022 & 0.000\\
+1991 & 0.045 & 0.101 & 0.309 & 0.126 & 0.008 & 0.006 & 0.026 & 0.000\\
+1992 & 0.039 & 0.089 & 0.273 & 0.111 & 0.007 & 0.005 & 0.023 & 0.000\\
+1993 & 0.037 & 0.083 & 0.254 & 0.103 & 0.006 & 0.005 & 0.021 & 0.000\\
+\addlinespace
+1994 & 0.045 & 0.101 & 0.309 & 0.126 & 0.008 & 0.006 & 0.026 & 0.000\\
+1995 & 0.028 & 0.064 & 0.196 & 0.080 & 0.005 & 0.004 & 0.017 & 0.000\\
+1996 & 0.023 & 0.051 & 0.158 & 0.064 & 0.004 & 0.003 & 0.013 & 0.000\\
+1997 & 0.009 & 0.070 & 0.210 & 0.068 & 0.040 & 0.028 & 0.021 & 0.021\\
+1998 & 0.007 & 0.054 & 0.161 & 0.052 & 0.031 & 0.021 & 0.016 & 0.016\\
+\addlinespace
+1999 & 0.004 & 0.030 & 0.089 & 0.029 & 0.017 & 0.012 & 0.009 & 0.009\\
+2000 & 0.002 & 0.019 & 0.056 & 0.018 & 0.011 & 0.007 & 0.006 & 0.006\\
+2001 & 0.006 & 0.049 & 0.147 & 0.048 & 0.028 & 0.019 & 0.015 & 0.015\\
+2002 & 0.004 & 0.028 & 0.084 & 0.027 & 0.016 & 0.011 & 0.008 & 0.008\\
+2003 & 0.001 & 0.009 & 0.027 & 0.009 & 0.005 & 0.004 & 0.003 & 0.003\\
+\addlinespace
+2004 & 0.004 & 0.031 & 0.093 & 0.030 & 0.018 & 0.012 & 0.009 & 0.009\\
+2005 & 0.002 & 0.014 & 0.043 & 0.014 & 0.008 & 0.006 & 0.004 & 0.004\\
+2006 & 0.004 & 0.026 & 0.042 & 0.028 & 0.008 & 0.004 & 0.004 & 0.005\\
+2007 & 0.003 & 0.023 & 0.038 & 0.026 & 0.007 & 0.004 & 0.004 & 0.005\\
+2008 & 0.005 & 0.036 & 0.059 & 0.040 & 0.011 & 0.006 & 0.006 & 0.007\\
+\addlinespace
+2009 & 0.006 & 0.043 & 0.072 & 0.048 & 0.013 & 0.007 & 0.008 & 0.009\\
+2010 & 0.006 & 0.039 & 0.065 & 0.044 & 0.012 & 0.006 & 0.007 & 0.008\\
+2011 & 0.004 & 0.025 & 0.042 & 0.028 & 0.008 & 0.004 & 0.004 & 0.005\\
+2012 & 0.003 & 0.018 & 0.030 & 0.020 & 0.006 & 0.003 & 0.003 & 0.004\\
+2013 & 0.010 & 0.024 & 0.033 & 0.020 & 0.009 & 0.005 & 0.003 & 0.002\\
+\addlinespace
+2014 & 0.007 & 0.018 & 0.025 & 0.015 & 0.007 & 0.004 & 0.002 & 0.001\\
+2015 & 0.012 & 0.030 & 0.040 & 0.024 & 0.011 & 0.006 & 0.003 & 0.002\\
+2016 & 0.012 & 0.029 & 0.038 & 0.023 & 0.011 & 0.006 & 0.003 & 0.002\\
+2017 & 0.015 & 0.038 & 0.051 & 0.030 & 0.014 & 0.007 & 0.004 & 0.003\\
+2018 & 0.011 & 0.028 & 0.037 & 0.022 & 0.010 & 0.005 & 0.003 & 0.002\\
+\addlinespace
+2019 & 0.012 & 0.029 & 0.039 & 0.023 & 0.011 & 0.006 & 0.003 & 0.002\\
+2020 & 0.011 & 0.027 & 0.036 & 0.022 & 0.010 & 0.005 & 0.003 & 0.002\\
+2021 & 0.010 & 0.025 & 0.033 & 0.020 & 0.009 & 0.005 & 0.003 & 0.002\\
+2022 & 0.012 & 0.030 & 0.040 & 0.024 & 0.011 & 0.006 & 0.003 & 0.002\\*
+\end{longtable}
+
+\begin{longtable}[t]{lrrrrrrrr}
+\caption{\label{tab:RECLAND-fleet-FAA-table}Total fishing mortality at age in RECLAND.}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endfirsthead
+\caption[]{Total fishing mortality at age in RECLAND. \textit{(continued)}}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\endlastfoot
+1984 & 0.001 & 0.019 & 0.071 & 0.082 & 0.083 & 0.083 & 0.083 & 0.083\\
+1985 & 0.005 & 0.064 & 0.281 & 0.363 & 0.371 & 0.371 & 0.371 & 0.371\\
+1986 & 0.004 & 0.049 & 0.243 & 0.326 & 0.333 & 0.334 & 0.334 & 0.334\\
+1987 & 0.002 & 0.030 & 0.210 & 0.374 & 0.397 & 0.399 & 0.399 & 0.399\\
+1988 & 0.000 & 0.011 & 0.152 & 0.333 & 0.350 & 0.351 & 0.351 & 0.351\\
+\addlinespace
+1989 & 0.006 & 0.077 & 0.323 & 0.405 & 0.412 & 0.412 & 0.412 & 0.412\\
+1990 & 0.002 & 0.034 & 0.196 & 0.261 & 0.265 & 0.266 & 0.266 & 0.266\\
+1991 & 0.005 & 0.059 & 0.298 & 0.415 & 0.426 & 0.427 & 0.427 & 0.427\\
+1992 & 0.003 & 0.046 & 0.286 & 0.395 & 0.403 & 0.403 & 0.403 & 0.403\\
+1993 & 0.004 & 0.053 & 0.176 & 0.205 & 0.207 & 0.207 & 0.207 & 0.207\\
+\addlinespace
+1994 & 0.002 & 0.052 & 0.271 & 0.321 & 0.324 & 0.324 & 0.324 & 0.324\\
+1995 & 0.001 & 0.017 & 0.128 & 0.170 & 0.173 & 0.173 & 0.173 & 0.173\\
+1996 & 0.002 & 0.027 & 0.180 & 0.319 & 0.339 & 0.340 & 0.341 & 0.341\\
+1997 & 0.000 & 0.011 & 0.115 & 0.203 & 0.210 & 0.210 & 0.210 & 0.210\\
+1998 & 0.000 & 0.007 & 0.071 & 0.157 & 0.170 & 0.171 & 0.171 & 0.171\\
+\addlinespace
+1999 & 0.001 & 0.022 & 0.105 & 0.128 & 0.129 & 0.129 & 0.129 & 0.129\\
+2000 & 0.001 & 0.022 & 0.183 & 0.258 & 0.262 & 0.262 & 0.262 & 0.262\\
+2001 & 0.000 & 0.007 & 0.073 & 0.178 & 0.197 & 0.198 & 0.198 & 0.198\\
+2002 & 0.000 & 0.002 & 0.036 & 0.087 & 0.091 & 0.091 & 0.091 & 0.091\\
+2003 & 0.000 & 0.004 & 0.070 & 0.185 & 0.199 & 0.199 & 0.199 & 0.199\\
+\addlinespace
+2004 & 0.000 & 0.002 & 0.041 & 0.117 & 0.126 & 0.126 & 0.126 & 0.126\\
+2005 & 0.000 & 0.001 & 0.010 & 0.038 & 0.045 & 0.045 & 0.045 & 0.045\\
+2006 & 0.000 & 0.001 & 0.021 & 0.055 & 0.058 & 0.058 & 0.058 & 0.058\\
+2007 & 0.000 & 0.000 & 0.009 & 0.054 & 0.067 & 0.068 & 0.068 & 0.068\\
+2008 & 0.000 & 0.001 & 0.009 & 0.028 & 0.031 & 0.031 & 0.031 & 0.031\\
+\addlinespace
+2009 & 0.000 & 0.000 & 0.005 & 0.024 & 0.028 & 0.029 & 0.029 & 0.029\\
+2010 & 0.000 & 0.000 & 0.008 & 0.037 & 0.046 & 0.046 & 0.046 & 0.046\\
+2011 & 0.000 & 0.000 & 0.006 & 0.032 & 0.042 & 0.042 & 0.043 & 0.043\\
+2012 & 0.000 & 0.001 & 0.008 & 0.030 & 0.034 & 0.034 & 0.034 & 0.034\\
+2013 & 0.000 & 0.001 & 0.011 & 0.043 & 0.051 & 0.052 & 0.052 & 0.052\\
+\addlinespace
+2014 & 0.000 & 0.001 & 0.014 & 0.033 & 0.035 & 0.035 & 0.035 & 0.035\\
+2015 & 0.000 & 0.001 & 0.011 & 0.039 & 0.044 & 0.044 & 0.044 & 0.044\\
+2016 & 0.000 & 0.001 & 0.009 & 0.026 & 0.028 & 0.028 & 0.028 & 0.028\\
+2017 & 0.000 & 0.000 & 0.007 & 0.026 & 0.030 & 0.030 & 0.030 & 0.030\\
+2018 & 0.000 & 0.000 & 0.006 & 0.017 & 0.018 & 0.018 & 0.018 & 0.018\\
+\addlinespace
+2019 & 0.000 & 0.000 & 0.005 & 0.014 & 0.016 & 0.016 & 0.016 & 0.016\\
+2020 & 0.000 & 0.001 & 0.006 & 0.012 & 0.013 & 0.013 & 0.013 & 0.013\\
+2021 & 0.000 & 0.000 & 0.005 & 0.016 & 0.017 & 0.018 & 0.018 & 0.018\\
+2022 & 0.000 & 0.001 & 0.008 & 0.021 & 0.023 & 0.023 & 0.023 & 0.023\\*
+\end{longtable}
+
+\begin{longtable}[t]{lrrrrrrrr}
+\caption{\label{tab:RECDISC-fleet-FAA-table}Total fishing mortality at age in RECDISC.}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endfirsthead
+\caption[]{Total fishing mortality at age in RECDISC. \textit{(continued)}}\\
+\toprule
+  & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8+\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\endlastfoot
+1984 & 0.000 & 0.003 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1985 & 0.001 & 0.006 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1986 & 0.001 & 0.010 & 0.002 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1987 & 0.001 & 0.005 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1988 & 0.001 & 0.006 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+\addlinespace
+1989 & 0.001 & 0.006 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1990 & 0.001 & 0.007 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1991 & 0.001 & 0.006 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1992 & 0.001 & 0.007 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1993 & 0.002 & 0.016 & 0.003 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+\addlinespace
+1994 & 0.001 & 0.007 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1995 & 0.001 & 0.005 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1996 & 0.002 & 0.016 & 0.003 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1997 & 0.002 & 0.013 & 0.002 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+1998 & 0.001 & 0.008 & 0.001 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+\addlinespace
+1999 & 0.001 & 0.009 & 0.002 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+2000 & 0.000 & 0.002 & 0.018 & 0.014 & 0.004 & 0.002 & 0.001 & 0.000\\
+2001 & 0.000 & 0.003 & 0.025 & 0.018 & 0.005 & 0.002 & 0.002 & 0.000\\
+2002 & 0.000 & 0.003 & 0.021 & 0.016 & 0.005 & 0.002 & 0.001 & 0.000\\
+2003 & 0.000 & 0.003 & 0.025 & 0.019 & 0.005 & 0.002 & 0.002 & 0.000\\
+\addlinespace
+2004 & 0.000 & 0.004 & 0.031 & 0.023 & 0.007 & 0.003 & 0.002 & 0.000\\
+2005 & 0.000 & 0.003 & 0.025 & 0.019 & 0.005 & 0.002 & 0.002 & 0.000\\
+2006 & 0.000 & 0.004 & 0.020 & 0.020 & 0.012 & 0.005 & 0.002 & 0.002\\
+2007 & 0.000 & 0.002 & 0.009 & 0.009 & 0.005 & 0.002 & 0.001 & 0.001\\
+2008 & 0.000 & 0.002 & 0.008 & 0.008 & 0.005 & 0.002 & 0.001 & 0.001\\
+\addlinespace
+2009 & 0.000 & 0.002 & 0.008 & 0.008 & 0.004 & 0.002 & 0.001 & 0.001\\
+2010 & 0.000 & 0.002 & 0.010 & 0.010 & 0.006 & 0.002 & 0.001 & 0.001\\
+2011 & 0.000 & 0.002 & 0.009 & 0.009 & 0.005 & 0.002 & 0.001 & 0.001\\
+2012 & 0.000 & 0.002 & 0.011 & 0.011 & 0.007 & 0.003 & 0.001 & 0.001\\
+2013 & 0.000 & 0.001 & 0.009 & 0.009 & 0.005 & 0.003 & 0.001 & 0.001\\
+\addlinespace
+2014 & 0.000 & 0.001 & 0.008 & 0.008 & 0.005 & 0.002 & 0.001 & 0.001\\
+2015 & 0.000 & 0.002 & 0.010 & 0.010 & 0.006 & 0.003 & 0.002 & 0.001\\
+2016 & 0.000 & 0.001 & 0.009 & 0.009 & 0.005 & 0.003 & 0.001 & 0.001\\
+2017 & 0.000 & 0.001 & 0.008 & 0.008 & 0.005 & 0.002 & 0.001 & 0.001\\
+2018 & 0.000 & 0.001 & 0.004 & 0.004 & 0.002 & 0.001 & 0.001 & 0.000\\
+\addlinespace
+2019 & 0.000 & 0.001 & 0.004 & 0.004 & 0.002 & 0.001 & 0.001 & 0.000\\
+2020 & 0.000 & 0.001 & 0.004 & 0.004 & 0.002 & 0.001 & 0.001 & 0.000\\
+2021 & 0.000 & 0.001 & 0.007 & 0.007 & 0.004 & 0.002 & 0.001 & 0.000\\
+2022 & 0.000 & 0.002 & 0.010 & 0.010 & 0.006 & 0.003 & 0.002 & 0.001\\*
+\end{longtable}
+
+\end{document}
