@@ -327,6 +327,16 @@ check_convergence(fit_asap)
 #. attempt8.8.3_improverecdisc10 
 #     attempt8.8.3_improverecdisc9 with PAA estimated for all indices except CTFAL and NYDEC 
 
+#. attempt8.8.3_improverecdisc11 
+#     attempt8.8.3_improverecdisc10 with all landings blocks as logistic 
+#     initial_pars fleet block 8 age 3 = 0.5
+
+#. attempt8.8.3_improverecdisc12
+#     after 4/9/26 meeting 
+#     remove aggregate indices NECSPR, URIGSO, MAFALKG, NJKG, and make CTFAL, NYDEC decreasing logistic 
+#     logistic comm landing fleet blocks
+#     initial_pars fleet block 8 age 3 = 1
+
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
 
 indices = "reduced" #switch for different index assumptions

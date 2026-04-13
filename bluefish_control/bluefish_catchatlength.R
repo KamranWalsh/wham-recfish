@@ -53,6 +53,7 @@ recland_kg$`Harvest (A+B1) Total Weight (kg)` <- as.numeric(recland_kg$`Harvest 
 recland_year_aggregate <-  recland_kg %>%
   group_by(Year) %>%
   summarise(TOTAL_KGS_LAND = sum(`Harvest (A+B1) Total Weight (kg)`, na.rm = TRUE)) %>% #needs to stay in kg for L-W calculation 
+  ungroup() %>%
   rename(YEAR = Year) %>%
   mutate(TOTAL_MT_LAND = TOTAL_KGS_LAND/1000)
 
@@ -73,6 +74,7 @@ maxlengthbin <- max(reclen$LENGTH) #100
 recland_year_num <-  recland_num %>%
   group_by(Year) %>%
   summarise(TOTAL_NUM_LAND = sum(`Total Harvest (A+B1)`, na.rm = TRUE)) %>%
+  ungroup() %>%
   rename(YEAR = Year)
 
 #get ab1 length frequencies
@@ -84,13 +86,15 @@ reclen_ab1 <- reclen %>%
     YEAR,
     LENGTH = minlengthbin:maxlengthbin,
     fill = list(LENGTH_FREQ = 0)
-  )
+  ) %>%
+  ungroup()
 
 #plot pooled length frequencies
 reclen_ab1_plot <- reclen_ab1 %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 plot(reclen_ab1_plot$proportion ~ reclen_ab1_plot$LENGTH, type = "h", lwd = 2) 
 #looks the same as Wood 2022a WP and assessment report plots
@@ -111,7 +115,8 @@ recland_year_aggregate_ab1 <- recland_catchatlength %>%
   mutate(recland_biomass_kg = catchatlength_land * w_mean) %>% # convert catch in numbers to catch in weight (kg)
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_LAND = sum(recland_biomass_kg, na.rm = TRUE),
-            TOTAL_MT_LAND = sum(recland_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
+            TOTAL_MT_LAND = sum(recland_biomass_kg, na.rm = TRUE)/1000) %>% #divide by 1000 to get to mt
+            ungroup()
 #not the same as in assessment report but L-W relationship in this example is different 
 
 ######## recreational discards #########
@@ -126,6 +131,7 @@ recdisc_num_dead <- recdisc_num %>%
   rename(YEAR = Year) %>% 
   group_by(YEAR) %>%
   summarise(recdisc_dead = sum(recdisc_dead, na.rm = TRUE)) #aggregate dead discards by number 
+  ungroup()
 
 #get b2 length frequencies 
 reclen_b2 <- reclen %>%
@@ -136,14 +142,16 @@ reclen_b2 <- reclen %>%
     YEAR,
     LENGTH = minlengthbin:maxlengthbin,
     fill = list(LENGTH_FREQ = 0)
-  )
+  ) %>%
+  ungroup()
 
 #plot pooled length frequencies
 reclen_b2_plot <- reclen_b2 %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
-
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
+  
 plot(reclen_b2_plot$proportion ~ reclen_b2_plot$LENGTH, type = "h", lwd = 2) 
 #looks the same as Wood 2022a WP and assessment report plots
 
@@ -154,8 +162,7 @@ recdisc_catchatlength_b2 <- reclen_b2 %>%
   group_by(YEAR) %>% # add dataframe
   mutate(p = LENGTH_FREQ/sum(LENGTH_FREQ)) %>% #calculate proportion at length for each year
   ungroup() %>%
-  mutate(catchatlength_discard = p * recdisc_dead)  %>% #scale proportions by total catch in numbers
-  group_by(YEAR) 
+  mutate(catchatlength_discard = p * recdisc_dead) #scale proportions by total catch in numbers
   
 # calculate aggregate biomass of discards using L-W and b2 length frequencies 
 recdisc_biomass_b2 <- recdisc_catchatlength_b2 %>%
@@ -165,8 +172,9 @@ recdisc_biomass_b2 <- recdisc_catchatlength_b2 %>%
   mutate(recdisc_biomass_kg = catchatlength_discard * w_mean) %>% # convert catch in numbers to catch in weight (kg)
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_DISC = sum(recdisc_biomass_kg, na.rm = TRUE),
-            TOTAL_MT_DISC = sum(recdisc_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
-
+            TOTAL_MT_DISC = sum(recdisc_biomass_kg, na.rm = TRUE)/1000) %>% #divide by 1000 to get to mt
+  ungroup()
+  
 ######## recreational catch ##########
 
 #aggregate recreational catch-at-length
@@ -187,7 +195,8 @@ reccatch_biomass_b2 <- reccatchatlength_b2 %>%
   mutate(reccatch_biomass_kg = TOTAL_NUM_CATCHATLENGTH * w_mean) %>% # convert catch in numbers to catch in weight (kg)
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_CATCH = sum(reccatch_biomass_kg, na.rm = TRUE),
-            TOTAL_MT_CATCH = sum(reccatch_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
+            TOTAL_MT_CATCH = sum(reccatch_biomass_kg, na.rm = TRUE)/1000) %>% #divide by 1000 to get to mt
+  ungroup()
 
 #next by adding MRIP query rec landings in kg and calculated discards biomass <- reaches different solution as reccatch_biomass_b2
 reccatch_b2 <- recland_year_aggregate %>% 
@@ -211,7 +220,8 @@ comland_year <-  comland %>%
   group_by(YEAR) %>%
   summarise(TOTAL_LBS_LAND = sum(LIVE_POUNDS, na.rm = TRUE),
             TOTAL_KG_LAND = TOTAL_LBS_LAND*0.453592,
-            TOTAL_MT_LAND = TOTAL_LBS_LAND/2204.62)
+            TOTAL_MT_LAND = TOTAL_LBS_LAND/2204.62) %>%
+  ungroup()
 
 #commercial landings catch-at-length in numbers 
 
@@ -230,7 +240,8 @@ comlen_binned <- comlen %>%
     YEAR,
     LENGTH = minlengthbin_comm:maxlengthbin_comm,
     fill = list(LENGTH_FREQ = 0)
-  )
+  ) %>%
+  ungroup()
 
 #calculate catch-at-length from landings in biomass and length frequency data 
 comlandatlength <- comlen_binned %>%
@@ -250,8 +261,9 @@ commland_year_aggregate <- comlandatlength %>%
   mutate(comland_biomass_kg = catchatlength_commland * w_mean) %>% # convert catch in numbers to catch in weight (kg)
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_LAND = sum(comland_biomass_kg, na.rm = TRUE),
-            TOTAL_MT_LAND = sum(comland_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
-
+            TOTAL_MT_LAND = sum(comland_biomass_kg, na.rm = TRUE)/1000) %>% #divide by 1000 to get to mt
+  ungroup()
+  
 ######## commercial discards ##########
 
 #read in discards data 
@@ -262,7 +274,8 @@ comdisc_year <-  comdisc %>%
   group_by(YEAR) %>%
   summarise(TOTAL_LBS_DISC = sum(D2..lbs., na.rm = TRUE)*0.32, #calculate dead discard
             TOTAL_KG_DISC = TOTAL_LBS_DISC*0.453592,
-            TOTAL_MT_DISC = TOTAL_LBS_DISC/2204.62)
+            TOTAL_MT_DISC = TOTAL_LBS_DISC/2204.62) %>%
+  ungroup()
 
 #commercial discards catch-at-length in numbers 
 
@@ -287,8 +300,9 @@ commdisc_year_aggregate <- comdiscatlength %>%
   mutate(comdisc_biomass_kg = catchatlength_commdisc * w_mean) %>% # convert catch in numbers to catch in weight (kg)
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_LAND = sum(comdisc_biomass_kg, na.rm = TRUE),
-            TOTAL_MT_LAND = sum(comdisc_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
-
+            TOTAL_MT_LAND = sum(comdisc_biomass_kg, na.rm = TRUE)/1000) %>% #divide by 1000 to get to mt
+  ungroup()
+  
 ######## commercial catch ###########
 
 #aggregate commercial catch from landings data 
@@ -320,8 +334,9 @@ comcatch_biomass <- comcatchatlength %>%
   mutate(comcatch_biomass_kg = TOTAL_NUM_CATCHATLENGTH * w_mean) %>% # convert catch in numbers to catch in weight (kg)
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_CATCH = sum(comcatch_biomass_kg, na.rm = TRUE),
-            TOTAL_MT_CATCH = sum(comcatch_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
-
+            TOTAL_MT_CATCH = sum(comcatch_biomass_kg, na.rm = TRUE)/1000) %>% #divide by 1000 to get to mt
+  ungroup()
+  
 #this appears to be adding up properly
 
 ############### PUTTING STRATIFICATION INTO THE CATCH-AT-LENGTH CALCULATIONS ###############
@@ -340,6 +355,7 @@ recland_num_strat <- recland_num %>%
          HALF = ifelse(HALF_clean %in% c("JANUARY/FEBRUARY", "MARCH/APRIL", "MAY/JUNE"),"1","2")) %>%
   group_by(Year, REGION, HALF) %>%
   summarise(TOTAL_NUM_LAND = sum(`Total Harvest (A+B1)`, na.rm = TRUE)) %>%
+  ungroup() %>%
   rename(YEAR = Year)
 
 #get ab1 length frequencies stratified by region and season 
@@ -355,6 +371,7 @@ reclen_ab1_strat <- reclen %>%
     LENGTH = minlengthbin:maxlengthbin,
     fill = list(LENGTH_FREQ = 0)
   ) %>%
+  ungroup() %>%
   group_by(YEAR) %>%
   fill(HALF, REGION, .direction = "downup") %>%
   ungroup()
@@ -413,7 +430,19 @@ recland_year_aggregate_ab1_strat <- recland_catchatlength_strat %>%
   mutate(recland_biomass_kg = catchatlength_land * w_mean) %>% # convert catch in numbers to catch in weight (kg)
   group_by(YEAR) %>%
   summarise(TOTAL_KGS_LAND = sum(recland_biomass_kg, na.rm = TRUE),
-            TOTAL_MT_LAND = sum(recland_biomass_kg, na.rm = TRUE)/1000) #divide by 1000 to get to mt
+            TOTAL_MT_LAND = sum(recland_biomass_kg, na.rm = TRUE)/1000) %>% #divide by 1000 to get to mt
+  ungroup()
+
+#this method is probably more appropriate <- I do wonder where those extra observations in MRIP catch are coming from that aren't represented in expanded length frequencies
+recland_year_aggregate_ab1_strat <- reclen_ab1_strat %>%
+  mutate(HALF = as.character(HALF)) %>%
+  left_join(LW_bound, by = "HALF") %>% #join data frame
+  mutate(w_mean = a * (LENGTH^b)) %>% #convert each length bin to mean weight 
+  mutate(recland_biomass_kg = LENGTH_FREQ * w_mean) %>% # convert catch in numbers to catch in weight (kg)
+  group_by(YEAR) %>%
+  summarise(TOTAL_KGS_LAND = sum(recland_biomass_kg, na.rm = TRUE),
+            TOTAL_MT_LAND = sum(recland_biomass_kg, na.rm = TRUE)/1000) %>% #divide by 1000 to get to mt
+  ungroup()
 #View(recland_year_aggregate_ab1_strat)
 
 ######## recreational discards #########
@@ -431,6 +460,7 @@ recdisc_num_strat <- recdisc_num %>%
   group_by(Year, REGION, HALF) %>%
   summarise(TOTAL_NUM_DISC_B2 = sum(`Released Alive (B2)`, na.rm = TRUE),
             TOTAL_NUM_DISC = TOTAL_NUM_DISC_B2*0.094) %>%
+  ungroup() %>%
   rename(YEAR = Year)
 
 #calculate discards at length 
@@ -447,6 +477,7 @@ reclen_b2_strat <- reclen %>%
     LENGTH = minlengthbin:maxlengthbin,
     fill = list(LENGTH_FREQ = 0)
   ) %>%
+  ungroup() %>%
   group_by(YEAR) %>%
   fill(HALF, REGION, .direction = "downup") %>%
   ungroup()
@@ -459,7 +490,8 @@ reclen_b2_strat <- reclen %>%
 reclen_b2_strat_plot <- reclen_b2_strat %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 plot(reclen_b2_strat_plot$proportion~reclen_b2_strat_plot$LENGTH, type = "h", lwd = 2)
 
@@ -467,22 +499,26 @@ plot(reclen_b2_strat_plot$proportion~reclen_b2_strat_plot$LENGTH, type = "h", lw
 north1 <- reclen_b2_strat %>% filter(REGION == "NORTH", HALF == 1) %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 north2 <- reclen_b2_strat %>% filter(REGION == "NORTH", HALF == 2) %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 south1 <- reclen_b2_strat %>% filter(REGION == "SOUTH", HALF == 1) %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 south2 <- reclen_b2_strat %>% filter(REGION == "SOUTH", HALF == 2) %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 plot(north1$proportion ~ north1$LENGTH, type = "h", lwd = 2)
 plot(north2$proportion ~ north2$LENGTH, type = "h", lwd = 2)
@@ -494,25 +530,29 @@ reclen_b2_strat_cumulative_north1 <- reclen_b2_strat %>%
   filter(REGION == "NORTH", HALF == 1) %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 reclen_b2_strat_cumulative_north2 <- reclen_b2_strat %>%
   filter(REGION == "NORTH", HALF == 2) %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 reclen_b2_strat_cumulative_south1 <- reclen_b2_strat %>%
   filter(REGION == "SOUTH", HALF == 1) %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 reclen_b2_strat_cumulative_south2 <- reclen_b2_strat %>%
   filter(REGION == "SOUTH", HALF == 2) %>%
   group_by(LENGTH) %>%
   summarise(TOTALLENGTHBIN = sum(LENGTH_FREQ), .groups = "drop") %>%
-  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN))
+  mutate(proportion = TOTALLENGTHBIN/sum(TOTALLENGTHBIN)) %>%
+  ungroup()
 
 reclen_b2_strat_cumulative_bound <- bind_rows(
   reclen_b2_strat_cumulative_north1 %>% mutate(REGION = "NORTH", HALF = 1),

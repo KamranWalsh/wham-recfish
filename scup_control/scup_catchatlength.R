@@ -15,7 +15,7 @@ library(purrr)
 #asap for things we need from it 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
 
-#input_asap <- prepare_wham_input(asap3) 
+input_asap <- prepare_wham_input(asap3) 
 
 ###### form recreational length comps #####
 
@@ -260,6 +260,27 @@ index_NECWIN_compile <- tibble(year = index_NECWIN[,1], index_agg = index_NECWIN
                                a7= index_NECWIN[,10], a8= index_NECWIN[,11], index_no = 1,
                                index_neff = index_NECWIN[,12])
 index_NECWIN_compile_agecomp <- index_NECWIN_compile %>%
+  rowwise() %>%
+  mutate(
+    total_age = sum(replace(c_across(a1:a8), c_across(a1:a8) == -999, NA), na.rm = TRUE),
+    across(a1:a8, 
+           ~ case_when(
+             .x == -999 ~ -999,
+             .x == 0 ~ 0,
+             TRUE ~ .x / total_age))
+  ) %>%
+  ungroup() %>%
+  select(-total_age)  %>%
+  mutate(across(everything(), ~ ifelse(is.na(.x), -999, .x)))
+
+#NECSPR 2 aggregate index units 2
+index_NECSPR <- asap3$dat$IAA_mats[[2]] 
+index_NECSPR_compile <- tibble(year = index_NECSPR[,1], index_agg = index_NECSPR[,2], index_cv = index_NECSPR[,3], 
+                               a1 = index_NECSPR[,4], a2 = index_NECSPR[,5], a3 = index_NECSPR[,6], 
+                               a4= index_NECSPR[,7], a5= index_NECSPR[,8], a6= index_NECSPR[,9], 
+                               a7= index_NECSPR[,10], a8= index_NECSPR[,11], index_no = 1,
+                               index_neff = index_NECSPR[,12])
+index_NECSPR_compile_agecomp <- index_NECSPR_compile %>%
   rowwise() %>%
   mutate(
     total_age = sum(replace(c_across(a1:a8), c_across(a1:a8) == -999, NA), na.rm = TRUE),
@@ -674,6 +695,8 @@ input_data$q <- asap3$dat$q_ini[1:input_data$n_indices] #rep(1.125e-10, times = 
 #n1 pars 
 input_data$N1_ini <- asap3$dat$N1_ini
 
+#need something to ideally specify M so we don't forget <- default is same as in ASAP file (0.2)
+
 ### now read in selectivity (whatever that ends up being) and prepare_wham_input ###
 
 #temporary workaround to toggle indices on and off until I figure out how to make use_indices from the manual data entry work for entire indices like it does when reading in ASAP file: 
@@ -682,20 +705,25 @@ input_data$N1_ini <- asap3$dat$N1_ini
 ReducedIndex = "Yes"
 
 if(ReducedIndex == "Yes"){
-  input_data$use_index_paa <- input_data$use_index_paa[,1:2] #pull the index columns that you want 
-  input_data$use_index_pal <- input_data$use_index_pal[,1:2]
-  input_data$use_indices <- input_data$use_indices[,1:2]
-  input_data$index_cv <- input_data$index_cv[,1:2] 
-  input_data$agg_indices <- input_data$agg_indices[,1:2]
-  input_data$units_indices <- input_data$units_indices[1:2] 
-  input_data$index_Neff <- input_data$index_Neff[,1:2]
-  input_data$n_indices <- 2
-  input_data$fracyr_indices <- input_data$fracyr_indices[,1:2]
-  input_data$index_paa <- input_data$index_paa[1:2,,]
-  input_data$waa_pointer_indices <- input_data$waa_pointer_indices[1:2]
-  input_data$selblock_pointer_indices <- input_data$selblock_pointer_indices[,1:2] #if this works I'll also need to find some way to reassign selectivity pointers easily 
-  input_data$q <- input_data$q[1:2]
+  input_data$use_index_paa <- input_data$use_index_paa[,c(1:2,8,10:11)] #pull the index columns that you want 
+  input_data$use_index_pal <- input_data$use_index_pal[,c(1:2,8,10:11)]
+  input_data$use_indices <- input_data$use_indices[,c(1:2,8,10:11)]
+  input_data$index_cv <- input_data$index_cv[,c(1:2,8,10:11)]
+  input_data$agg_indices <- input_data$agg_indices[,c(1:2,8,10:11)]
+  input_data$units_indices <- input_data$units_indices[c(1:2,8,10:11)]
+  input_data$index_Neff <- input_data$index_Neff[,c(1:2,8,10:11)]
+  input_data$n_indices <- 5
+  input_data$fracyr_indices <- input_data$fracyr_indices[,c(1:2,8,10:11)]
+  input_data$index_paa <- input_data$index_paa[c(1:2,8,10:11),,]
+  input_data$waa_pointer_indices <- input_data$waa_pointer_indices[c(1:2,8,10:11)]
+  input_data$selblock_pointer_indices <- input_data$selblock_pointer_indices[,c(1:2,8,10:11)] #if this works I'll also need to find some way to reassign selectivity pointers easily 
+  input_data$q <- input_data$q[c(1:2,8,10:11)]
 }
+
+#these need to be changed if you aren't keeping a sequential number of indices <- figure out some alternative for hard coding
+input_data$selblock_pointer_indices[,3] <- 19
+input_data$selblock_pointer_indices[,4] <- 20
+input_data$selblock_pointer_indices[,5] <- 21
 
 ### after prepare_wham_input (not sure where else to specify this) ###
 
