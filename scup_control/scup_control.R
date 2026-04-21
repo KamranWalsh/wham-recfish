@@ -332,9 +332,9 @@ check_convergence(fit_asap)
 #     initial_pars fleet block 8 age 3 = 0.5
 
 #. attempt8.8.3_improverecdisc12
-#     after 4/9/26 meeting 
+#     after 4/9/26 meeting (selectivity switch "attempt8.8.3_improverecdisc12")
 #     remove aggregate indices NECSPR, URIGSO, MAFALKG, NJKG, and make CTFAL, NYDEC decreasing logistic 
-#     logistic comm landing fleet blocks
+#     logistic comm and rec landing fleet blocks
 #     initial_pars fleet block 8 age 3 = 1
 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
@@ -345,7 +345,7 @@ asap3$dat$use_index_acomp <- c(1,0,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1)
 
 asap3$dat$use_index <- c(1,1,1,1,1,1,0,1,0,0,1,1,0,1,1,1,1)
 
-if(indices == "reduced"){
+if(indices == "all"){
   #reduced indices
   selectivity1 <-list(model = list(
     #fleet
@@ -441,6 +441,107 @@ if(indices == "reduced"){
     "none", "none", "none", "none",
     "none", "none","none", "none",
     "none", "none","none", "none", "none"
+  )
+  )
+}
+
+if(indices == "attempt8.8.3_improverecdisc12"){
+  #reduced indices
+  selectivity1 <-list(model = list(
+    #fleet
+    "logistic","logistic","age-specific","age-specific",
+    "logistic","logistic","age-specific","age-specific",
+    "logistic","age-specific","logistic","age-specific",
+    "logistic","age-specific","logistic","age-specific",
+    
+    #index
+    "age-specific",#"age-specific",
+    "decreasing-logistic","age-specific", 
+    "decreasing-logistic","decreasing-logistic",#"age-specific","age-specific",
+    "age-specific","age-specific","age-specific","age-specific"#,"age-specific"
+  ),
+  fix_pars =  list(
+    #fleets
+    
+    #blocks <- updated ones (reduced indices full SSM)
+    NULL, #c(4:8), #1 comm land 
+    NULL, #c(4:8), #2 comm land 
+    c(3),   #3 comm disc 
+    c(3,8), #4 comm disc  
+    NULL, #c(4:5,8), #5 rec land 
+    NULL, #c(5:8), #6 rec land 
+    c(2),   #7 rec disc 
+    c(3), #8 rec disc 
+    NULL, #c(4:8), #9 comm land 
+    c(3),   #10 comm disc 
+    NULL, #c(4:8), #11 rec land 
+    c(3), #12 rec disc 
+    NULL, #c(5:8), #13 comm land 
+    c(3),   #14 comm disc 
+    NULL, #c(5:8), #15 rec land 
+    c(3), #16 rec disc 
+    
+    #indices <- from ASAP except for NECFAL being decreasing logistic 
+    c(1,4:8),         #NECWIN
+    #c(1:2),             #NECSPR
+    NULL, #c(1,6:8),   #NECFAL
+    c(1:4),            #CTDEEP spr
+    NULL, #c(1,6:8),          #CTDEEP fal
+    NULL, #c(1,4:8),          #NYDEC
+    #c(1:8),            #MAFAL
+    #c(1:8),            #NJKG
+    #c(2:3),            #URIGSO
+    c(1:8),            #VIMSYOY
+    c(1:2,4:8),        #NEAMAP spr
+    c(1:2,4:8),          #NEAMAP fal
+    c(1,3:4)           #RIcoop
+    
+  ),
+  initial_pars = list(
+    #fleets <- reduced indices 
+    
+    c(2,0.3), #c(0.05,0.2,0.5,1,1,1,1,1),         #1 comm land 
+    c(2,0.3), #c(0.05,0.2,0.5,1,1,1,1,1),         #2 comm land 
+    c(0.25,0.5,1,0.1,0.1,0.1,0.1,0.1), #3 comm disc 
+    c(0.25,0.5,1,0.1,0.1,0.1,0.1,0.1), #4 comm disc 
+    c(2,0.3), #c(0.05,0.2,0.5,1,1,1,1,1),         #5 rec land 
+    c(2,0.3), #c(0.05,0.2,0.5,1,1,1,1,1),         #6 rec land 
+    c(0.5,1,0.5,0.1,0.1,0.1,0.1,0.1),  #7 rec disc 
+    c(0.5,0.5,1,0.5,0.1,0.1,0.1,0.1), #8 rec disc (full SSM) (age 3 changed from 1 to 0.5 because some of the earlier configurations with all the blocks needed it to run)
+    #c(0.5,0.5,1,0.1,0.1,0.1,0.1,0.1),  #8 rec disc (SCAA)
+    c(2,0.3), #c(0.05,0.2,0.5,1,1,1,1,1),         #9 comm land 
+    c(0.25,0.5,1,0.1,0.1,0.1,0.1,0.1), #10 comm disc 
+    c(2,0.3), #c(0.05,0.2,0.5,1,1,1,1,1),         #11 rec land 
+    c(0.5,0.5,1,1,0.1,0.1,0.1,0.1),    #12 rec disc 
+    c(2,0.3), #c(0.05,0.2,0.5,1,1,1,1,1),         #13 comm land 
+    c(0.25,0.5,1,0.1,0.1,0.1,0.1,0.1), #14 comm disc 
+    c(2,0.3), #c(0.05,0.2,0.5,1,1,1,1,1),         #15 rec land 
+    c(0.5,0.5,1,1,0.1,0.1,0.1,0.1),    #16 rec disc 
+    
+    #indices
+    c(0,1,1,0.1,0.1,0.1,0.1,0.1), #1 NECWIN
+    #c(0,1,1,1,1,1,1,1), #3 NECSPR
+    c(2,0.3), #3 NECFAL
+    c(0,1,1,1,1,1,1,1), #4 CTDEEP spr
+    c(2,0.3), #c(1,1,1,1,1,0.03,0.03,0.03), #5 CTDEEP fal
+    c(2,0.3), #c(1,1,1,0,0,0,0,0), #6 NYDEC
+    #c(1,1,1,0,0,0,0,0), #8 MAFAL
+    #c(1,1,1,0,0,0,0,0), #11 NJKG
+    #c(1,1,1,0,0,0,0,0), #12 URIGSO
+    c(1,0,0,0,0,0,0,0), #14 VIMSYOY
+    c(0,1,1,0,0,0,0,0), #15 NEAMAP spr
+    c(1,1,1,0,0,0,0,0), #16 NEAMAP fal
+    c(0.01,0.5,1,1,1,1,1,1) #17 RIcoop
+  ),
+  re = list(
+    "none", "none", "none", "none",
+    "none", "none", "none", "none",
+    "none", "none", "none", "none",
+    "none", "none", "none", "none",
+    
+    "none", "none" , "none", "none",
+    "none", "none","none", "none",
+    "none"#, "none","none", "none", "none"
   )
   )
 }
