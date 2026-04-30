@@ -336,10 +336,12 @@ check_convergence(fit_asap)
 #     remove aggregate indices NECSPR, URIGSO, MAFALKG, NJKG, and make CTFAL, NYDEC decreasing logistic 
 #     logistic comm and rec landing fleet blocks
 #     initial_pars fleet block 8 age 3 = 1
+#     in older WHAM growth version for some reason NEAMAP fal selectivity parameter age 3 also needs to be fixed (haven't checked to see if other configurations can be run in WHAM-growth without changing anything except attempt8.8.3_improverecdisc10)
+#. attempt8.8.3_improverecdisc12.2 = to have the same index selectivity configuration as WHAM-growth configuration growth9.6_moreindices4, change CTSPR to 1:7 and NEAMAP fal to c(1:3,8) when running age-structured model in WHAM-growth 
 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
 
-indices = "reduced" #switch for different index assumptions
+indices = "attempt8.8.3_improverecdisc12" #switch for different index assumptions
 
 asap3$dat$use_index_acomp <- c(1,0,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1)
 
@@ -445,6 +447,10 @@ if(indices == "all"){
   )
 }
 
+asap3$dat$use_index_acomp <- c(1,0,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1)
+
+asap3$dat$use_index <- c(1,0,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1)
+
 if(indices == "attempt8.8.3_improverecdisc12"){
   #reduced indices
   selectivity1 <-list(model = list(
@@ -493,7 +499,7 @@ if(indices == "attempt8.8.3_improverecdisc12"){
     #c(2:3),            #URIGSO
     c(1:8),            #VIMSYOY
     c(1:2,4:8),        #NEAMAP spr
-    c(1:2,4:8),          #NEAMAP fal
+    c(1:2,4:8),          #NEAMAP fal; fix age 3 as well in WHAM-growth for now   
     c(1,3:4)           #RIcoop
     
   ),
@@ -674,7 +680,7 @@ if(indices == "re_sel"){
 #catchability = list(re = c("iid", "iid","iid", "none","none", "none"))
 #M <- list(re_model=matrix("iid_y",1,1))
 
-# change rec landing and discard blocks  (if using indices == "reduced")
+# change rec landing and discard blocks  (if not using indices == "re_sel")
 asap3$dat$sel_block_assign[[3]][1:16] <- 5 # doesn't seem to change much compared to discards aside lower mgc; marginally helps convergence with all 12 indices
 asap3$dat$sel_block_assign[[4]][1:16] <- 7
 
@@ -684,7 +690,7 @@ input_asap <- prepare_wham_input(asap3,
                                  recruit_model = 2,
                                  #M = M,
                                  NAA_re = list(sigma="rec+1", cor="iid", #all of these more recent configurations I've been running as full SSM
-                                               N1_model = 1 #"age-specific-fe" if more recent WHAM
+                                               N1_model = 0 #"age-specific-fe" if more recent WHAM
                                  ), 
                                  age_comp = "multinomial" 
 ) 
@@ -693,7 +699,11 @@ fit_asap <- fit_wham(input_asap, do.retro = TRUE, do.osa = TRUE, do.sdrep = TRUE
 fit_asap$opt$convergence
 check_convergence(fit_asap)
 
-#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/scup2/attempt8.8.3_improverecdisc10", out.type = "pdf")
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/scup2/attempt8.8.3_improverecdisc10/attempt8.8.3_improverecdisc10.rds")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/scup2/attempt8.8.3_improverecdisc10/attempt8.8.3_improverecdisc10.rds")
+#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/scup2/attempt8.8.3_improverecdisc12.2", out.type = "pdf")
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/scup2/attempt8.8.3_improverecdisc12.2/attempt8.8.3_improverecdisc12.2.rds")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/scup2/attempt8.8.3_improverecdisc12.2/attempt8.8.3_improverecdisc12.2.rds")
+
+fit_asap <- make_osa_residuals3(fit_asap)
+
+nrow(fit_asap$OSA.agecomp)
 

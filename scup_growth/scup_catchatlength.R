@@ -698,41 +698,4 @@ input_data$N1_ini <- asap3$dat$N1_ini
 
 #need something to ideally specify M so we don't forget <- default is same as in ASAP file (0.2)
 
-### now read in selectivity (whatever that ends up being) and prepare_wham_input ###
-
-#temporary workaround to toggle indices on and off until I figure out how to make use_indices from the manual data entry work for entire indices like it does when reading in ASAP file: 
-
-#switch
-ReducedIndex = "Yes"
-
-if(ReducedIndex == "Yes"){
-  input_data$use_index_paa <- input_data$use_index_paa[,c(1:2)] #pull the index columns that you want 
-  input_data$use_index_pal <- input_data$use_index_pal[,c(1:2)]
-  input_data$use_indices <- input_data$use_indices[,c(1:2)]
-  input_data$index_cv <- input_data$index_cv[,c(1:2)]
-  input_data$agg_indices <- input_data$agg_indices[,c(1:2)]
-  input_data$units_indices <- input_data$units_indices[c(1:2)]
-  input_data$index_Neff <- input_data$index_Neff[,c(1:2)]
-  input_data$n_indices <- 5
-  input_data$fracyr_indices <- input_data$fracyr_indices[,c(1:2)]
-  input_data$index_paa <- input_data$index_paa[c(1:2),,]
-  input_data$waa_pointer_indices <- input_data$waa_pointer_indices[c(1:2)]
-  input_data$selblock_pointer_indices <- input_data$selblock_pointer_indices[,c(1:2)] #if this works I'll also need to find some way to reassign selectivity pointers easily 
-  input_data$q <- input_data$q[c(1:2)]
-}
-
-#these need to be changed if you aren't keeping a sequential number of indices <- figure out some alternative for hard coding
-input_data$selblock_pointer_indices[,3] <- 19
-input_data$selblock_pointer_indices[,4] <- 20
-input_data$selblock_pointer_indices[,5] <- 21
-
-### after prepare_wham_input (not sure where else to specify this) ###
-
-#assuming the prepare_wham_input file was called input1
-input1$par$mean_rec_pars <- input_asap$par$mean_rec_pars
-input1$par$log_F1 <- input_asap$par$log_F1
-input1$data$Fbar_ages <- 5
-
-### run model ###
-
-
+### now read in selectivity (whatever that ends up being) and prepare_wham_input (scup_growth.R) ###
