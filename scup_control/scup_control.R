@@ -1,7 +1,5 @@
 
 # code for "control" age-structured scup model 
-# simplified version with only NECWIN and NECFAL converges and has good fit/diagnostics with the fleet selectivity below, but has large retrospective pattern that treating all NAA as RE only marginally improves 
-# using all 12 assessment surveys dramatically improves retrospective pattern, especially with all NAA as RE, but has convergence issues unless most selectivity params are fixed
 
 library(wham) # syntax below would change depending on whether this was WHAM-growth or most recent WHAM 
 
@@ -337,7 +335,7 @@ check_convergence(fit_asap)
 #     logistic comm and rec landing fleet blocks
 #     initial_pars fleet block 8 age 3 = 1
 #     in older WHAM growth version for some reason NEAMAP fal selectivity parameter age 3 also needs to be fixed (haven't checked to see if other configurations can be run in WHAM-growth without changing anything except attempt8.8.3_improverecdisc10)
-#. attempt8.8.3_improverecdisc12.2 = to have the same index selectivity configuration as WHAM-growth configuration growth9.6_moreindices4, change CTSPR to 1:7 and NEAMAP fal to c(1:3,8) when running age-structured model in WHAM-growth 
+#. attempt8.8.3_improverecdisc12.2 = to have the same index selectivity configuration as WHAM-growth configuration growth9.6_moreindices4, change CTSPR to 1:7 and NEAMAP fall to c(1:3,8) when running age-structured model in WHAM-growth 
 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
 
@@ -695,7 +693,7 @@ input_asap <- prepare_wham_input(asap3,
                                  age_comp = "multinomial" 
 ) 
 
-fit_asap <- fit_wham(input_asap, do.retro = TRUE, do.osa = TRUE, do.sdrep = TRUE, do.check = TRUE)
+fit_asap <- fit_wham(input_asap, do.retro = FALSE, do.osa = TRUE, do.sdrep = TRUE, do.check = TRUE)
 fit_asap$opt$convergence
 check_convergence(fit_asap)
 

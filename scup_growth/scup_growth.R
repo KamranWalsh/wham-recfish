@@ -251,6 +251,8 @@ input1$data$selpars_est[14,] <- 0
 input1$data$selpars_est[15,] <- 0
 input1$data$selpars_est[16,] <- 0
 
+#input1$random = NULL
+
 ### run model ###
 
 my_model1 = wham::fit_wham(MakeADFun.silent = FALSE, input = input1, do.retro = FALSE, do.osa = FALSE) #OSA is not working properly for wham-growth; I might need to find some way to integrate newer OSA .hpp and recompile  
@@ -269,6 +271,4 @@ check_convergence(my_model1)
 # selectivity of all rec fleets is length-based double normal, all parameters for recreational landings freely estimated and half of recreational discards parameters freely estimated
 # starting/fixed parameter values taken from previous run 
 # aside from length data and length-based selectivity, configuration is otherwise identical to attempt8.8.3_improverecdisc12.2
-
-
 

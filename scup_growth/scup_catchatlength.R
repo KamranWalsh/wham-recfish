@@ -44,6 +44,8 @@ alldata_land <- alldata_land %>%
            fill = list(count = 0)) %>%
   ungroup()
 
+#saveRDS(alldata_land, "~/Desktop/WHAMdiscards/scupdata/alldata_land.rds)
+#alldata_land <- readRDS("~/Desktop/WHAMdiscards/scupdata/alldata_land.rds)
 
 #form csv file discard
 alldata_disc <- map_df(files_disc, read_lengthcomps)
@@ -53,6 +55,9 @@ alldata_disc <- alldata_disc %>%
            fill = list(count = 0)) %>%
   ungroup()
 
+#saveRDS(alldata_disc, "~/Desktop/WHAMdiscards/scupdata/alldata_disc.rds)
+#alldata_disc <- readRDS("~/Desktop/WHAMdiscards/scupdata/alldata_disc.rds)
+
 #pivot and sum into 2cm bins
 rec_land <- alldata_land %>% 
   pivot_wider( names_from = length, 
@@ -61,7 +66,7 @@ rec_land <- alldata_land %>%
 num_cols <- names(rec_land)[!is.na(suppressWarnings(as.numeric(names(rec_land))))]
 num_cols_sorted <- num_cols[order(as.numeric(num_cols))]
 rec_land <- rec_land %>% relocate(all_of(num_cols_sorted), .after = year)
-pairs <- split(num_cols, ceiling(seq_along(num_cols) / 2))
+pairs <- split(num_cols, ceiling(seq_along(num_cols) / 1)) #change this for length bins
 
 #function to sum 2cm bins
 summed_cols <- lapply(pairs, function(p) {
@@ -81,7 +86,7 @@ rec_land_summed <- bind_cols(
 )
 
 #rec land proportion at length 
-rec_land_prop <- rec_land_summed %>% select(1:31) %>% #not sure if I should keep this or just do the entire dataframe
+rec_land_prop <- rec_land_summed %>% select(1:60) %>% ##change this when adjusting bins; not sure if I should keep this or just do the entire dataframe
   rowwise() %>%
   mutate(
     total = sum(c_across(-year)),
@@ -100,7 +105,7 @@ rec_disc <- alldata_disc %>%
 num_cols <- names(rec_disc)[!is.na(suppressWarnings(as.numeric(names(rec_disc))))]
 num_cols_sorted <- num_cols[order(as.numeric(num_cols))]
 rec_disc <- rec_disc %>% relocate(all_of(num_cols_sorted), .after = year)
-pairs <- split(num_cols, ceiling(seq_along(num_cols) / 2))
+pairs <- split(num_cols, ceiling(seq_along(num_cols) / 1))  #change this for length bins
 
 #function to sum 2cm bins
 summed_cols <- lapply(pairs, function(p) {
@@ -120,7 +125,7 @@ rec_disc_summed <- bind_cols(
 )
 
 #rec disc proportion at length 
-rec_disc_prop <- rec_disc_summed %>% select(1:31) %>%
+rec_disc_prop <- rec_disc_summed %>% select(1:60) %>% #change this when adjusting bins
   rowwise() %>%
   mutate(
     total = sum(c_across(-year)),
@@ -561,7 +566,7 @@ indices_agecomp_bound <- rbind(index_NECWIN_compile_agecomp,
 input_data <- list()
 input_data$ages = 1:8
 input_data$years = 1984:2022 #length comps started in 1984 
-input_data$lengths = seq(from = 2, to = 60, by = 2) # length bins
+input_data$lengths = seq(from = 2, to = 60, by = 1) # length bins
 input_data$n_fleets = 4 # number of fleets
 input_data$n_indices = 12 # number of surveys 
 n_years = length(input_data$years)
@@ -574,6 +579,9 @@ n_lengths = length(input_data$lengths)
 input_data$agg_catch <- matrix(catch$catch, ncol = input_data$n_fleets, nrow = n_years) #Obs
 input_data$catch_cv = matrix(catch$catch_cv, ncol = input_data$n_fleets, nrow = n_years) # Obs error
 
+#adjust CV
+#input_data$catch_cv[,4] <- 0.22
+
 # Length comps (fishery): 
 
 #code to reorder 
@@ -581,8 +589,12 @@ len_comps2 <- len_comps %>%
   mutate(year = rep(input_data$years, input_data$n_fleets)) %>%
   arrange(year, fleet)
 
-input_data$catch_pal = array(as.matrix(len_comps2[,2:31]), dim = c(input_data$n_fleets, n_years, n_lengths)) 
+input_data$catch_pal = array(as.matrix(len_comps2[,2:60]), dim = c(input_data$n_fleets, n_years, n_lengths)) #change this when adjusting bins
 input_data$catch_NeffL = matrix(len_comps$neff, ncol = input_data$n_fleets, nrow = n_years) 
+
+#adjust NeffL 
+#input_data$catch_NeffL[,4][4] <- 1
+#input_data$catch_NeffL[,4][14] <- 1
 
 #Age comps (fishery):
 
