@@ -428,14 +428,13 @@ clnd.f <- comland %>%
   complete(YEAR, HALF, GROUP, fill = list(weight = 0)) # Generate all combinations and fill missing weights with 0 automatically
 
 ## 2.4 Read Commercial Discards ----
-comdisc <- read_csv(here("~/Desktop/WHAMdiscards/bluefishdata", paste0("BLF_COMDISC_1989_", trm.yr, ".csv")), show_col_types = FALSE) %>%
-  rename(D2 = `D2 (lbs)`)
+comdisc <- read_csv(here("~/Desktop/WHAMdiscards/bluefishdata", paste0("BLF_COMDISC_1989_", trm.yr, ".csv")), show_col_types = FALSE)
 
 ## 2.5 Process Quarterly Discards ----
 cdis_quarterly <- comdisc %>%
   filter(GROUP %in% c("NORTH", "SOUTH")) %>%
   group_by(YEAR, QTR, GROUP) %>%
-  summarise(weight = sum(D2, na.rm = TRUE), .groups = "drop") %>%
+  summarise(weight = sum(`D2 (lbs)`, na.rm = TRUE), .groups = "drop") %>%
   complete(YEAR, QTR, GROUP, fill = list(weight = 0)) # Fill in missing combinations with 0 
 
 # Separate regional objects for downstream code::
@@ -514,147 +513,79 @@ wide_mn <- grid_mn %>%
 final_mn <- wide_mn %>%
   group_by(YEAR, GROUP) %>%
   mutate(
-    # Pre-calculate the combined fallback pools
-    Q1_ALL = SQ1 + MQ1 + LQ1 + UQ1,
-    Q2_ALL = SQ2 + MQ2 + LQ2 + UQ2,
-    Q3_ALL = SQ3 + MQ3 + LQ3 + UQ3,
-    Q4_ALL = SQ4 + MQ4 + LQ4 + UQ4,
-    
-    H1_ALL = Q1_ALL + Q2_ALL,
-    H2_ALL = Q3_ALL + Q4_ALL,
+    # Fallback pools
+    Q1_ALL = SQ1 + MQ1 + LQ1 + UQ1, Q2_ALL = SQ2 + MQ2 + LQ2 + UQ2,
+    Q3_ALL = SQ3 + MQ3 + LQ3 + UQ3, Q4_ALL = SQ4 + MQ4 + LQ4 + UQ4,
+    H1_ALL = Q1_ALL + Q2_ALL, H2_ALL = Q3_ALL + Q4_ALL,
     ANN_ALL = H1_ALL + H2_ALL,
     
     # -- SMALL --
-    S1 = SQ1,
-    S1 = if(sum(S1) == 0) SQ2 else S1,
-    S1 = if(sum(S1) == 0) SQ3 else S1,
-    S1 = if(sum(S1) == 0) SQ4 else S1,
-    S1 = if(sum(S1) == 0) Q1_ALL else S1,
-    S1 = if(sum(S1) == 0) H1_ALL else S1,
-    S1 = if(sum(S1) == 0) ANN_ALL else S1,
+    S1 = SQ1, S1 = if(sum(S1) < 5) SQ2 else S1, S1 = if(sum(S1) < 5) SQ3 else S1,
+    S1 = if(sum(S1) < 5) SQ4 else S1, S1 = if(sum(S1) < 5) Q1_ALL else S1,
+    S1 = if(sum(S1) < 5) H1_ALL else S1, S1 = if(sum(S1) < 5) ANN_ALL else S1,
     
-    S2 = SQ2,
-    S2 = if(sum(S2) == 0) SQ1 else S2,
-    S2 = if(sum(S2) == 0) SQ3 else S2,
-    S2 = if(sum(S2) == 0) SQ4 else S2,
-    S2 = if(sum(S2) == 0) Q2_ALL else S2,
-    S2 = if(sum(S2) == 0) H1_ALL else S2,
-    S2 = if(sum(S2) == 0) ANN_ALL else S2,
+    S2 = SQ2, S2 = if(sum(S2) < 5) SQ1 else S2, S2 = if(sum(S2) < 5) SQ3 else S2,
+    S2 = if(sum(S2) < 5) SQ4 else S2, S2 = if(sum(S2) < 5) Q2_ALL else S2,
+    S2 = if(sum(S2) < 5) H1_ALL else S2, S2 = if(sum(S2) < 5) ANN_ALL else S2,
     
-    S3 = SQ3,
-    S3 = if(sum(S3) == 0) SQ4 else S3,
-    S3 = if(sum(S3) == 0) SQ2 else S3,
-    S3 = if(sum(S3) == 0) SQ1 else S3,
-    S3 = if(sum(S3) == 0) Q3_ALL else S3,
-    S3 = if(sum(S3) == 0) H2_ALL else S3,
-    S3 = if(sum(S3) == 0) ANN_ALL else S3,
+    S3 = SQ3, S3 = if(sum(S3) < 5) SQ4 else S3, S3 = if(sum(S3) < 5) SQ2 else S3,
+    S3 = if(sum(S3) < 5) SQ1 else S3, S3 = if(sum(S3) < 5) Q3_ALL else S3,
+    S3 = if(sum(S3) < 5) H2_ALL else S3, S3 = if(sum(S3) < 5) ANN_ALL else S3,
     
-    S4 = SQ4,
-    S4 = if(sum(S4) == 0) SQ3 else S4,
-    S4 = if(sum(S4) == 0) SQ2 else S4,
-    S4 = if(sum(S4) == 0) SQ1 else S4,
-    S4 = if(sum(S4) == 0) Q4_ALL else S4,
-    S4 = if(sum(S4) == 0) H2_ALL else S4,
-    S4 = if(sum(S4) == 0) ANN_ALL else S4,
+    S4 = SQ4, S4 = if(sum(S4) < 5) SQ3 else S4, S4 = if(sum(S4) < 5) SQ2 else S4,
+    S4 = if(sum(S4) < 5) SQ1 else S4, S4 = if(sum(S4) < 5) Q4_ALL else S4,
+    S4 = if(sum(S4) < 5) H2_ALL else S4, S4 = if(sum(S4) < 5) ANN_ALL else S4,
     
     # -- MEDIUM --
-    M1 = MQ1,
-    M1 = if(sum(M1) == 0) MQ2 else M1,
-    M1 = if(sum(M1) == 0) MQ3 else M1,
-    M1 = if(sum(M1) == 0) MQ4 else M1,
-    M1 = if(sum(M1) == 0) Q1_ALL else M1,
-    M1 = if(sum(M1) == 0) H1_ALL else M1,
-    M1 = if(sum(M1) == 0) ANN_ALL else M1,
+    M1 = MQ1, M1 = if(sum(M1) < 5) MQ2 else M1, M1 = if(sum(M1) < 5) MQ3 else M1,
+    M1 = if(sum(M1) < 5) MQ4 else M1, M1 = if(sum(M1) < 5) Q1_ALL else M1,
+    M1 = if(sum(M1) < 5) H1_ALL else M1, M1 = if(sum(M1) < 5) ANN_ALL else M1,
     
-    M2 = MQ2,
-    M2 = if(sum(M2) == 0) MQ1 else M2,
-    M2 = if(sum(M2) == 0) MQ3 else M2,
-    M2 = if(sum(M2) == 0) MQ4 else M2,
-    M2 = if(sum(M2) == 0) Q2_ALL else M2,
-    M2 = if(sum(M2) == 0) H1_ALL else M2,
-    M2 = if(sum(M2) == 0) ANN_ALL else M2,
+    M2 = MQ2, M2 = if(sum(M2) < 5) MQ1 else M2, M2 = if(sum(M2) < 5) MQ3 else M2,
+    M2 = if(sum(M2) < 5) MQ4 else M2, M2 = if(sum(M2) < 5) Q2_ALL else M2,
+    M2 = if(sum(M2) < 5) H1_ALL else M2, M2 = if(sum(M2) < 5) ANN_ALL else M2,
     
-    M3 = MQ3,
-    M3 = if(sum(M3) == 0) MQ4 else M3,
-    M3 = if(sum(M3) == 0) MQ2 else M3,
-    M3 = if(sum(M3) == 0) MQ1 else M3,
-    M3 = if(sum(M3) == 0) Q3_ALL else M3,
-    M3 = if(sum(M3) == 0) H2_ALL else M3,
-    M3 = if(sum(M3) == 0) ANN_ALL else M3,
+    M3 = MQ3, M3 = if(sum(M3) < 5) MQ4 else M3, M3 = if(sum(M3) < 5) MQ2 else M3,
+    M3 = if(sum(M3) < 5) MQ1 else M3, M3 = if(sum(M3) < 5) Q3_ALL else M3,
+    M3 = if(sum(M3) < 5) H2_ALL else M3, M3 = if(sum(M3) < 5) ANN_ALL else M3,
     
-    M4 = MQ4,
-    M4 = if(sum(M4) == 0) MQ3 else M4,
-    M4 = if(sum(M4) == 0) MQ2 else M4,
-    M4 = if(sum(M4) == 0) MQ1 else M4,
-    M4 = if(sum(M4) == 0) Q4_ALL else M4,
-    M4 = if(sum(M4) == 0) H2_ALL else M4,
-    M4 = if(sum(M4) == 0) ANN_ALL else M4,
+    M4 = MQ4, M4 = if(sum(M4) < 5) MQ3 else M4, M4 = if(sum(M4) < 5) MQ2 else M4,
+    M4 = if(sum(M4) < 5) MQ1 else M4, M4 = if(sum(M4) < 5) Q4_ALL else M4,
+    M4 = if(sum(M4) < 5) H2_ALL else M4, M4 = if(sum(M4) < 5) ANN_ALL else M4,
     
     # -- LARGE --
-    L1 = LQ1,
-    L1 = if(sum(L1) == 0) LQ2 else L1,
-    L1 = if(sum(L1) == 0) LQ3 else L1,
-    L1 = if(sum(L1) == 0) LQ4 else L1,
-    L1 = if(sum(L1) == 0) Q1_ALL else L1,
-    L1 = if(sum(L1) == 0) H1_ALL else L1,
-    L1 = if(sum(L1) == 0) ANN_ALL else L1,
+    L1 = LQ1, L1 = if(sum(L1) < 5) LQ2 else L1, L1 = if(sum(L1) < 5) LQ3 else L1,
+    L1 = if(sum(L1) < 5) LQ4 else L1, L1 = if(sum(L1) < 5) Q1_ALL else L1,
+    L1 = if(sum(L1) < 5) H1_ALL else L1, L1 = if(sum(L1) < 5) ANN_ALL else L1,
     
-    L2 = LQ2,
-    L2 = if(sum(L2) == 0) LQ1 else L2,
-    L2 = if(sum(L2) == 0) LQ3 else L2,
-    L2 = if(sum(L2) == 0) LQ4 else L2,
-    L2 = if(sum(L2) == 0) Q2_ALL else L2,
-    L2 = if(sum(L2) == 0) H1_ALL else L2,
-    L2 = if(sum(L2) == 0) ANN_ALL else L2,
+    L2 = LQ2, L2 = if(sum(L2) < 5) LQ1 else L2, L2 = if(sum(L2) < 5) LQ3 else L2,
+    L2 = if(sum(L2) < 5) LQ4 else L2, L2 = if(sum(L2) < 5) Q2_ALL else L2,
+    L2 = if(sum(L2) < 5) H1_ALL else L2, L2 = if(sum(L2) < 5) ANN_ALL else L2,
     
-    L3 = LQ3,
-    L3 = if(sum(L3) == 0) LQ4 else L3,
-    L3 = if(sum(L3) == 0) LQ2 else L3,
-    L3 = if(sum(L3) == 0) LQ1 else L3,
-    L3 = if(sum(L3) == 0) Q3_ALL else L3,
-    L3 = if(sum(L3) == 0) H2_ALL else L3,
-    L3 = if(sum(L3) == 0) ANN_ALL else L3,
+    L3 = LQ3, L3 = if(sum(L3) < 5) LQ4 else L3, L3 = if(sum(L3) < 5) LQ2 else L3,
+    L3 = if(sum(L3) < 5) LQ1 else L3, L3 = if(sum(L3) < 5) Q3_ALL else L3,
+    L3 = if(sum(L3) < 5) H2_ALL else L3, L3 = if(sum(L3) < 5) ANN_ALL else L3,
     
-    L4 = LQ4,
-    L4 = if(sum(L4) == 0) LQ3 else L4,
-    L4 = if(sum(L4) == 0) LQ2 else L4,
-    L4 = if(sum(L4) == 0) LQ1 else L4,
-    L4 = if(sum(L4) == 0) Q4_ALL else L4,
-    L4 = if(sum(L4) == 0) H2_ALL else L4,
-    L4 = if(sum(L4) == 0) ANN_ALL else L4,
+    L4 = LQ4, L4 = if(sum(L4) < 5) LQ3 else L4, L4 = if(sum(L4) < 5) LQ2 else L4,
+    L4 = if(sum(L4) < 5) LQ1 else L4, L4 = if(sum(L4) < 5) Q4_ALL else L4,
+    L4 = if(sum(L4) < 5) H2_ALL else L4, L4 = if(sum(L4) < 5) ANN_ALL else L4,
     
     # -- UNCLASSIFIED --
-    U1 = UQ1,
-    U1 = if(sum(U1) == 0) UQ2 else U1,
-    U1 = if(sum(U1) == 0) UQ3 else U1,
-    U1 = if(sum(U1) == 0) UQ4 else U1,
-    U1 = if(sum(U1) == 0) Q1_ALL else U1,
-    U1 = if(sum(U1) == 0) H1_ALL else U1,
-    U1 = if(sum(U1) == 0) ANN_ALL else U1,
+    U1 = UQ1, U1 = if(sum(U1) < 5) UQ2 else U1, U1 = if(sum(U1) < 5) UQ3 else U1,
+    U1 = if(sum(U1) < 5) UQ4 else U1, U1 = if(sum(U1) < 5) Q1_ALL else U1,
+    U1 = if(sum(U1) < 5) H1_ALL else U1, U1 = if(sum(U1) < 5) ANN_ALL else U1,
     
-    U2 = UQ2,
-    U2 = if(sum(U2) == 0) UQ1 else U2,
-    U2 = if(sum(U2) == 0) UQ3 else U2,
-    U2 = if(sum(U2) == 0) UQ4 else U2,
-    U2 = if(sum(U2) == 0) Q2_ALL else U2,
-    U2 = if(sum(U2) == 0) H1_ALL else U2,
-    U2 = if(sum(U2) == 0) ANN_ALL else U2,
+    U2 = UQ2, U2 = if(sum(U2) < 5) UQ1 else U2, U2 = if(sum(U2) < 5) UQ3 else U2,
+    U2 = if(sum(U2) < 5) UQ4 else U2, U2 = if(sum(U2) < 5) Q2_ALL else U2,
+    U2 = if(sum(U2) < 5) H1_ALL else U2, U2 = if(sum(U2) < 5) ANN_ALL else U2,
     
-    U3 = UQ3,
-    U3 = if(sum(U3) == 0) UQ4 else U3,
-    U3 = if(sum(U3) == 0) UQ2 else U3,
-    U3 = if(sum(U3) == 0) UQ1 else U3,
-    U3 = if(sum(U3) == 0) Q3_ALL else U3,
-    U3 = if(sum(U3) == 0) H2_ALL else U3,
-    U3 = if(sum(U3) == 0) ANN_ALL else U3,
+    U3 = UQ3, U3 = if(sum(U3) < 5) UQ4 else U3, U3 = if(sum(U3) < 5) UQ2 else U3,
+    U3 = if(sum(U3) < 5) UQ1 else U3, U3 = if(sum(U3) < 5) Q3_ALL else U3,
+    U3 = if(sum(U3) < 5) H2_ALL else U3, U3 = if(sum(U3) < 5) ANN_ALL else U3,
     
-    U4 = UQ4,
-    U4 = if(sum(U4) == 0) UQ3 else U4,
-    U4 = if(sum(U4) == 0) UQ2 else U4,
-    U4 = if(sum(U4) == 0) UQ1 else U4,
-    U4 = if(sum(U4) == 0) Q4_ALL else U4,
-    U4 = if(sum(U4) == 0) H2_ALL else U4,
-    U4 = if(sum(U4) == 0) ANN_ALL else U4
+    U4 = UQ4, U4 = if(sum(U4) < 5) UQ3 else U4, U4 = if(sum(U4) < 5) UQ2 else U4,
+    U4 = if(sum(U4) < 5) UQ1 else U4, U4 = if(sum(U4) < 5) Q4_ALL else U4,
+    U4 = if(sum(U4) < 5) H2_ALL else U4, U4 = if(sum(U4) < 5) ANN_ALL else U4
   ) %>%
   ungroup()
 
@@ -666,11 +597,7 @@ formatted_mn <- final_mn %>%
   select(YEAR, LENGTH, COL_NAME, FINAL_NUM)
 
 ## 4.4 Apply Borrowing Logic (Florida Group) ----
-grid_f <- expand_grid(
-  YEAR = Years,
-  HALF = 1:2,
-  LENGTH = 1:100
-) %>%
+grid_f <- expand_grid(YEAR = Years, HALF = 1:2, LENGTH = 1:100) %>%
   left_join(comlen.f %>% group_by(YEAR, HALF, LENGTH) %>% summarise(NUM=sum(NUM), .groups="drop"),
             by = c("YEAR", "HALF", "LENGTH")) %>%
   mutate(NUM = replace_na(NUM, 0)) %>%
@@ -684,14 +611,21 @@ formatted_f <- grid_f %>%
   left_join(n_uncl, by = c("YEAR", "LENGTH")) %>%
   group_by(YEAR) %>%
   mutate(
+    # Baseline temporal definitions
     FH1_BASE = if(YEAR[1] < 1992) U1 + U2 else FH1,
     FH2_BASE = if(YEAR[1] < 1992) U3 + U4 else FH2,
     
-    F1 = FH1_BASE,
-    F1 = if(sum(F1) == 0) FH2_BASE else F1,
+    # 1. Start with the baseline
+    F1 = FH1_BASE, 
+    # 2. If < 5 fish, try borrowing from Half 2
+    F1 = if(sum(F1) < 5) FH2_BASE else F1,
+    # 3. If STILL < 5 fish, borrow North Carolina's Half 1 (U1+U2)
+    F1 = if(sum(F1) < 5) U1 + U2 else F1,
     
-    F2 = FH2_BASE,
-    F2 = if(sum(F2) == 0) FH1_BASE else F2
+    # Apply identical 3-step safety net to Half 2
+    F2 = FH2_BASE, 
+    F2 = if(sum(F2) < 5) FH1_BASE else F2,
+    F2 = if(sum(F2) < 5) U3 + U4 else F2
   ) %>%
   ungroup() %>%
   select(YEAR, LENGTH, F1, F2) %>%
@@ -1025,10 +959,6 @@ comcatchatlength_strat <- Stock_CAL_Years_as_Rows %>%
   rename(LENGTH = L,
          catchatlength_total = value)
 
-comcatchatlength_strat_1985 <- comcatchatlength_strat %>% filter(YEAR == 1985) %>%
-  mutate(prop = catchatlength_total/sum(catchatlength_total))
-
-plot(comcatchatlength_strat_1985$prop~comcatchatlength_strat_1985$LENGTH, type = "h")
 
 # PREPARE WHAM INPUT FILE ########
 
@@ -1073,7 +1003,7 @@ com_land <- alldata_comm %>%
 num_cols <- names(com_land)[!is.na(suppressWarnings(as.numeric(names(com_land))))]
 num_cols_sorted <- num_cols[order(as.numeric(num_cols))]
 com_land <- com_land %>% relocate(all_of(num_cols_sorted), .after = year)
-pairs <- split(num_cols, ceiling(seq_along(num_cols) / 1))
+pairs <- split(num_cols, ceiling(seq_along(num_cols) / 2))
 
 #function to sum 2cm bins
 summed_cols <- lapply(pairs, function(p) {
@@ -1115,7 +1045,7 @@ rec_land <- alldata_rec %>%
 num_cols <- names(rec_land)[!is.na(suppressWarnings(as.numeric(names(rec_land))))]
 num_cols_sorted <- num_cols[order(as.numeric(num_cols))]
 rec_land <- rec_land %>% relocate(all_of(num_cols_sorted), .after = year)
-pairs <- split(num_cols, ceiling(seq_along(num_cols) / 1))
+pairs <- split(num_cols, ceiling(seq_along(num_cols) / 2))
 
 #function to sum 2cm bins
 summed_cols <- lapply(pairs, function(p) {
@@ -1431,7 +1361,7 @@ indices_agecomp_bound <- rbind(
 input_data <- list()
 input_data$ages = 1:7
 input_data$years = 1985:2024 #length comps started in 1984 
-input_data$lengths = seq(from = 1, to = 100, by = 1) # length bins
+input_data$lengths = seq(from = 1.5, to = 99.5, by = 2) # length bins
 input_data$n_fleets = as.integer(2) # number of fleets
 input_data$n_indices = as.integer(9) # number of surveys 
 n_years = length(input_data$years)
@@ -1451,7 +1381,7 @@ len_comps2 <- len_comps %>%
   mutate(year = rep(input_data$years, input_data$n_fleets)) %>%
   arrange(year, fleet)
 
-input_data$catch_pal = array(as.matrix(len_comps2[,2:100]), dim = c(input_data$n_fleets, n_years, n_lengths)) #34 for 3cm, 100 for 1cm, 50 for 2cm
+input_data$catch_pal = array(as.matrix(len_comps2[,2:50]), dim = c(input_data$n_fleets, n_years, n_lengths)) #34 for 3cm, 100 for 1cm, 50 for 2cm
 input_data$catch_NeffL = matrix(len_comps$neff, ncol = input_data$n_fleets, nrow = n_years) 
 
 #Age comps (fishery):

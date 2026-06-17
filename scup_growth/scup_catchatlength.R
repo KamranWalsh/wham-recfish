@@ -66,7 +66,7 @@ rec_land <- alldata_land %>%
 num_cols <- names(rec_land)[!is.na(suppressWarnings(as.numeric(names(rec_land))))]
 num_cols_sorted <- num_cols[order(as.numeric(num_cols))]
 rec_land <- rec_land %>% relocate(all_of(num_cols_sorted), .after = year)
-pairs <- split(num_cols, ceiling(seq_along(num_cols) / 1)) #change this for length bins
+pairs <- split(num_cols, ceiling(seq_along(num_cols) / 2)) #change this for length bins
 
 #function to sum 2cm bins
 summed_cols <- lapply(pairs, function(p) {
@@ -105,7 +105,7 @@ rec_disc <- alldata_disc %>%
 num_cols <- names(rec_disc)[!is.na(suppressWarnings(as.numeric(names(rec_disc))))]
 num_cols_sorted <- num_cols[order(as.numeric(num_cols))]
 rec_disc <- rec_disc %>% relocate(all_of(num_cols_sorted), .after = year)
-pairs <- split(num_cols, ceiling(seq_along(num_cols) / 1))  #change this for length bins
+pairs <- split(num_cols, ceiling(seq_along(num_cols) / 2))  #change this for length bins
 
 #function to sum 2cm bins
 summed_cols <- lapply(pairs, function(p) {
@@ -566,7 +566,7 @@ indices_agecomp_bound <- rbind(index_NECWIN_compile_agecomp,
 input_data <- list()
 input_data$ages = 1:8
 input_data$years = 1984:2022 #length comps started in 1984 
-input_data$lengths = seq(from = 2, to = 60, by = 1) # length bins
+input_data$lengths = seq(from = 1.5, to = 59.5, by = 2) # length bins
 input_data$n_fleets = 4 # number of fleets
 input_data$n_indices = 12 # number of surveys 
 n_years = length(input_data$years)
@@ -589,7 +589,7 @@ len_comps2 <- len_comps %>%
   mutate(year = rep(input_data$years, input_data$n_fleets)) %>%
   arrange(year, fleet)
 
-input_data$catch_pal = array(as.matrix(len_comps2[,2:60]), dim = c(input_data$n_fleets, n_years, n_lengths)) #change this when adjusting bins
+input_data$catch_pal = array(as.matrix(len_comps2[,2:31]), dim = c(input_data$n_fleets, n_years, n_lengths)) #change this when adjusting bins
 input_data$catch_NeffL = matrix(len_comps$neff, ncol = input_data$n_fleets, nrow = n_years) 
 
 #adjust NeffL 
