@@ -135,7 +135,7 @@ input2 = prepare_wham_input(
                 SD_vals = c(1,9), 
                 SD_est = 1:2,
                 re = c("none", "none", "none")), 
-  LW = list(init_vals = c(0.0000126, 3), re = c("none", "none"), est_pars = NULL) 
+  LW = list(init_vals = c(0.0000126, 3), re = c("none", "none"), est_pars = NULL) #averaged assessment L-W: 0.0000126, 3, model-estimated L-W: 0.0002401833 1.4885431833
 )
 
 #bluefishgrowth2_11 (fixing all LAA) & 12 (fixing some LAA) <- nonparametric LAA for age-length transition and for biomass 
@@ -159,7 +159,7 @@ input2 = prepare_wham_input(
                 N1_pars = input_data$N1_ini),
   selectivity = selectivity1,
   age_comp = "multinomial",
-  LAA = list(c(12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,2,4,7), SD_vals = c(1,9), SD_est = c(1:2))
+  LAA = list(c(12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,3,5,7), SD_vals = c(1,9), SD_est = c(1:2))
 )
 
 #bluefishgrowth2_13 (fixing all LAA) & 14 (fixing some LAA) <- nonparametric LAA for age-length transition and for biomass
@@ -173,7 +173,7 @@ input2 = prepare_wham_input(
   selectivity = selectivity1,
   age_comp = "multinomial",
   LAA = list(c(12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = NULL, SD_vals = c(1,9), SD_est = c(1:2)),
-  LW = list(init_vals = c(0.0000126, 3), re = c("none", "none"), est_pars = NULL) 
+  LW = list(init_vals = c(0.0000126, 3), re = c("none", "none"), est_pars = NULL) #averaged assessment L-W: 0.0000126, 3, model-estimated L-W: 0.0006110429 1.3463260491
 )
 
 #bluefishgrowth2_14
@@ -184,8 +184,8 @@ input2 = prepare_wham_input(
                 N1_pars = input_data$N1_ini),
   selectivity = selectivity1,
   age_comp = "multinomial",
-  LAA = list(c(12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,2,4,7), SD_vals = c(1,9), SD_est = c(1:2)),
-  LW = list(init_vals = c(0.0000126, 3), re = c("none", "none"), est_pars = NULL) 
+  LAA = list(c(12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,3,5,7), SD_vals = c(1,9), SD_est = c(1:2)),
+  LW = list(init_vals = c(0.0000126, 3), re = c("none", "none"), est_pars = NULL) #averaged assessment L-W: 0.0000126, 3, model-estimated L-W: 0.003653809 0.855521643
 )
 
 #not sure where else to specify this
@@ -213,14 +213,14 @@ fit_asap <- fit_wham(input2, do.retro = FALSE, do.osa = FALSE, do.sdrep = TRUE)
 fit_asap$opt$convergence
 check_convergence(fit_asap)
 
-#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_14", out.type = "pdf")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_14/bluefishgrowth2_14.rds")
+#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_14/bluefishgrowth2_14_2selblocks", out.type = "pdf")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_14/bluefishgrowth2_14_2selblocks/bluefishgrowth2_14_2selblocks.rds")
 
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/growth1/growth1_5/growth1_5_2/growth1_5_2.rds") 6.51e-12 
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_10/bluefishgrowth2_10.rds") 1.23e-10 
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/growth1/growth1_5/growth1_5_2/growth1_5_2.rds") 6.51e-12
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_10/bluefishgrowth2_10.rds") 1.23e-10, 8.41e-12  
 #fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_11/bluefishgrowth2_11.rds") 4.02e-07 
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_12/bluefishgrowth2_12.rds") 6.45e-05 
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_13/bluefishgrowth2_13.rds") 1.07e-05
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_14/bluefishgrowth2_14.rds") 2.94e-04
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_12/bluefishgrowth2_12.rds") 9.06e-11 
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_13/bluefishgrowth2_13.rds") 1.07e-05, 9.14e-08
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_14/bluefishgrowth2_14.rds") 3.71e-12 
 
 
