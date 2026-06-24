@@ -197,7 +197,7 @@ input2$par$M_a <- input_asap$par$M_a #I guess do this for now until we figure ou
 
 # pull starting guesses for selectivity parameters from previously estimated values for bluefishgrowth2_10 and bluefishgrowth2_13
 #my_modelsave2 <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/growth1/growth1_4/growth1_4_pullpars.rds")
-#my_modelsave <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/growth1/growth1_5/growth1_5_2/growth1_5_2.rds")
+#my_modelsave2 <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/growth1/growth1_5/growth1_5_2/growth1_5_2.rds")
 
 #comm
 input2$par$logit_selpars[1,] <- my_modelsave2$rep$logit_selpars[1,] 
@@ -209,12 +209,12 @@ input2$par$logit_selpars[2,] <- my_modelsave2$rep$logit_selpars[2,]
 ##input2$par$logit_selpars[5,] <- my_modelsave2$rep$logit_selpars[5,]
 
 ### run model ###
-fit_asap <- fit_wham(input2, do.retro = FALSE, do.osa = FALSE, do.sdrep = TRUE)
+fit_asap <- fit_wham(input2, do.retro = TRUE, do.osa = FALSE, do.sdrep = TRUE)
 fit_asap$opt$convergence
 check_convergence(fit_asap)
 
-#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_14/bluefishgrowth2_14_2selblocks", out.type = "pdf")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_14/bluefishgrowth2_14_2selblocks/bluefishgrowth2_14_2selblocks.rds")
+#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_12", out.type = "pdf")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_12/bluefishgrowth2_12.rds")
 
 #fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/growth1/growth1_5/growth1_5_2/growth1_5_2.rds") 6.51e-12
 #fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth1/bluefish_growthmodels/bluefishgrowth2_10/bluefishgrowth2_10.rds") 1.23e-10, 8.41e-12  
