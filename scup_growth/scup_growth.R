@@ -1,8 +1,9 @@
 
 #early WHAM-growth model runs fitting to scup catch-at-length data 
 
+#pak::pkg_install("GiancarloMCorrea/wham@growth", lib = "~/Desktop/WHAM/WHAMgrowth")
+library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth")
 library(readxl)
-library(wham)
 library(ggplot2)
 library(dplyr)
 library(readr) 
@@ -393,11 +394,12 @@ input1$par$logit_selpars[6,] <- my_modelsave2$rep$logit_selpars[12,]
 
 ### run model ###
 
-my_model1 = wham::fit_wham(MakeADFun.silent = FALSE, input = input1, do.retro = FALSE, do.osa = FALSE) #OSA is not working properly for wham-growth; I might need to find some way to integrate newer OSA .hpp and recompile  
+my_model1 = fit_wham(MakeADFun.silent = FALSE, input = input1, do.retro = FALSE, do.osa = FALSE) #OSA is not working properly for wham-growth; I might need to find some way to integrate newer OSA .hpp and recompile  
 check_convergence(my_model1)
 
 #plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth1/growth13_midpoint", out.type = "pdf") #should start doing pdf to save storage space
 #saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth1/growth13_midpoint/growth13_midpoint.rds")
+#my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth1/growth13_midpoint/growth13_midpoint.rds")
 
 #my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth1/growth13_midpoint/growth13_midpoint.rds") 4.89e-06 
 #my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth1/scupgrowth3_midpoint/scupgrowth3_midpoint.rds") 1.65e-08 

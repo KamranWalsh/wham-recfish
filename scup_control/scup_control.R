@@ -1,7 +1,9 @@
 
 # code for "control" age-structured scup model 
 
-library(wham) # syntax below would change depending on whether this was WHAM-growth or most recent WHAM 
+#pak::pkg_install("GiancarloMCorrea/wham@growth", lib = "~/Desktop/WHAM/WHAMgrowth")
+library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth")
+#library(wham) # syntax below would change depending on whether this was WHAM-growth or most recent WHAM 
 
 ##############################################
 ############### more recent runs #############
@@ -69,7 +71,7 @@ if(indices == "attempt8.8.3_improverecdisc12"){
     c(1,4:8),         #NECWIN
     #c(1:2),             #NECSPR
     NULL, #c(1,6:8),   #NECFAL
-    c(1:4),            #CTDEEP spr
+    c(1:7),            #CTDEEP spr
     NULL, #c(1,6:8),          #CTDEEP fal
     NULL, #c(1,4:8),          #NYDEC
     #c(1:8),            #MAFAL
@@ -77,7 +79,7 @@ if(indices == "attempt8.8.3_improverecdisc12"){
     #c(2:3),            #URIGSO
     c(1:8),            #VIMSYOY
     c(1:2,4:8),        #NEAMAP spr
-    c(1:2,4:8),          #NEAMAP fal; fix age 3 as well in WHAM-growth for now   
+    c(1:3,8),          #NEAMAP fal; fix age 3 as well in WHAM-growth for now   
     c(1,3:4)           #RIcoop
     
   ),
@@ -218,6 +220,8 @@ asap3$dat$sel_block_assign[[3]][1:16] <- 3
 asap3$dat$sel_block_assign[[3]][17:39] <- 4
 asap3$dat$sel_block_assign[[4]][1:16] <- 5
 asap3$dat$sel_block_assign[[4]][17:39] <- 6
+
+asap3$dat$n_fleet_sel_blocks <- 6
 
 input_asap <- prepare_wham_input(asap3,
                                  selectivity = selectivity1,

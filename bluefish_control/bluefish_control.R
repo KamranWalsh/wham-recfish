@@ -2,7 +2,8 @@
 # code for "control" age-structured bluefish model 
 # modifying/making some simplifications to current WHAM model 
 
-library(wham) # syntax below would change depending on whether this was WHAM-growth or most recent WHAM 
+#pak::pkg_install("GiancarloMCorrea/wham@growth", lib = "~/Desktop/WHAM/WHAMgrowth")
+library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth") # syntax below would change depending on whether this was WHAM-growth or most recent WHAM 
 
 #attempt1 <- rec iid, multinomial; only NEC survey and MRIP CPUE 
 #attempt2 <- rec iid, all surveys read in 

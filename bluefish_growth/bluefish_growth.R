@@ -1,7 +1,8 @@
 #early WHAM-growth model runs fitting to bluefish catch-at-length data 
 
+#pak::pkg_install("GiancarloMCorrea/wham@growth", lib = "~/Desktop/WHAM/WHAMgrowth")
+library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth")
 library(readxl)
-library(wham)
 library(ggplot2)
 library(dplyr)
 library(readr) 
