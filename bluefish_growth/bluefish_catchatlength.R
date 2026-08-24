@@ -965,7 +965,7 @@ comcatchatlength_strat <- Stock_CAL_Years_as_Rows %>%
 #code for forming matrices and input data for bluefish WHAM-growth using expanded length frequencies 
 
 library(readxl)
-library(wham) #growth branch, otherwise some syntax below would need to be edited
+library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth") #growth branch, otherwise some syntax below would need to be edited
 library(ggplot2)
 library(dplyr)
 library(readr) 
@@ -1058,7 +1058,7 @@ summed_cols <- lapply(pairs, function(p) {
 summed_df <- as.data.frame(summed_cols)
 names(summed_df) <- sapply(pairs, `[`, 1)
 
-#summed comm catch 
+#summed rec catch
 rec_catch_summed <- bind_cols(
   rec_land["year"],
   summed_df
@@ -1132,7 +1132,7 @@ rec_catch_age_comps <- rec_catch_compile %>% select(1:8) %>%
   ) %>%
   ungroup() %>%
   select(-total) %>%
-  mutate(fleet = 3, 
+  mutate(fleet = 2, 
          neff = asap3$dat$catch_Neff[,2],
          catch_cv = asap3$dat$catch_cv[,2])
 
@@ -1497,3 +1497,6 @@ input_data$N1_ini <- asap3$dat$N1_ini
 
 #natural mortality 
 M <- asap3$dat$M
+
+saveRDS(input_data, "~/Desktop/WHAMdiscards/wham-recfish/bluefish_growth/bluefish_growth_inputdata_combined.rds")
+

@@ -11,7 +11,7 @@ library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth")
 
 ### run wiki for more recent runs 
 
-#. attempt8.8.3_improverecdisc12
+#. scup_agestructured (old name attempt8.8.3_improverecdisc12)
 #     after 4/9/26 meeting (selectivity switch "attempt8.8.3_improverecdisc12")
 #     assessment indices but remove aggregate indices NECSPR, URIGSO, MAFALKG, NJKG, and make CTFAL, NYDEC decreasing logistic 
 #     logistic comm and rec landing fleet blocks
@@ -19,7 +19,7 @@ library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth")
 #     in older WHAM growth version for some reason NEAMAP fal selectivity parameter age 3 also needs to be fixed (haven't checked to see if other configurations can be run in WHAM-growth without changing anything except attempt8.8.3_improverecdisc10)
 #. attempt8.8.3_improverecdisc12.2 = to have the same index selectivity configuration as WHAM-growth configuration growth9.6_moreindices4, change CTSPR to 1:7 and NEAMAP fall to c(1:3,8) when running age-structured model in WHAM-growth 
 
-#. attempt9
+#. scup_agestructured_simplified <- (old name attempt9)
 #.   simplify fleet sel blocks <- 1 block for comm land and comm disc, 2 blocks for rec land and rec disc 
 #.   some changes made to index sel pars for convergence 
 

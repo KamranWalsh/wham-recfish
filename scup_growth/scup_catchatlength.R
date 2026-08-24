@@ -168,11 +168,11 @@ rec_disc_catch_Neff <- asap3$dat$catch_Neff[,4]
 rec_catch_compile <- tibble(catch = rec_land_catch[,9], a1 = rec_land_catch[,1], a2 = rec_land_catch[,2], 
                             a3 = rec_land_catch[,3], a4 = rec_land_catch[,4], a5 = rec_land_catch[,5], 
                             a6 = rec_land_catch[,6], a7 = rec_land_catch[,7], a8 = rec_land_catch[,8], 
-                            fleet = 1,catch_cv = rec_land_catch_cv, neff = rec_land_catch_Neff)
+                            fleet = 3,catch_cv = rec_land_catch_cv, neff = rec_land_catch_Neff)
 rec_disc_compile <- tibble(catch = rec_disc_catch[,9], a1 = rec_disc_catch[,1], a2 = rec_disc_catch[,2], 
                            a3 = rec_disc_catch[,3], a4 = rec_disc_catch[,4], a5 = rec_disc_catch[,5], 
                            a6 = rec_disc_catch[,6], a7 = rec_disc_catch[,7], a8 = rec_disc_catch[,8], 
-                           fleet = 2, catch_cv = rec_disc_catch_cv, neff = rec_disc_catch_Neff)
+                           fleet = 4, catch_cv = rec_disc_catch_cv, neff = rec_disc_catch_Neff)
 
 #overall catch 
 catch <- rbind(com_catch_compile,
@@ -567,7 +567,7 @@ indices_agecomp_bound <- rbind(index_NECWIN_compile_agecomp,
 input_data <- list()
 input_data$ages = 1:8
 input_data$years = 1984:2022 #length comps started in 1984 
-input_data$lengths = seq(from = 1.5, to = 59.5, by = 2) # length bins
+input_data$lengths = seq(from = 2.5, to = 60.5, by = 2) # length bins
 input_data$n_fleets = 4 # number of fleets
 input_data$n_indices = 12 # number of surveys 
 n_years = length(input_data$years)
@@ -710,5 +710,7 @@ input_data$q <- asap3$dat$q_ini[1:input_data$n_indices] #rep(1.125e-10, times = 
 input_data$N1_ini <- asap3$dat$N1_ini
 
 #need something to ideally specify M so we don't forget <- default is same as in ASAP file (0.2)
+
+saveRDS(input_data, "~/Desktop/WHAMdiscards/wham-recfish/scup_growth/scup_growth_inputdata_split.rds")
 
 ### now read in selectivity (whatever that ends up being) and prepare_wham_input (scup_growth.R) ###
