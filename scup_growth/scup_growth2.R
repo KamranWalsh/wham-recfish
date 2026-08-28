@@ -459,9 +459,12 @@ input1$par$logit_selpars[6,] <- my_modelsave2$rep$logit_selpars[6,]
 my_model1 = fit_wham(MakeADFun.silent = FALSE, input = input1, do.retro = FALSE, do.osa = FALSE) 
 check_convergence(my_model1)
 
-#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_split_VBgrowth2", out.type = "pdf")
-#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_split_VBgrowth2/scup_split_VBgrowth2.rds")
-#my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_split_VBgrowth2/scup_split_VBgrowth2.rds")
+#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_split_LAA2_2", out.type = "pdf")
+#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_split_LAA2_2/scup_split_LAA2_2.rds")
+#my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_split_LAA2_2/scup_split_LAA2_2.rds")
+
+peels <- retro(my_model1)
+my_model1$peels <- peels
 
 #### combined recreational landings and discards models ####
 
@@ -708,7 +711,10 @@ input1$par$logit_selpars[3,] <- my_modelsave2$rep$logit_selpars[3,]
 my_model1 = fit_wham(MakeADFun.silent = FALSE, input = input1, do.retro = FALSE, do.osa = FALSE) 
 check_convergence(my_model1)
 
-#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_combined_VBgrowth1", out.type = "pdf")
-#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_combined_VBgrowth1/scup_combined_VBgrowth1.rds")
-#my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_split_Richardsgrowth1/scup_split_Richardsgrowth1.rds")
+#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_combined_LAA2_2", out.type = "pdf")
+#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_combined_LAA2_2/scup_combined_LAA2_2.rds")
+#my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_combined_LAA2_2/scup_combined_LAA2_2.rds")
+
+peels <- retro(my_model1)
+my_model1$peels <- peels
 

@@ -265,9 +265,12 @@ check_convergence(fit_asap)
 
 exp(fit_asap$parList$growth_a)
 
-#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_Richards1", out.type = "pdf")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_Richards1/bluefish_combined_Richards1.rds")
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_Richards2/bluefish_combined_Richards2.rds")
+#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_LAA2_2", out.type = "pdf")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_LAA2_2/bluefish_combined_LAA2_2.rds")
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_LAA2_2/bluefish_combined_LAA2_2.rds")
+
+peels <- retro(fit_asap)
+fit_asap$peels <- peels
 
 #### split recreational landings and discards models ####
 
@@ -529,6 +532,9 @@ exp(fit_asap$parList$growth_a)
 exp(fit_asap$parList$LW_a) 
 fit_asap$input$par$logit_selpars 
 
-#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_split_Richards1", out.type = "pdf")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_split_Richards1/bluefish_split_Richards1.rds")
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_split_LAA1_2/bluefish_split_LAA1_2.rds")
+#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_split_LAA2_2", out.type = "pdf")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_split_LAA2_2/bluefish_split_LAA2_2.rds")
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_split_LAA2_2/bluefish_split_LAA2_2.rds")
+
+peels <- retro(fit_asap)
+fit_asap$peels <- peels

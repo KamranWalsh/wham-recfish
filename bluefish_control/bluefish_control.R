@@ -10,7 +10,7 @@ library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth") # syntax below would chan
 #attempt2 <- rec iid, all surveys read in 
 #attempt3 <- rec+1 and 2dar1, NEC and MRIP CPUE
 #attempt4 <- rec+1 and 2dar1, all surveys
-#attempt5 <- rec+1 and iid, all surveys read in 
+#attempt5 <- rec+1 and iid, all surveys read in <- now bluefish_agestructured_combined
 #attempt6 <- attempt5 with reduced fleet sel blocks 
 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/bluefishdata/BLF25.dat")
@@ -87,5 +87,5 @@ fit_asap$opt$convergence
 check_convergence(fit_asap)
 
 #saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish1/attempt1/attempt1.rds")
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish1/attempt1/attempt1.rds")
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish1/bluefish_agestructured_combined/bluefish_agestructured_combined.rds")
 #plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish1/attempt1", out.type = "pdf")
