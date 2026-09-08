@@ -1,14 +1,17 @@
 
 #code for aggregating catch-at-age and catch-at-length data for bluefish with rec landings and discards in different fleets
-#don't have ALK for splitting catch-at-age into rec landings and discards; need to either get it or figure out a reasonable assumption 
+#now updated to have ALK for splitting catch-at-age into rec landings and discards
 #not splitting comm landings and discards as contribution of comm discards to bluefish catch is negligible 
 
+library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth") #growth branch, otherwise some syntax below would need to be edited
+library(ggplot2)
 library(dplyr)
-library(tidyr)
-library(data.table)
-library(tibble)
 library(readxl)
-library(stringr)
+library(readr) 
+library(dplyr) 
+library(tidyr) 
+library(stringr) 
+library(purrr)
 
 #read in seasonal L-W parameters 
 
@@ -35,16 +38,6 @@ LW_bound <- rbind(LW_half1,LW_half2) %>%
 # PREPARE WHAM INPUT FILE ########
 
 #code for forming matrices and input data for bluefish WHAM-growth using expanded length frequencies 
-
-library(readxl)
-library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth") #growth branch, otherwise some syntax below would need to be edited
-library(ggplot2)
-library(dplyr)
-library(readr) 
-library(dplyr) 
-library(tidyr) 
-library(stringr) 
-library(purrr)
 
 #asap for things we need from it 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/bluefishdata/BLF25.dat")
@@ -215,32 +208,27 @@ com_catch_compile <- tibble(catch = com_catch[,8], a1 = com_catch[,1], a2 = com_
                             a6 = com_catch[,6], a7 = com_catch[,7], 
                             fleet = 1,catch_cv = com_catch_cv, neff = com_catch_Neff)
 
-#rec <- should probably wait for ALK before messing with this 
-rec_catch <- asap3$dat$CAA_mats[[2]]
-rec_catch_cv <- asap3$dat$catch_cv[,2]
-rec_catch_Neff <- asap3$dat$catch_Neff[,2]
-rec_catch_compile <- tibble(catch = rec_catch[,8], a1 = rec_catch[,1], a2 = rec_catch[,2], 
-                            a3 = rec_catch[,3], a4 = rec_catch[,4], a5 = rec_catch[,5], 
-                            a6 = rec_catch[,6], a7 = rec_catch[,7],
-                            fleet = 2, catch_cv = rec_catch_cv, neff = rec_catch_Neff)
+#rec 
+
+# run "bluefish_lengthtoage.R"
 
 # have agg catch, cv, and Neff for rec landing and discard fleets
 
 rec_land_compile <- tibble(
   catch = reccatch_biomass_strat$TOTAL_MT_LAND,
-  a1 = rec_catch[,1], a2 = rec_catch[,2], # just having these dummy age comps in here for now 
-  a3 = rec_catch[,3], a4 = rec_catch[,4], a5 = rec_catch[,5], 
-  a6 = rec_catch[,6], a7 = rec_catch[,7],
+  a1 = recland_age_comp$A0, a2 = recland_age_comp$A1, 
+  a3 = recland_age_comp$A2, a4 = recland_age_comp$A3, a5 = recland_age_comp$A4, 
+  a6 = recland_age_comp$A5, a7 = recland_age_comp$A6,
   fleet = 2,
-  catch_cv = rec_catch_cv,
+  catch_cv = rec_catch_cv, #just making rec land and disc the same for now 
   neff = rec_catch_Neff
 )
 
 rec_disc_compile <- tibble(
   catch = reccatch_biomass_strat$TOTAL_MT_DISC,
-  a1 = rec_catch[,1], a2 = rec_catch[,2], 
-  a3 = rec_catch[,3], a4 = rec_catch[,4], a5 = rec_catch[,5], 
-  a6 = rec_catch[,6], a7 = rec_catch[,7],
+  a1 = recdisc_age_comp$A0, a2 = recdisc_age_comp$A1, 
+  a3 = recdisc_age_comp$A2, a4 = recdisc_age_comp$A3, a5 = recdisc_age_comp$A4, 
+  a6 = recdisc_age_comp$A5, a7 = recdisc_age_comp$A6,
   fleet = 3,
   catch_cv = rec_catch_cv, #having both cv and Neff be the same for rec landings and discards now 
   neff = rec_catch_Neff
@@ -275,34 +263,35 @@ com_catch_age_comps <- com_catch_compile %>% select(1:8) %>%
          neff = asap3$dat$catch_Neff[,1],
          catch_cv = asap3$dat$catch_cv[,1])
 
-# just having these dummy age comps in here for now 
-rec_land_age_comps <- rec_land_compile %>% select(1:8) %>%
-  rowwise() %>%
-  mutate(
-    total = sum(c_across(-catch)),
-    across(-c(catch, total), ~ .x / total)
-  ) %>%
-  ungroup() %>%
-  select(-total) %>%
-  mutate(fleet = 2, 
-         neff = asap3$dat$catch_Neff[,2],
-         catch_cv = asap3$dat$catch_cv[,2])
+# rec landings and discards already formed as age comps in bluefish_lengthtoage.R
 
-rec_disc_age_comps <- rec_disc_compile %>% select(1:8) %>%
-  rowwise() %>%
-  mutate(
-    total = sum(c_across(-catch)),
-    across(-c(catch, total), ~ .x / total)
-  ) %>%
-  ungroup() %>%
-  select(-total) %>%
-  mutate(fleet = 3, 
-         neff = asap3$dat$catch_Neff[,2],
-         catch_cv = asap3$dat$catch_cv[,2])
+# rec_land_age_comps <- rec_land_compile %>% select(1:8) %>%
+#   rowwise() %>%
+#   mutate(
+#     total = sum(c_across(-catch)),
+#     across(-c(catch, total), ~ .x / total)
+#   ) %>%
+#   ungroup() %>%
+#   select(-total) %>%
+#   mutate(fleet = 2, 
+#          neff = asap3$dat$catch_Neff[,2],
+#          catch_cv = asap3$dat$catch_cv[,2])
+
+# rec_disc_age_comps <- rec_disc_compile %>% select(1:8) %>%
+#   rowwise() %>%
+#   mutate(
+#     total = sum(c_across(-catch)),
+#     across(-c(catch, total), ~ .x / total)
+#   ) %>%
+#   ungroup() %>%
+#   select(-total) %>%
+#   mutate(fleet = 3, 
+#          neff = asap3$dat$catch_Neff[,2],
+#          catch_cv = asap3$dat$catch_cv[,2])
 
 catch_age_comps <- rbind(com_catch_age_comps,
-                         rec_land_age_comps,
-                         rec_disc_age_comps #split fleets
+                         rec_land_compile,
+                         rec_disc_compile #split fleets
 )
 
 #indices

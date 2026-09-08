@@ -17,11 +17,11 @@ library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth")
 #     in older WHAM growth version for some reason NEAMAP fal selectivity parameter age 3 also needs to be fixed (haven't checked to see if other configurations can be run in WHAM-growth without changing anything except attempt8.8.3_improverecdisc10)
 #. attempt8.8.3_improverecdisc12.2 = to have the same index selectivity configuration as WHAM-growth configuration growth9.6_moreindices4, change CTSPR to 1:7 and NEAMAP fall to c(1:3,8) when running age-structured model in WHAM-growth 
 
-#. scup_agestructured_split <- (old name attempt9)
+#. scup_split_agestructured <- (old name attempt9)
 #.   simplify fleet sel blocks <- 1 block for comm land and comm disc, 2 blocks for rec land and rec disc 
 #.   some changes made to index sel pars for convergence 
 
-#. scup_agestructured_combined
+#. scup_combined_agestructured
 #.  attempt9 with recreational landings and discards combined into aggregate catch
 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
@@ -239,8 +239,8 @@ fit_asap$opt$convergence
 check_convergence(fit_asap)
 
 #plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/scup2/attempt8.8.3_improverecdisc12.2", out.type = "pdf")
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/scup2/scup_agestructured_split/scup_agestructured_split.rds")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/scup2/scup_agestructured_split/scup_agestructured_split.rds")
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/scup2/scup_split_agestructured/scup_split_agestructured.rds")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/scup2/scup_split_agestructured/scup_split_agestructured.rds")
 
 ### recreational landings and discards combined ###
 
@@ -384,6 +384,6 @@ my_model1 = fit_wham(MakeADFun.silent = FALSE, input = input1, do.retro = TRUE, 
 check_convergence(my_model1)
 
 #plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup2/scup_agestructured_combined", out.type = "pdf")
-#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup2/scup_agestructured_combined/scup_agestructured_combined.rds")
-#my_model <- readRDS("~/Desktop/WHAMdiscards/scup2/scup_agestructured_combined/scup_agestructured_combined.rds")
+#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup2/scup_combined_agestructured/scup_combined_agestructured.rds")
+#my_model <- readRDS("~/Desktop/WHAMdiscards/scup2/scup_combined_agestructured/scup_combined_agestructured.rds")
 

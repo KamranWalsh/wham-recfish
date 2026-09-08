@@ -39,6 +39,10 @@ library(purrr)
 
 input_data <- readRDS("~/Desktop/WHAMdiscards/wham-recfish/bluefish_growth/bluefish_growth_inputdata_combined.rds") #manually formed dataframe from bluefish_catchatlength.R or bluefish_catchatlength_combined.R
 
+asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/bluefishdata/BLF25.dat")
+
+input_asap <- prepare_wham_input(asap3)
+
 #switch
 ReducedIndex = "No"
 
@@ -138,6 +142,22 @@ input2 = prepare_wham_input(
                 re = c("none", "none", "none")) 
 )
 
+# bluefish_combined_VBgrowth1 <- VB growth for age-length transition and WAA for biomass <- RE on k, Linf
+input2 = prepare_wham_input( 
+  basic_info = input_data,
+  NAA_re = list(sigma="rec+1", cor="iid",
+                N1_model = 0,
+                N1_pars = input_data$N1_ini),
+  selectivity = selectivity1,
+  age_comp = "multinomial",
+  growth = list(model = 'vB_classic', 
+                init_vals =c(0.254, 86, 7), 
+                est_pars = c(1:3), 
+                SD_vals = c(1,9), 
+                SD_est = 1:2,
+                re = c("none", "none", "iid_y")) 
+)
+
 # bluefish_combined_VBgrowth2 <- VB growth for age-length transition and L-W for biomass 
 input2 = prepare_wham_input( 
   basic_info = input_data,
@@ -155,6 +175,23 @@ input2 = prepare_wham_input(
   LW = list(init_vals = c(0.0002402598, 1.4884520810), re = c("none", "none"), est_pars = NULL) #averaged assessment L-W: 0.0000126, 3, model-estimated L-W: 0.0002402598, 1.4884520810
 )
 
+# bluefish_combined_VBgrowth2 <- VB growth for age-length transition and L-W for biomass; RE on k 
+input2 = prepare_wham_input( 
+  basic_info = input_data,
+  NAA_re = list(sigma="rec+1", cor="iid",
+                N1_model = 0,
+                N1_pars = input_data$N1_ini),
+  selectivity = selectivity1,
+  age_comp = "multinomial",
+  growth = list(model = 'vB_classic', 
+                init_vals =c(0.254, 86, 7), 
+                est_pars = c(1:3), 
+                SD_vals = c(1,9), 
+                SD_est = 1:2,
+                re = c("none", "iid_y", "none")), 
+  LW = list(init_vals = c(0.0002402598, 1.4884520810), re = c("none", "none"), est_pars = NULL) #averaged assessment L-W: 0.0000126, 3, model-estimated L-W: 0.0002402598, 1.4884520810
+)
+
 # bluefish_combined_Richardsgrowth1 <- Richards growth for age-length transition and WAA for biomass 
 input2 = prepare_wham_input( 
   basic_info = input_data,
@@ -165,7 +202,7 @@ input2 = prepare_wham_input(
   age_comp = "multinomial",
   growth = list(model = 'Richards', 
                 init_vals =c(0.254, 86, 7, 1), 
-                est_pars = c(1:4), 
+                est_pars = c(1:4),
                 SD_vals = c(1,9), 
                 SD_est = 1:2,
                 re = c("none", "none", "none", "none")) 
@@ -265,9 +302,9 @@ check_convergence(fit_asap)
 
 exp(fit_asap$parList$growth_a)
 
-#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_LAA2_2", out.type = "pdf")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_LAA2_2/bluefish_combined_LAA2_2.rds")
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_LAA2_2/bluefish_combined_LAA2_2.rds")
+#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_VBgrowth2_reLinf", out.type = "pdf")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_VBgrowth2_reLinf/bluefish_combined_VBgrowth2_reLinf.rds")
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_combined_VBgrowth2_reLinf/bluefish_combined_VBgrowth2_reLinf.rds")
 
 peels <- retro(fit_asap)
 fit_asap$peels <- peels
@@ -275,6 +312,10 @@ fit_asap$peels <- peels
 #### split recreational landings and discards models ####
 
 input_data <- readRDS("~/Desktop/WHAMdiscards/wham-recfish/bluefish_growth/bluefish_growth_inputdata_split.rds") #manually formed dataframe from bluefish_catchatlength_split.R
+
+asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/bluefishdata/BLF25.dat")
+
+input_asap <- prepare_wham_input(asap3)
 
 #switch
 ReducedIndex = "No"

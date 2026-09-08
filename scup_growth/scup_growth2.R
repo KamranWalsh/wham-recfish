@@ -2,7 +2,7 @@
 # WHAM-growth model runs fitting to scup catch-at-length data 
 
 ## runs
-# scup_split_VBgrowth1 <- VB growth for age-length transition and WAA for biomass <- 3.51E-04
+# scup_split_VBgrowth1 <- VB growth for age-length transition and WAA for biomass <- 5.40E-10
 # scup_split_VBgrowth2 <- VB growth for age-length transition and biomass <- 2.32e-09 
 
 # scup_split_Richardsgrowth1 <- Richards growth for age-length transition and WAA for biomass <- 1.21e-06 
@@ -17,7 +17,7 @@
 # scup_combined_VBgrowth2 <- VB growth for age-length transition and biomass <- 1.29e-10 
 
 # scup_combined_Richardsgrowth1 <- Richards growth for age-length transition and WAA for biomass <- 6.48e-10 
-# scup_combined_Richardsgrowth2 <- Richards growth for age-length transition and biomass <- 1.74e-03 
+# scup_combined_Richardsgrowth2 <- Richards growth for age-length transition and biomass <- 5.31E-10
 
 # scup_combined_LAA1 <- nonparametric LAA for age-length transition and WAA for biomass, all LAA pars fixed <- 1.17e-10 
 # scup_combined_LAA1_2 <- nonparametric LAA for age-length transition and WAA for biomass, some LAA pars estimated <- 1.42e-10 
@@ -37,6 +37,10 @@ library(stringr)
 library(purrr)
 
 #### split recreational landings and discards models ####
+
+asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
+
+input_asap <- prepare_wham_input(asap3)
 
 input_data <- readRDS("~/Desktop/WHAMdiscards/wham-recfish/scup_growth/scup_growth_inputdata_split.rds")#manually formed dataframe from scup_catchatlength.R or scup_catchatlength_split.R 
 
@@ -63,82 +67,7 @@ if(ReducedIndex == "Yes"){
 
 # selectivity 
 
-# VB growth for age-length transition and WAA for biomass (also works for nonparametric LAA 1)
-
-selectivity1 <-list(model = list(
-  "logistic",
-  "age-specific",
-  "len-double-normal","len-double-normal",
-  "len-double-normal","len-double-normal",
-  "age-specific","decreasing-logistic","age-specific",
-  "decreasing-logistic","decreasing-logistic",
-  "age-specific","age-specific","age-specific","age-specific"
-),
-fix_pars =  list(
-  #fleets
-  NULL,     #comm land 
-  c(3,8),   #comm disc 
-  c(2:4),   #rec land 
-  NULL,     #rec land 
-  c(1:2,4), #rec disc 
-  c(1:2,4), #rec disc 
-  
-  #indices <- from ASAP except for NECFAL being decreasing logistic 
-  c(1,4:8),          #NECWIN
-  #c(1:2),           #NECSPR
-  NULL,              #NECFAL
-  c(1:7),            #CTDEEP spr
-  NULL,              #CTDEEP fal
-  NULL,              #NYDEC
-  #c(1:8),           #MAFAL
-  #c(1:8),           #NJKG
-  #c(2:3),           #URIGSO
-  c(1:8),            #VIMSYOY
-  c(1:2,4:8),        #NEAMAP spr
-  c(1:3,8),          #NEAMAP fal
-  c(1,3:4)           #RIcoop
-),
-initial_pars = list(
-  #fleets 
-  
-  c(2,0.3), 
-  
-  c(0.25,0.5,1,0.1,0.1,0.1,0.1,0.1), 
-  
-  c(22,-2,4,4,-5,-2), 
-  c(22,-2,4,4,-5,-2), 
-  
-  c(18,-2,4,4,-5,-2),
-  c(20,-2,4,4,-5,-2), #20 is probably better for later blocks par 1 
-  
-  #indices
-  c(0,1,1,0.1,0.1,0.1,0.1,0.1), #1 NECWIN
-  #c(0,1,1,1,1,1,1,1),          #2 NECSPR
-  c(2,0.3),                     #3 NECFAL
-  c(0,1,1,1,1,1,1,1),           #4 CTDEEP spr
-  c(2,0.3),                     #5 CTDEEP fal
-  c(2,0.3),                     #6 NYDEC
-  #c(1,1,1,0,0,0,0,0),          #8 MAFAL
-  #c(1,1,1,0,0,0,0,0),          #11 NJKG
-  #c(1,1,1,0,0,0,0,0),          #12 URIGSO
-  c(1,0,0,0,0,0,0,0),           #14 VIMSYOY
-  c(0,1,1,0,0,0,0,0),           #15 NEAMAP spr
-  c(1,1,1,0,0,0,0,0),           #16 NEAMAP fal
-  c(0.01,0.5,1,1,1,1,1,1)       #17 RIcoop
-),
-re = list(
-  "none", 
-  "none", 
-  "none", "none",
-  "none", "none",
-  
-  "none","none","none","none",
-  "none","none","none","none",
-  "none"
-)
-)
-
-# VB growth for age-length transition and biomass, Richards growth 1 & nonparametric LAA 1
+# VB growth 1 (re on growth pars too) and 2, Richards growth 1 & nonparametric LAA 1
 
 selectivity1 <-list(model = list(
   "logistic",
@@ -159,7 +88,7 @@ fix_pars =  list(
   c(1:2,4), #rec disc 
   
   #indices <- from ASAP except for NECFAL being decreasing logistic 
-  c(1,4:8), #NECWIN #originally 
+  c(1,4:8), #NECWIN 
   #c(1:2),    #NECSPR
   NULL,       #NECFAL
   c(1:7),     #CTDEEP spr
@@ -213,7 +142,7 @@ re = list(
 )
 )
 
-# nonparametric LAA 2 and Richards growth 2
+# nonparametric LAA 2, Richards growth 2, VB growth 2 with re on growth pars
 
 selectivity1 <-list(model = list(
   "logistic",
@@ -337,6 +266,23 @@ input1 = prepare_wham_input(
                 re = c("none", "none", "none")) 
 )
 
+# VB growth for age-length transition and WAA for biomass <- RE on k (modified old name growth13_midpoint_binshift1)
+input1 = prepare_wham_input( 
+  basic_info = input_data,
+  NAA_re = list(sigma="rec+1", cor="iid",
+                N1_model = 0, 
+                N1_pars = input_data$N1_ini
+  ),
+  selectivity = selectivity1,
+  age_comp = "multinomial",
+  growth = list(model = 'vB_classic', 
+                init_vals = c(0.15, 47, 7), 
+                est_pars =  c(1), 
+                SD_vals = c(3,7),  
+                SD_est = c(1:2),
+                re = c("iid_y", "none", "none")) 
+)
+
 # VB growth for age-length transition and biomass (modified old name scupgrowth8_3_binshift1)
 input1 = prepare_wham_input( 
   basic_info = input_data,
@@ -349,9 +295,27 @@ input1 = prepare_wham_input(
   growth = list(model = 'vB_classic', 
                 init_vals = c(0.1768785, 35.4249434, 8.1187472), 
                 est_pars =  c(1:2), 
-                SD_vals = c(1,9), #c(1.058357,12.631419),  
+                SD_vals = c(1,9), 
                 SD_est = c(1:2),
                 re = c("none", "none", "none")), 
+  LW = list(init_vals = c(9.368381e-07, 3.136318), re = c("none", "none"), est_pars = NULL) 
+)
+
+# VB growth for age-length transition and biomass <- RE on k, Linf (change in code below) (modified old name scupgrowth8_3_binshift1)
+input1 = prepare_wham_input( 
+  basic_info = input_data,
+  NAA_re = list(sigma="rec+1", cor="iid",
+                N1_model = 0, 
+                N1_pars = input_data$N1_ini
+  ),
+  selectivity = selectivity1,
+  age_comp = "multinomial",
+  growth = list(model = 'vB_classic', 
+                init_vals = c(0.1768785, 35.4249434, 8.1187472), 
+                est_pars =  c(1:2), 
+                SD_vals = c(1,9), 
+                SD_est = c(1:2),
+                re = c("iid_y", "none", "none")), 
   LW = list(init_vals = c(9.368381e-07, 3.136318), re = c("none", "none"), est_pars = NULL) 
 )
 
@@ -459,14 +423,18 @@ input1$par$logit_selpars[6,] <- my_modelsave2$rep$logit_selpars[6,]
 my_model1 = fit_wham(MakeADFun.silent = FALSE, input = input1, do.retro = FALSE, do.osa = FALSE) 
 check_convergence(my_model1)
 
-#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_split_LAA2_2", out.type = "pdf")
-#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_split_LAA2_2/scup_split_LAA2_2.rds")
-#my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_split_LAA2_2/scup_split_LAA2_2.rds")
+#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_split_VBgrowth2_rek", out.type = "pdf")
+#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_split_VBgrowth2_rek/scup_split_VBgrowth2_rek.rds")
+#my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_split_VBgrowth2_reLinf/scup_split_VBgrowth2_reLinf.rds")
 
 peels <- retro(my_model1)
 my_model1$peels <- peels
 
 #### combined recreational landings and discards models ####
+
+asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
+
+input_asap <- prepare_wham_input(asap3)
 
 input_data <- readRDS("~/Desktop/WHAMdiscards/wham-recfish/scup_growth/scup_growth_inputdata_combined.rds") #manually formed dataframe from scup_catchatlength_combined.R 
 
@@ -605,7 +573,7 @@ input1 = prepare_wham_input(
   growth = list(model = 'vB_classic', 
                 init_vals = c(0.15, 47, 7), 
                 est_pars =  NULL, 
-                SD_vals = c(1,9), #c(1.058357,12.631419),  
+                SD_vals = c(3,7), #c(1.058357,12.631419),  
                 SD_est = c(1:2),
                 re = c("none", "none", "none")), 
   LW = list(init_vals = c(9.368381e-07, 3.136318), re = c("none", "none"), est_pars = NULL) 
@@ -638,9 +606,9 @@ input1 = prepare_wham_input(
   selectivity = selectivity1,
   age_comp = "multinomial",
   growth = list(model = 'Richards', 
-                init_vals = c(0.15, 47, 7, 1), 
-                est_pars =  c(1:4), 
-                SD_vals = c(1.058357,12.631419),  
+                init_vals = c(0.15, 47, 7,  3.808415e-04), #c(0.15, 47, 7,  1)
+                est_pars = NULL, #c(1:4),
+                SD_vals = c(3,7), #c(1.058357,12.631419),  
                 SD_est = c(1:2),
                 re = c("none", "none", "none", "none")), 
   LW = list(init_vals = c(9.368381e-07, 3.136318), re = c("none", "none"), est_pars = NULL) 
@@ -711,9 +679,9 @@ input1$par$logit_selpars[3,] <- my_modelsave2$rep$logit_selpars[3,]
 my_model1 = fit_wham(MakeADFun.silent = FALSE, input = input1, do.retro = FALSE, do.osa = FALSE) 
 check_convergence(my_model1)
 
-#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_combined_LAA2_2", out.type = "pdf")
-#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_combined_LAA2_2/scup_combined_LAA2_2.rds")
-#my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_combined_LAA2_2/scup_combined_LAA2_2.rds")
+#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_combined_Richards2", out.type = "pdf")
+#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_combined_Richards2/scup_combined_Richards2.rds")
+#my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_combined_Richards2/scup_combined_Richards2.rds")
 
 peels <- retro(my_model1)
 my_model1$peels <- peels
