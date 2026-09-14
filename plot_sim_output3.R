@@ -9,7 +9,7 @@ library(tidyverse)
 library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth")
 
 nsim <- 100
-nyears <- 39 #40 for bluefish, 39 for scup
+nyears <- 40 #40 for bluefish, 39 for scup
 
 # function for splicing together runs 
 read_sim <- function(dir_path) {
@@ -48,12 +48,12 @@ read_sim_inputs <- function(dir_path) {
 }
 
 #for conditional = FALSE
-sim <- read_sim("~/Desktop/WHAMdiscards/Sims/Trial5/scup_split_VBgrowth1_rek")
+sim <- read_sim("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_combined_LAA2_2_reclength")
 
 #for data 
-sim_input <- read_sim_inputs("~/Desktop/WHAMdiscards/Sims/Trial5/scup_split_VBgrowth1_rek")
+sim_input <- read_sim_inputs("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_combined_LAA2_2_reclength")
 
-fit_asap <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_output/scup_split_VBgrowth1_rek.rds")
+fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_combined_LAA2_2_reclength/bluefish_combined_LAA2_2_reclength.rds")
 
 # recover truth 
 
@@ -153,6 +153,27 @@ est_rec = sapply(sim$sims, function(x) x$NAA[,1])
 ## est_rec <- est_rec[, -c(4,26)]
 ## true_rec <- true_rec[, -c(4,26)]
 
+# for bluefish_combined_LAA1_reclength
+## est_f <- est_f[, -c(70)]
+## true_ssb <- true_ssb[, -c(70)]
+## est_ssb <- est_ssb[, -c(70)]
+## est_rec <- est_rec[, -c(70)]
+## true_rec <- true_rec[, -c(70)]
+
+# for bluefish_combined_LAA1_2_reclength
+## est_f <- est_f[, -c(46,78,85)]
+## true_ssb <- true_ssb[, -c(46,78,85)]
+## est_ssb <- est_ssb[, -c(46,78,85)]
+## est_rec <- est_rec[, -c(46,78,85)]
+## true_rec <- true_rec[, -c(46,78,85)]
+
+# for bluefish_combined_LAA2_reclength
+## est_f <- est_f[, -c(85,98)]
+## true_ssb <- true_ssb[, -c(85,98)]
+## est_ssb <- est_ssb[, -c(85,98)]
+## est_rec <- est_rec[, -c(85,98)]
+## true_rec <- true_rec[, -c(85,98)]
+
 # another way to do this if there are NAs in ssb or rec (like for bluefish_combined_Richards2)
 # # valid_cols <- colSums(is.na(est_ssb)) == 0
 # # est_ssb <- est_ssb[, valid_cols, drop = FALSE]
@@ -229,6 +250,21 @@ resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.
 ## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)
 ## resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)
 
+# bluefish_combined_LAA1_reclength
+## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+## resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+
+# bluefish_combined_LAA1_2_reclength
+## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)
+## resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)
+
+# bluefish_combined_LAA2_reclength
+## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)
+## resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)
+
 #plot ssb 
 plot(fit_asap$years, apply(SSB_rel_resid,1,mean), ylim = c(-0.2,0.2),
      ylab = "Estimated Relative Bias SSB", xlab = "Year")
@@ -236,8 +272,9 @@ lines(fit_asap$years, resid_cis_SSB[,1])
 lines(fit_asap$years, resid_cis_SSB[,2])
 abline(h = 0, lty = 2)
 
+
 #plot f 
-plot(fit_asap$years, apply(F_rel_resid,1,mean), #ylim = c(-0.2,0.2), 
+plot(fit_asap$years, apply(F_rel_resid,1,mean), ylim = c(-0.2,0.2), 
      ylab = "Estimated Relative Bias F", xlab = "Year")
 lines(fit_asap$years, resid_cis_F[,1])
 lines(fit_asap$years, resid_cis_F[,2])
@@ -335,6 +372,28 @@ model_names <- c(
 "scup_split_VBgrowth1_rek",
 "scup_split_VBgrowth2_rek",
 "scup_split_VBgrowth2_reLinf"
+)
+
+#Trial 6
+model_names <- c(
+  "bluefish_combined_agestructured",
+  "bluefish_combined_VBgrowth1_reclengths",
+  "bluefish_combined_VBgrowth2_reclengths",
+  "bluefish_combined_Richards1_reclengths",
+  "bluefish_combined_Richards2_reclengths",
+  "bluefish_combined_LAA1_reclengths",
+  "bluefish_combined_LAA1_2_reclengths",
+  "bluefish_combined_LAA2_reclengths",
+  "bluefish_combined_LAA2_2_reclengths",
+  "bluefish_split_agestructured_reclengths",
+  "bluefish_split_VBgrowth1_reclengths",
+  "bluefish_split_VBgrowth2_reclengths",
+  "bluefish_split_Richards1_reclengths",
+  "bluefish_split_Richards2_reclengths",
+  "bluefish_split_LAA1_reclengths",
+  "bluefish_split_LAA1_2_reclengths",
+  "bluefish_split_LAA2_reclengths",
+  "bluefish_split_LAA2_2_reclengths"
 )
 
 #setwd 
@@ -614,6 +673,7 @@ saveRDS(results_df, "~/Desktop/WHAMdiscards/Sims/Trial5/bluefish_results_df_time
 ### all bluefish
 
 bluefish_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial3/bluefish_results_df.rds")
+#bluefish_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial3/bluefish_results_df_reclength.rds") #reclengths only version
 
 bluefish_models_SSB <- bluefish_models %>% filter(metric == "SSB")
 bluefish_models_F <- bluefish_models %>% filter(metric == "F")
@@ -1189,7 +1249,7 @@ ggplot(recdisc_models_Recruitment, aes(x = model, y = mean_bias, fill = model)) 
     legend.position = "none" 
   )
 
-## time_varying vs time-invariant growth <- SOMETHING IS NOT RIGHT HERE THESE ARE NOT ORDERED CORRECTLY 
+## time_varying vs time-invariant growth 
 
 timevarying_scup_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial5/scup_results_df_timevaryinggrowth.rds")
 timevarying_bluefish_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial5/bluefish_results_df_timevaryinggrowth.rds")

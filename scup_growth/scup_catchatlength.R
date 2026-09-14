@@ -1,6 +1,5 @@
 
 #code for forming matrices and input data for scup WHAM-growth using expanded length frequencies 
-#still need to track down exactly where the tiny deviations in some assessment quantities between this method and reading in the ASAP file are coming from <- seemed like some were coming from length bin definitions even in age-structured models
 
 #pak::pkg_install("GiancarloMCorrea/wham@growth", lib = "~/Desktop/WHAM/WHAMgrowth")
 library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth")
@@ -12,6 +11,7 @@ library(dplyr)
 library(tidyr) 
 library(stringr) 
 library(purrr)
+library(tibble)
 
 #asap for things we need from it 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/scupdata/MTA2023_NEWSET_ESS_V1_1984.dat")
@@ -86,7 +86,7 @@ rec_land_summed <- bind_cols(
   summed_df
 )
 
-#rec land proportion at length 
+#rec land proportion at length <- now redundant given changes to code below
 rec_land_prop <- rec_land_summed %>% select(1:60) %>% ##change this when adjusting bins; not sure if I should keep this or just do the entire dataframe
   rowwise() %>%
   mutate(
@@ -125,7 +125,7 @@ rec_disc_summed <- bind_cols(
   summed_df
 )
 
-#rec disc proportion at length 
+#rec disc proportion at length <- now redundant given changes to code below
 rec_disc_prop <- rec_disc_summed %>% select(1:60) %>% #change this when adjusting bins
   rowwise() %>%
   mutate(
@@ -184,20 +184,77 @@ catch <- rbind(com_catch_compile,
 #length composition data 
 
 #form a couple blank dataframes to fill space for comm land and disc until we get those data 
-com_land_prop <- rec_land_prop %>%
-  mutate(across(2:31, ~ 0),
-         fleet = 1)
+#com_land_prop <- rec_land_prop %>%
+#  mutate(across(2:31, ~ 0),
+#         fleet = 1)
 
-com_disc_prop <- rec_land_prop %>%
-  mutate(across(2:31, ~ 0),
-         fleet = 2)
+#com_disc_prop <- rec_land_prop %>%
+#  mutate(across(2:31, ~ 0),
+#         fleet = 2)
 
 #form length comp stacked data frame 
-len_comps <- rbind(com_land_prop, 
-                   com_disc_prop,
-                   rec_land_prop, 
-                   rec_disc_prop
-)
+#len_comps <- rbind(com_land_prop, 
+#                   com_disc_prop,
+#                   rec_land_prop, 
+#                   rec_disc_prop
+#)
+
+
+#standardize dataframes with comm length comps <- I don't think the method of using the ALK and age comps and back-calculating with no borrowing rules is acceptable
+
+# standardize recreational landings and discards into data frames
+format_rec_df <- function(rec_summed_df, fleet_id, neff_vec) {
+  rec_summed_df %>%
+    rename_with(~ as.character(.x)) %>%
+    pivot_longer(cols = -year, names_to = "length", values_to = "count") %>%
+    mutate(length = as.numeric(length)) %>%
+    group_by(year) %>%
+    mutate(
+      total = sum(count, na.rm = TRUE),
+      prop  = if_else(total > 0, count / total, 0)
+    ) %>%
+    select(-count, -total) %>%
+    pivot_wider(names_from = length, values_from = prop, values_fill = 0) %>%
+    ungroup() %>%
+    mutate(
+      fleet = fleet_id,
+      neff  = neff_vec
+    )
+}
+
+rec_land_prop_clean <- format_rec_df(rec_land_summed, fleet_id = 3, neff_vec = asap3$dat$catch_Neff[, 3])
+rec_disc_prop_clean <- format_rec_df(rec_disc_summed, fleet_id = 4, neff_vec = asap3$dat$catch_Neff[, 4])
+
+# standardize comm landings and discards into data frames
+format_comm_mat <- function(comm_mat, fleet_id, neff_vec) {
+  as.data.frame(comm_mat) %>%
+    rownames_to_column(var = "year") %>%
+    mutate(
+      year  = as.integer(year),
+      fleet = fleet_id,
+      neff  = neff_vec
+    )
+}
+
+#caa_commland_results_prop and caa_comdisc_results_prop from scup_alk_comm.R script
+com_land_prop_clean <- format_comm_mat(caa_commland_results_prop, fleet_id = 1, neff_vec = asap3$dat$catch_Neff[, 1])
+com_disc_prop_clean <- format_comm_mat(caa_comdisc_results_prop, fleet_id = 2, neff_vec = asap3$dat$catch_Neff[, 2])
+
+# align Missing Length Columns Across All Fleets and Bind
+len_comps <- bind_rows(
+  com_land_prop_clean,
+  com_disc_prop_clean,
+  rec_land_prop_clean,
+  rec_disc_prop_clean
+) %>%
+  mutate(across(-c(year, fleet, neff), ~ replace_na(.x, 0))) %>%
+  relocate(
+    year, 
+    all_of(as.character(sort(as.numeric(setdiff(names(.), c("year", "fleet", "neff")))))), 
+    fleet, 
+    neff
+  )
+View(len_comps)
 
 #age_composition data 
 com_catch_age_comps <- com_catch_compile %>% select(1:9) %>%
