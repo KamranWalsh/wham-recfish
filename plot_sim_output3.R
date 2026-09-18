@@ -48,12 +48,12 @@ read_sim_inputs <- function(dir_path) {
 }
 
 #for conditional = FALSE
-sim <- read_sim("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_combined_LAA2_2_reclength")
+sim <- read_sim("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_combined_LAA2_2_reclength_2")
 
 #for data 
-sim_input <- read_sim_inputs("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_combined_LAA2_2_reclength")
+sim_input <- read_sim_inputs("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_combined_LAA2_2_reclength_2")
 
-fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_combined_LAA2_2_reclength/bluefish_combined_LAA2_2_reclength.rds")
+fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_output/bluefish_combined_LAA2_2_reclength_2.rds")
 
 # recover truth 
 
@@ -174,6 +174,31 @@ est_rec = sapply(sim$sims, function(x) x$NAA[,1])
 ## est_rec <- est_rec[, -c(85,98)]
 ## true_rec <- true_rec[, -c(85,98)]
 
+# for bluefish_split_LAA1_reclength
+## est_f <- est_f[, -c(57)]
+## true_ssb <- true_ssb[, -c(57)]
+## est_ssb <- est_ssb[, -c(57)]
+## est_rec <- est_rec[, -c(57)]
+## true_rec <- true_rec[, -c(57)]
+
+# for bluefish_combined_LAA1_reclength_2
+## est_f <- est_f[, -c(4,51,71,85)]
+## true_ssb <- true_ssb[, -c(71)]
+## est_ssb <- est_ssb[, -c(71)]
+
+# for bluefish_combined_LAA1_2_reclength_2
+## est_f <- est_f[, -c(18,19,59,66,89,98)]
+## true_ssb <- true_ssb[, -c(18,19,59)]
+## est_ssb <- est_ssb[, -c(18,19,59)]
+## est_rec <- est_rec[, -c(18,19,59)]
+## true_rec <- true_rec[, -c(18,19,59)]
+
+# for bluefish_combined_LAA2_reclength_2
+## est_f <- est_f[, -c(18)]
+
+# for bluefish_combined_LAA2_2_reclength_2
+## est_f <- est_f[, -c(28,88)]
+
 # another way to do this if there are NAs in ssb or rec (like for bluefish_combined_Richards2)
 # # valid_cols <- colSums(is.na(est_ssb)) == 0
 # # est_ssb <- est_ssb[, valid_cols, drop = FALSE]
@@ -265,13 +290,32 @@ resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.
 ## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)
 ## resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)
 
+# bluefish_split_LAA1_reclength
+## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+## resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+
+# bluefish_combined_LAA1_reclength_2
+## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-4)
+
+# bluefish_combined_LAA1_2_reclength_2
+## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-6)
+## resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)
+
+# bluefish_combined_LAA2_reclength_2
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+
+# bluefish_combined_LAA2_reclength_2
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)
+
 #plot ssb 
 plot(fit_asap$years, apply(SSB_rel_resid,1,mean), ylim = c(-0.2,0.2),
      ylab = "Estimated Relative Bias SSB", xlab = "Year")
 lines(fit_asap$years, resid_cis_SSB[,1])
 lines(fit_asap$years, resid_cis_SSB[,2])
 abline(h = 0, lty = 2)
-
 
 #plot f 
 plot(fit_asap$years, apply(F_rel_resid,1,mean), ylim = c(-0.2,0.2), 
@@ -377,31 +421,52 @@ model_names <- c(
 #Trial 6
 model_names <- c(
   "bluefish_combined_agestructured",
-  "bluefish_combined_VBgrowth1_reclengths",
-  "bluefish_combined_VBgrowth2_reclengths",
-  "bluefish_combined_Richards1_reclengths",
-  "bluefish_combined_Richards2_reclengths",
-  "bluefish_combined_LAA1_reclengths",
-  "bluefish_combined_LAA1_2_reclengths",
-  "bluefish_combined_LAA2_reclengths",
-  "bluefish_combined_LAA2_2_reclengths",
-  "bluefish_split_agestructured_reclengths",
-  "bluefish_split_VBgrowth1_reclengths",
-  "bluefish_split_VBgrowth2_reclengths",
-  "bluefish_split_Richards1_reclengths",
-  "bluefish_split_Richards2_reclengths",
-  "bluefish_split_LAA1_reclengths",
-  "bluefish_split_LAA1_2_reclengths",
-  "bluefish_split_LAA2_reclengths",
-  "bluefish_split_LAA2_2_reclengths"
+  "bluefish_combined_VBgrowth1_reclength",
+  "bluefish_combined_VBgrowth2_reclength",
+  "bluefish_combined_Richards1_reclength",
+  "bluefish_combined_Richards2_reclength",
+  "bluefish_combined_LAA1_reclength",
+  "bluefish_combined_LAA1_2_reclength",
+  "bluefish_combined_LAA2_reclength",
+  "bluefish_combined_LAA2_2_reclength",
+  "bluefish_split_agestructured",
+  "bluefish_split_VBgrowth1_reclength",
+  "bluefish_split_VBgrowth2_reclength",
+  "bluefish_split_Richards1_reclength",
+  "bluefish_split_Richards2_reclength",
+  "bluefish_split_LAA1_reclength",
+  "bluefish_split_LAA1_2_reclength",
+  "bluefish_split_LAA2_reclength",
+  "bluefish_split_LAA2_2_reclength"
+)
+
+model_names <- c(
+  "bluefish_combined_agestructured",
+  "bluefish_combined_VBgrowth1_reclength_2",
+  "bluefish_combined_VBgrowth2_reclength_2",
+  "bluefish_combined_Richards1_reclength_2",
+  "bluefish_combined_Richards2_reclength_2",
+  "bluefish_combined_LAA1_reclength_2",
+  "bluefish_combined_LAA1_2_reclength_2",
+  "bluefish_combined_LAA2_reclength_2",
+  "bluefish_combined_LAA2_2_reclength_2",
+  "bluefish_split_agestructured",
+  "bluefish_split_VBgrowth1_reclength_2",
+  "bluefish_split_VBgrowth2_reclength_2",
+  "bluefish_split_Richards1_reclength_2",
+  "bluefish_split_Richards2_reclength_2",
+  "bluefish_split_LAA1_reclength_2",
+  "bluefish_split_LAA1_2_reclength_2",
+  "bluefish_split_LAA2_reclength_2",
+  "bluefish_split_LAA2_2_reclength_2"
 )
 
 #setwd 
-setwd("~/Desktop/WHAMdiscards/Sims/Trial5")
+setwd("~/Desktop/WHAMdiscards/Sims/Trial6")
 
 # Base directories (update if needed)
-sim_base_dir <- "~/Desktop/WHAMdiscards/Sims/Trial5/"
-rds_base_dir <- "~/Desktop/WHAMdiscards/bluefish_growth2/bluefish_output/"
+sim_base_dir <- "~/Desktop/WHAMdiscards/Sims/Trial6/"
+rds_base_dir <- "~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_output/"
   
 # Main loop over all models <- form list 
 results_list <- setNames(lapply(model_names, function(mod) {
@@ -447,6 +512,16 @@ results_list <- setNames(lapply(model_names, function(mod) {
   if (mod == "bluefish_combined_VBgrowth1_rek"){est_f <- est_f[, -c(4,14,15,20,24,26,33,34,39,42,43,47,50,61,70,72,73)];
   true_ssb <- true_ssb[, -c(4,26)]; est_ssb <- est_ssb[, -c(4,26)]; est_rec <- est_rec[, -c(4,26)]; true_rec <- true_rec[, -c(4,26)]}
  
+  if (mod == "bluefish_combined_LAA1_reclength") {est_f <- est_f[, -c(70)]; true_ssb <- true_ssb[, -c(70)]; est_ssb <- est_ssb[, -c(70)]; est_rec <- est_rec[, -c(70)]; true_rec <- true_rec[, -c(70)]}
+  if (mod == "bluefish_combined_LAA1_2_reclength") {est_f <- est_f[, -c(46,78,85)]; true_ssb <- true_ssb[, -c(46,78,85)]; est_ssb <- est_ssb[, -c(46,78,85)]; est_rec <- est_rec[, -c(46,78,85)]; true_rec <- true_rec[, -c(46,78,85)]}
+  if (mod == "bluefish_combined_LAA2_reclength") {est_f <- est_f[, -c(85,98)]; true_ssb <- true_ssb[, -c(85,98)]; est_ssb <- est_ssb[, -c(85,98)]; est_rec <- est_rec[, -c(85,98)]; true_rec <- true_rec[, -c(85,98)]}
+  if (mod == "bluefish_split_LAA1_reclength") {est_f <- est_f[, -c(57)]; true_ssb <- true_ssb[, -c(57)]; est_ssb <- est_ssb[, -c(57)]; est_rec <- est_rec[, -c(57)]; true_rec <- true_rec[, -c(57)]}
+  
+  if (mod == "bluefish_combined_LAA1_reclength_2") {est_f <- est_f[, -c(4,51,71,85)]; true_ssb <- true_ssb[, -c(71)]; est_ssb <- est_ssb[, -c(71)]}
+  if (mod == "bluefish_combined_LAA1_2_reclength_2") {est_f <- est_f[, -c(18,19,59,66,89,98)]; true_ssb <- true_ssb[, -c(18,19,59)]; est_ssb <- est_ssb[, -c(18,19,59)]; est_rec <- est_rec[, -c(18,19,59)]; true_rec <- true_rec[, -c(18,19,59)]}
+  if (mod == "bluefish_combined_LAA2_reclength_2") {est_f <- est_f[, -c(18)]}
+  if (mod == "bluefish_combined_LAA2_2_reclength_2"){est_f <- est_f[, -c(28,88)]}
+  
   #calculate relative error 
   SSB_rel_resid <- est_ssb / true_ssb - 1
   F_rel_resid   <- est_f / true_f - 1
@@ -488,6 +563,27 @@ results_list <- setNames(lapply(model_names, function(mod) {
   if (mod == "bluefish_combined_VBgrowth1_rek"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-17);
   resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2); 
   resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)}
+  
+  if (mod == "bluefish_combined_LAA1_reclength"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  if (mod == "bluefish_combined_LAA1_2_reclength"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)}
+  if (mod == "bluefish_combined_LAA2_reclength"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2);
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)}
+  if (mod == "bluefish_split_LAA1_reclength"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  
+  if (mod == "bluefish_combined_LAA1_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-4)}
+  if (mod == "bluefish_combined_LAA1_2_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-6);
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)}
+  if (mod == "bluefish_combined_LAA2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  if (mod == "bluefish_combined_LAA2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)}
   
   # cis
   resid_cis_SSB <- apply(SSB_rel_resid, 1, mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim)
@@ -531,7 +627,7 @@ results_list <- setNames(lapply(model_names, function(mod) {
   ))
 }), model_names)
 
-saveRDS(results_list, "~/Desktop/WHAMdiscards/Sims/Trial5/bluefish_results_list_timevaryinggrowth.rds")
+saveRDS(results_list, "~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_results_list_reclengthonly_2.rds")
 
 # Main loop over all models <- form dataframe 
 results_df <- do.call(rbind, lapply(model_names, function(mod) {
@@ -577,6 +673,16 @@ results_df <- do.call(rbind, lapply(model_names, function(mod) {
   if (mod == "bluefish_combined_VBgrowth1_rek"){est_f <- est_f[, -c(4,14,15,20,24,26,33,34,39,42,43,47,50,61,70,72,73)];
   true_ssb <- true_ssb[, -c(4,26)]; est_ssb <- est_ssb[, -c(4,26)]; est_rec <- est_rec[, -c(4,26)]; true_rec <- true_rec[, -c(4,26)]}
   
+  if (mod == "bluefish_combined_LAA1_reclength") {est_f <- est_f[, -c(70)]; true_ssb <- true_ssb[, -c(70)]; est_ssb <- est_ssb[, -c(70)]; est_rec <- est_rec[, -c(70)]; true_rec <- true_rec[, -c(70)]}
+  if (mod == "bluefish_combined_LAA1_2_reclength") {est_f <- est_f[, -c(46,78,85)]; true_ssb <- true_ssb[, -c(46,78,85)]; est_ssb <- est_ssb[, -c(46,78,85)]; est_rec <- est_rec[, -c(46,78,85)]; true_rec <- true_rec[, -c(46,78,85)]}
+  if (mod == "bluefish_combined_LAA2_reclength") {est_f <- est_f[, -c(85,98)]; true_ssb <- true_ssb[, -c(85,98)]; est_ssb <- est_ssb[, -c(85,98)]; est_rec <- est_rec[, -c(85,98)]; true_rec <- true_rec[, -c(85,98)]}
+  if (mod == "bluefish_split_LAA1_reclength") {est_f <- est_f[, -c(57)]; true_ssb <- true_ssb[, -c(57)]; est_ssb <- est_ssb[, -c(57)]; est_rec <- est_rec[, -c(57)]; true_rec <- true_rec[, -c(57)]}
+  
+  if (mod == "bluefish_combined_LAA1_reclength_2") {est_f <- est_f[, -c(4,51,71,85)]; true_ssb <- true_ssb[, -c(71)]; est_ssb <- est_ssb[, -c(71)]}
+  if (mod == "bluefish_combined_LAA1_2_reclength_2") {est_f <- est_f[, -c(18,19,59,66,89,98)]; true_ssb <- true_ssb[, -c(18,19,59)]; est_ssb <- est_ssb[, -c(18,19,59)]; est_rec <- est_rec[, -c(18,19,59)]; true_rec <- true_rec[, -c(18,19,59)]}
+  if (mod == "bluefish_combined_LAA2_reclength_2") {est_f <- est_f[, -c(18)]}
+  if (mod == "bluefish_combined_LAA2_2_reclength_2"){est_f <- est_f[, -c(28,88)]}
+  
   #calculate relative error 
   SSB_rel_resid <- est_ssb / true_ssb - 1
   F_rel_resid   <- est_f / true_f - 1
@@ -618,6 +724,27 @@ results_df <- do.call(rbind, lapply(model_names, function(mod) {
   if (mod == "bluefish_combined_VBgrowth1_rek"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-17);
   resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2); 
   resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)}
+  
+  if (mod == "bluefish_combined_LAA1_reclength"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  if (mod == "bluefish_combined_LAA1_2_reclength"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)}
+  if (mod == "bluefish_combined_LAA2_reclength"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2);
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)}
+  if (mod == "bluefish_split_LAA1_reclength"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  
+  if (mod == "bluefish_combined_LAA1_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-4)}
+  if (mod == "bluefish_combined_LAA1_2_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-6);
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-3)}
+  if (mod == "bluefish_combined_LAA2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  if (mod == "bluefish_combined_LAA2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)}
   
   # cis
   resid_cis_SSB <- apply(SSB_rel_resid, 1, mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim)
@@ -666,15 +793,16 @@ results_df <- do.call(rbind, lapply(model_names, function(mod) {
   )
 }))
 
-saveRDS(results_df, "~/Desktop/WHAMdiscards/Sims/Trial5/bluefish_results_df_timevaryinggrowth.rds")
+saveRDS(results_df, "~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_results_df_reclength_2.rds")
 
 ## plots
 
 ### all bluefish
 
 bluefish_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial3/bluefish_results_df.rds")
-#bluefish_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial3/bluefish_results_df_reclength.rds") #reclengths only version
+#bluefish_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_results_df_reclength.rds") #reclengths only version
 
+#bluefish_models <- bluefish_models %>% filter(model != "bluefish_combined_VBgrowth1_reclength")
 bluefish_models_SSB <- bluefish_models %>% filter(metric == "SSB")
 bluefish_models_F <- bluefish_models %>% filter(metric == "F")
 bluefish_models_Rec <- bluefish_models %>% filter(metric == "Recruitment") 
@@ -710,6 +838,27 @@ custom_x_labels <- c(
   "bluefish_combined_LAA1_2" = "Nonpar. LAA 1_2",
   "bluefish_combined_LAA2" = "Nonpar. LAA 2",
   "bluefish_combined_LAA2_2" = "Nonpar. LAA 2_2"
+)
+
+custom_x_labels <- c(
+  "bluefish_split_agestructured" = "Age structured",
+  "bluefish_split_VBgrowth1_reclength" = "VB growth 1",
+  "bluefish_split_VBgrowth2_reclength" = "VB growth 2",
+  "bluefish_split_Richards1_reclength" = "Richards 1",
+  "bluefish_split_Richards2_reclength" = "Richards 2", 
+  "bluefish_split_LAA1_reclength" = "Nonpar. LAA 1",
+  "bluefish_split_LAA1_2_reclength" = "Nonpar. LAA 1_2",
+  "bluefish_split_LAA2_reclength" = "Nonpar. LAA 2",
+  "bluefish_split_LAA2_2_reclength" = "Nonpar. LAA 2_2",
+  "bluefish_combined_agestructured" = "Age structured",
+  "bluefish_combined_VBgrowth1_reclength" = "VB growth 1",
+  "bluefish_combined_VBgrowth2_reclength" = "VB growth 2",
+  "bluefish_combined_Richards1_reclength" = "Richards 1",
+  "bluefish_combined_Richards2_reclength" = "Richards 2", 
+  "bluefish_combined_LAA1_reclength" = "Nonpar. LAA 1",
+  "bluefish_combined_LAA1_2_reclength" = "Nonpar. LAA 1_2",
+  "bluefish_combined_LAA2_reclength" = "Nonpar. LAA 2",
+  "bluefish_combined_LAA2_2_reclength" = "Nonpar. LAA 2_2"
 )
 
 #  boxplot relative error ssb
@@ -944,6 +1093,27 @@ custom_x_labels <- c(
   "scup_combined_LAA2_2" = "Nonpar. LAA 2_2"
 )
 
+custom_x_labels <- c(
+  "bluefish_combined_agestructured" = "Age structured",
+  "bluefish_combined_VBgrowth1_reclength" = "VB growth 1",
+  "bluefish_combined_VBgrowth2_reclength" = "VB growth 2",
+  "bluefish_combined_Richards1_reclength" = "Richards 1",
+  "bluefish_combined_Richards2_reclength" = "Richards 2", 
+  "bluefish_combined_LAA1_reclength" = "Nonpar. LAA 1",
+  "bluefish_combined_LAA1_2_reclength" = "Nonpar. LAA 1_2",
+  "bluefish_combined_LAA2_reclength" = "Nonpar. LAA 2",
+  "bluefish_combined_LAA2_2_reclength" = "Nonpar. LAA 2_2",
+  "scup_combined_agestructured" = "Age structured",
+  "scup_combined_VBgrowth1" = "VB growth 1",
+  "scup_combined_VBgrowth2" = "VB growth 2",
+  "scup_combined_Richards1" = "Richards 1",
+  "scup_combined_Richards2" = "Richards 2", 
+  "scup_combined_LAA1" = "Nonpar. LAA 1",
+  "scup_combined_LAA1_2" = "Nonpar. LAA 1_2",
+  "scup_combined_LAA2" = "Nonpar. LAA 2",
+  "scup_combined_LAA2_2" = "Nonpar. LAA 2_2"
+)
+
 # boxplot relative error SSB
 
 ggplot(combined_models_SSB, aes(x = model, y = mean_bias, fill = model)) +
@@ -1050,6 +1220,27 @@ custom_x_labels <- c(
   "bluefish_split_LAA1_2" = "Nonpar. LAA 1_2",
   "bluefish_split_LAA2" = "Nonpar. LAA 2",
   "bluefish_split_LAA2_2" = "Nonpar. LAA 2_2",
+  "scup_split_agestructured" = "Age structured",
+  "scup_split_VBgrowth1" = "VB growth 1",
+  "scup_split_VBgrowth2" = "VB growth 2",
+  "scup_split_Richards1" = "Richards 1",
+  "scup_split_Richards2" = "Richards 2", 
+  "scup_split_LAA1" = "Nonpar. LAA 1",
+  "scup_split_LAA1_2" = "Nonpar. LAA 1_2",
+  "scup_split_LAA2" = "Nonpar. LAA 2",
+  "scup_split_LAA2_2" = "Nonpar. LAA 2_2"
+)
+
+custom_x_labels <- c(
+  "bluefish_split_agestructured" = "Age structured",
+  "bluefish_split_VBgrowth1_reclength" = "VB growth 1",
+  "bluefish_split_VBgrowth2_reclength" = "VB growth 2",
+  "bluefish_split_Richards1_reclength" = "Richards 1",
+  "bluefish_split_Richards2_reclength" = "Richards 2", 
+  "bluefish_split_LAA1_reclength" = "Nonpar. LAA 1",
+  "bluefish_split_LAA1_2_reclength" = "Nonpar. LAA 1_2",
+  "bluefish_split_LAA2_reclength" = "Nonpar. LAA 2",
+  "bluefish_split_LAA2_2_reclength" = "Nonpar. LAA 2_2",
   "scup_split_agestructured" = "Age structured",
   "scup_split_VBgrowth1" = "VB growth 1",
   "scup_split_VBgrowth2" = "VB growth 2",

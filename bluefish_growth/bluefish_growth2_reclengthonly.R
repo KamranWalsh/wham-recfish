@@ -1,5 +1,6 @@
 
 # WHAM-growth model runs fitting to bluefish catch-at-length data with only recreational catch as length-based
+# v1 has both commercial fleet blocks asymptotic, v2 has second commercial fleet block age-specific with ASAP configurations
 
 ### notes 
 # logisitc selectivity for comm fleets works better than ASAP age-structured configs 
@@ -49,7 +50,7 @@ if(ReducedIndex == "Yes"){
 selectivity1 <-list(model = list(
   #fleets
   "logistic",
-  "logistic",
+  "age-specific",
   "len-logistic","len-logistic","len-logistic",
   
   #index
@@ -58,7 +59,7 @@ selectivity1 <-list(model = list(
 fix_pars =  list(
   #fleets
   NULL,
-  NULL, 
+  c(3,7), #all comm blocks asymptotic in V1
   NULL, 
   NULL, 
   NULL, 
@@ -77,7 +78,7 @@ fix_pars =  list(
 initial_pars = list(
   #fleets 
   c(2,0.3),  #asap3$dat$sel_ini[[1]][,1][1:7],
-  c(2,0.3),  #asap3$dat$sel_ini[[2]][,1][1:7],
+  asap3$dat$sel_ini[[2]][,1][1:7],
   
   c(40,0.3),
   c(40,0.3),
@@ -119,7 +120,7 @@ input2 = prepare_wham_input(
   age_comp = "multinomial",
   growth = list(model = 'vB_classic', 
                 init_vals =c(0.254, 86, 7), 
-                est_pars = c(1:3), 
+                est_pars = c(1,3), 
                 SD_vals = c(1,9), 
                 SD_est = 1:2,
                 re = c("none", "none", "none")) 
@@ -227,7 +228,7 @@ input2 = prepare_wham_input(
                 N1_pars = input_data$N1_ini),
   selectivity = selectivity1,
   age_comp = "multinomial",
-  LAA = list(c(LAA_vals = 12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,3,5,7), SD_vals = c(1,9), SD_est = c(1:2))
+  LAA = list(c(LAA_vals = 12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,2,5,6), SD_vals = c(1,9), SD_est = c(1:2))
 )
 
 # bluefish_combined_LAA2 <- nonparametric LAA for age-length transition and L-W for biomass, fixing all LAA params
@@ -250,7 +251,7 @@ input2 = prepare_wham_input(
                 N1_pars = input_data$N1_ini),
   selectivity = selectivity1,
   age_comp = "multinomial",
-  LAA = list(c(LAA_vals = 12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,3,5,7), SD_vals = c(1,9), SD_est = c(1:2)),
+  LAA = list(c(LAA_vals = 12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,2,5,6), SD_vals = c(1,9), SD_est = c(1:2)),
   LW = list(init_vals = c(2.716083e-05, 2.088666), re = c("none", "none"), est_pars = NULL) 
 )
 
@@ -261,10 +262,20 @@ input2$data$Fbar_ages <- c(2,3)
 input2$par$M_a <- input_asap$par$M_a
 
 ### pull better starting selectivity values ### 
+
+# v1 
 #bluefish_combined_Richards1_reclength
 #bluefish_combined_Richards2_reclength
 
+# v2
+#bluefish_combined_Richards1_reclength2
+#bluefish_combined_LAA1_reclength2
+#bluefish_combined_LAA1_2_reclength2
+#bluefish_combined_LAA2_reclength2
+#bluefish_combined_LAA2_2_reclength2
+
 #my_modelsave2 <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_combined_VBgrowth1_reclength/bluefish_combined_VBgrowth1_reclength.rds")
+#my_modelsave2 <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_combined_VBgrowth1_reclength_2/bluefish_combined_VBgrowth1_reclength_2.rds")
 
 #extract transformed selectivity parameters 
 
@@ -282,15 +293,15 @@ fit_asap <- fit_wham(input2, do.retro = FALSE, do.osa = FALSE, do.sdrep = TRUE)
 fit_asap$opt$convergence
 check_convergence(fit_asap)
 
-fit_asap$parList$logit_selpars
-fit_asap$sdrep
+#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_combined_LAA2_2_reclength_2", out.type = "pdf")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_combined_LAA2_2_reclength_2/bluefish_combined_LAA2_2_reclength_2.rds")
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_combined_LAA2_2_reclength_2/bluefish_combined_LAA2_2_reclength_2.rds")
 
-#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_combined_VBgrowth2_reclength", out.type = "pdf")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_combined_VBgrowth2_reclength/bluefish_combined_VBgrowth2_reclength.rds")
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_combined_LAA2_2_reclength/bluefish_combined_LAA2_2_reclength.rds")
-
-# high mgc
+# high mgc v1
 # vb growth 1, vb growth 2, richards growth 2, LAA 2_2
+
+# high mgc v2
+# LAA1_2 (not as bad)
 
 #### split recreational landings and discards models ####
 
@@ -324,7 +335,8 @@ if(ReducedIndex == "Yes"){
 #with length data
 selectivity1 <-list(model = list(
   #fleets
-  "logistic","logistic",
+  "logistic",
+  "age-specific",
   "len-logistic","len-logistic","len-logistic",
   "len-logistic","len-logistic",
   
@@ -333,8 +345,8 @@ selectivity1 <-list(model = list(
 ),
 fix_pars =  list(
   #fleets
-  NULL,
-  NULL, 
+  NULL, #c(1:2), #for VBgrowth2, LAA2_2
+  c(3,7),
   NULL, 
   NULL, 
   NULL, 
@@ -355,7 +367,7 @@ fix_pars =  list(
 initial_pars = list(
   #fleets 
   c(2,0.3),
-  c(2,0.3),
+  asap3$dat$sel_ini[[2]][,1][1:7],
   
   c(40,0.3),
   c(40,0.3),
@@ -417,7 +429,7 @@ input2 = prepare_wham_input(
   age_comp = "multinomial",
   growth = list(model = 'vB_classic', 
                 init_vals =c(0.254, 86, 7), 
-                est_pars = c(1:3), 
+                est_pars = c(1,3),
                 SD_vals = c(1,9), 
                 SD_est = 1:2,
                 re = c("none", "none", "none")) 
@@ -492,7 +504,7 @@ input2 = prepare_wham_input(
                 N1_pars = input_data$N1_ini),
   selectivity = selectivity1,
   age_comp = "multinomial",
-  LAA = list(c(LAA_vals = 12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,3,5,7), SD_vals = c(1,9), SD_est = c(1:2))
+  LAA = list(c(LAA_vals = 12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,2,5,6), SD_vals = c(1,9), SD_est = c(1:2))
 )
 
 # bluefish_split_LAA2 <- nonparametric LAA for age-length transition and L-W for biomass, fixing all LAA params
@@ -515,7 +527,7 @@ input2 = prepare_wham_input(
                 N1_pars = input_data$N1_ini),
   selectivity = selectivity1,
   age_comp = "multinomial",
-  LAA = list(c(LAA_vals = 12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,3,5,7), SD_vals = c(1,9), SD_est = c(1:2)),
+  LAA = list(c(LAA_vals = 12.02514, 28.61831, 41.48949, 51.47356, 59.21813, 65.22552, 69.88541), re = c("none"), est_pars = c(1,2,5,6), SD_vals = c(1,9), SD_est = c(1:2)),
   LW = list(init_vals = c(3.002718e-01, 1.442461e-06), re = c("none", "none"), est_pars = NULL) 
 )
 
@@ -526,9 +538,18 @@ input2$data$Fbar_ages <- c(2,3)
 input2$par$M_a <- input_asap$par$M_a 
 
 ### pull better starting selectivity values ### 
+
+#v1
 #bluefish_split_LAA1_2_reclength
 
+#v2
+#bluefish_split_VBgrowth2_reclength2
+#bluefish_split_LAA1_reclength
+#bluefish_split_LAA1_2_reclength
+#bluefish_split_LAA2_reclength
+
 #my_modelsave2 <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_split_VBgrowth1_reclength/bluefish_split_VBgrowth1_reclength.rds")
+#my_modelsave2 <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_split_VBgrowth1_reclength2/bluefish_split_VBgrowth1_reclength2.rds")
 
 #extract transformed selectivity parameters 
 
@@ -547,16 +568,19 @@ fit_asap <- fit_wham(input2, do.retro = FALSE, do.osa = FALSE, do.sdrep = TRUE)
 fit_asap$opt$convergence
 check_convergence(fit_asap)
 
-exp(fit_asap$parList$growth_a) 
-exp(fit_asap$parList$LW_a) 
-fit_asap$input$par$logit_selpars 
-
-#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_split_LAA2_2_reclength", out.type = "pdf")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_split_LAA2_2_reclength/bluefish_split_LAA2_2_reclength.rds")
-#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_split_LAA2_2_reclength/bluefish_split_LAA2_2_reclength.rds")
+#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_split_VBgrowth1_reclength_2", out.type = "pdf")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_split_VBgrowth1_reclength_2/bluefish_split_VBgrowth1_reclength_2.rds")
+#fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_split_LAA2_2_reclength_2/bluefish_split_LAA2_2_reclength_2.rds")
 
 peels <- retro(fit_asap)
 fit_asap$peels <- peels
 
-#high mc 
+#high mgc v1
 # VB growth 1, Richards 2, LAA1_2, LAA2_2
+
+#high mgc v2
+# Richards 1
+
+## notes
+# needs comm asymptotic selectivity pars fixed for v2: split_VBgrowth2, split_LAA2_2
+# the LAA ones for v2 seem to be pretty bad overall; v1 seemed better but high mgcs!
