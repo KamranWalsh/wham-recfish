@@ -237,8 +237,8 @@ format_comm_mat <- function(comm_mat, fleet_id, neff_vec) {
 }
 
 #caa_commland_results_prop and caa_comdisc_results_prop from scup_alk_comm.R script
-com_land_prop_clean <- format_comm_mat(caa_commland_results_prop, fleet_id = 1, neff_vec = asap3$dat$catch_Neff[, 1])
-com_disc_prop_clean <- format_comm_mat(caa_comdisc_results_prop, fleet_id = 2, neff_vec = asap3$dat$catch_Neff[, 2])
+ com_land_prop_clean <- format_comm_mat(caa_commland_results_prop, fleet_id = 1, neff_vec = asap3$dat$catch_Neff[, 1])
+ com_disc_prop_clean <- format_comm_mat(caa_comdisc_results_prop, fleet_id = 2, neff_vec = asap3$dat$catch_Neff[, 2])
 
 # align Missing Length Columns Across All Fleets and Bind
 len_comps <- bind_rows(
@@ -254,7 +254,6 @@ len_comps <- bind_rows(
     fleet, 
     neff
   )
-View(len_comps)
 
 #age_composition data 
 com_catch_age_comps <- com_catch_compile %>% select(1:9) %>%
@@ -765,6 +764,8 @@ input_data$bias_correct_observation = 1
 input_data$q <- asap3$dat$q_ini[1:input_data$n_indices] #rep(1.125e-10, times = input_data$n_indices)
 #n1 pars 
 input_data$N1_ini <- asap3$dat$N1_ini
+
+# to run models with CAAL run CAAL.R script
 
 #need something to ideally specify M so we don't forget <- default is same as in ASAP file (0.2)
 

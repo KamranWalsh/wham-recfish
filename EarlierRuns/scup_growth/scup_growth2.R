@@ -249,6 +249,7 @@ input_data$use_catch_pal[,4] <- 1
 input_data$use_catch_paa[,3] <- 0
 input_data$use_catch_paa[,4] <- 0
 
+
 # VB growth for age-length transition and WAA for biomass (modified old name growth13_midpoint_binshift1)
 input1 = prepare_wham_input( 
   basic_info = input_data,
@@ -423,10 +424,10 @@ input1$par$logit_selpars[6,] <- my_modelsave2$rep$logit_selpars[6,]
 my_model1 = fit_wham(MakeADFun.silent = FALSE, input = input1, do.retro = FALSE, do.osa = FALSE) 
 check_convergence(my_model1)
 
-#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_split_VBgrowth2_rek", out.type = "pdf")
-#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_split_VBgrowth2_rek/scup_split_VBgrowth2_rek.rds")
+#plot_wham_output(my_model1, dir.main = "~/Desktop/WHAMdiscards/scup_growth2/scup_split_LAA1", out.type = "pdf")
+#saveRDS(my_model1, "~/Desktop/WHAMdiscards/scup_growth2/scup_split_LAA1/scup_split_LAA1.rds")
 #my_model1 <- readRDS("~/Desktop/WHAMdiscards/scup_growth2/scup_split_VBgrowth2_reLinf/scup_split_VBgrowth2_reLinf.rds")
-
+ 
 peels <- retro(my_model1)
 my_model1$peels <- peels
 

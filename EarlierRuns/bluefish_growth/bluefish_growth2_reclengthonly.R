@@ -19,7 +19,7 @@ library(purrr)
 
 #### combined recreational landings and discards models ####
 
-input_data <- readRDS("~/Desktop/WHAMdiscards/wham-recfish/bluefish_growth/bluefish_growth_inputdata_combined.rds") #manually formed dataframe from bluefish_catchatlength.R or bluefish_catchatlength_combined.R
+input_data <- readRDS("~/Desktop/WHAMdiscards/wham-recfish/EarlierRuns/bluefish_growth/bluefish_growth_inputdata_combined.rds") #manually formed dataframe from bluefish_catchatlength.R or bluefish_catchatlength_combined.R
 
 asap3 <- read_asap3_dat("~/Desktop/WHAMdiscards/bluefishdata/BLF25.dat")
 
@@ -303,6 +303,9 @@ check_convergence(fit_asap)
 # high mgc v2
 # LAA1_2 (not as bad)
 
+peels <- retro(fit_asap)
+fit_asap$peels <- peels
+
 #### split recreational landings and discards models ####
 
 input_data <- readRDS("~/Desktop/WHAMdiscards/wham-recfish/bluefish_growth/bluefish_growth_inputdata_split.rds") #manually formed dataframe from bluefish_catchatlength_split.R
@@ -568,18 +571,21 @@ fit_asap <- fit_wham(input2, do.retro = FALSE, do.osa = FALSE, do.sdrep = TRUE)
 fit_asap$opt$convergence
 check_convergence(fit_asap)
 
-#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_split_VBgrowth1_reclength_2", out.type = "pdf")
-#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_split_VBgrowth1_reclength_2/bluefish_split_VBgrowth1_reclength_2.rds")
+#plot_wham_output(fit_asap, dir.main = "~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_split_LAA2_2_reclength_2", out.type = "pdf")
+#saveRDS(fit_asap, "~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_split_LAA2_2_reclength_2/bluefish_split_LAA2_2_reclength_2.rds")
 #fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_split_LAA2_2_reclength_2/bluefish_split_LAA2_2_reclength_2.rds")
 
 peels <- retro(fit_asap)
 fit_asap$peels <- peels
 
-#high mgc v1
+#high mgc v1 
 # VB growth 1, Richards 2, LAA1_2, LAA2_2
 
 #high mgc v2
 # Richards 1
+
+peels <- retro(fit_asap)
+fit_asap$peels <- peels
 
 ## notes
 # needs comm asymptotic selectivity pars fixed for v2: split_VBgrowth2, split_LAA2_2

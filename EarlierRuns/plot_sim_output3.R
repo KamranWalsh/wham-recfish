@@ -1,7 +1,7 @@
 
 # code for plotting and visualizing simulation output from WHAM modified self_test function methodology 
 # changes made to code since uploading in HPC 
-# trials 3 and 4 
+# trials 3 and 4 (and later ones)
 
 library(dplyr)
 library(ggplot2)
@@ -9,7 +9,7 @@ library(tidyverse)
 library("wham", lib.loc = "~/Desktop/WHAM/WHAMgrowth")
 
 nsim <- 100
-nyears <- 40 #40 for bluefish, 39 for scup
+nyears <- 39 #40 for bluefish, 39 for scup
 
 # function for splicing together runs 
 read_sim <- function(dir_path) {
@@ -48,12 +48,12 @@ read_sim_inputs <- function(dir_path) {
 }
 
 #for conditional = FALSE
-sim <- read_sim("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_combined_LAA2_2_reclength_2")
+sim <- read_sim("~/Desktop/WHAMdiscards/Sims/Trial7/scup_split_Richards2_CAAL")
 
 #for data 
-sim_input <- read_sim_inputs("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_combined_LAA2_2_reclength_2")
+sim_input <- read_sim_inputs("~/Desktop/WHAMdiscards/Sims/Trial7/scup_split_Richards2_CAAL")
 
-fit_asap <- readRDS("~/Desktop/WHAMdiscards/bluefish_growth2_reclength_2/bluefish_output/bluefish_combined_LAA2_2_reclength_2.rds")
+fit_asap <- readRDS("~/Desktop/WHAMdiscards/scup_growth2_CAAL/scup_output/scup_split_Richards2_CAAL.rds")
 
 # recover truth 
 
@@ -199,6 +199,26 @@ est_rec = sapply(sim$sims, function(x) x$NAA[,1])
 # for bluefish_combined_LAA2_2_reclength_2
 ## est_f <- est_f[, -c(28,88)]
 
+# for bluefish_split_LAA1_reclength_2
+## est_f <- est_f[, -c(2,26,49,53)]
+## true_ssb <- true_ssb[, -c(53)]
+## est_ssb <- est_ssb[, -c(53)]
+## est_rec <- est_rec[, -c(53)]
+## true_rec <- true_rec[, -c(53)]
+
+# for bluefish_split_LAA1_2_reclength_2
+## est_f <- est_f[, -c(18,32,60,68)]
+## true_ssb <- true_ssb[, -c(32)]
+## est_ssb <- est_ssb[, -c(32)]
+
+# for bluefish_split_LAA2_reclength_2
+## est_f <- est_f[, -c(59)]
+## true_ssb <- true_ssb[, -c(59)]
+## est_ssb <- est_ssb[, -c(59)]
+
+# for bluefish_split_LAA2_2_reclength_2
+## est_f <- est_f[, -c(74)]
+
 # another way to do this if there are NAs in ssb or rec (like for bluefish_combined_Richards2)
 # # valid_cols <- colSums(is.na(est_ssb)) == 0
 # # est_ssb <- est_ssb[, valid_cols, drop = FALSE]
@@ -309,6 +329,22 @@ resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.
 
 # bluefish_combined_LAA2_reclength_2
 ## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)
+
+# bluefish_split_LAA1_reclength_2
+## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-4)
+## resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+
+# bluefish_split_LAA1_2_reclength_2
+## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-4)
+
+# bluefish_split_LAA2_reclength_2
+## resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
+
+# bluefish_split_LAA2_2_reclength_2
+## resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)
 
 #plot ssb 
 plot(fit_asap$years, apply(SSB_rel_resid,1,mean), ylim = c(-0.2,0.2),
@@ -461,12 +497,37 @@ model_names <- c(
   "bluefish_split_LAA2_2_reclength_2"
 )
 
+#Trial 7
+
+model_names <- c(
+  "scup_split_agestructured",
+  "scup_combined_agestructured",
+  "scup_combined_VBgrowth1",
+  "scup_combined_VBgrowth2",
+  "scup_combined_Richards1",
+  "scup_combined_Richards2",
+  "scup_combined_VBgrowth1_CAAL",
+  "scup_combined_VBgrowth2_CAAL",
+  "scup_combined_Richards1_CAAL",
+  "scup_combined_Richards2_CAAL",
+  "scup_split_VBgrowth1",
+  "scup_split_VBgrowth2",
+  "scup_split_Richards1",
+  "scup_split_Richards2",
+  "scup_split_VBgrowth1_CAAL",
+  "scup_split_VBgrowth2_CAAL",
+  "scup_split_Richards1_CAAL",
+  "scup_split_Richards2_CAAL"
+  
+)
+
+
 #setwd 
-setwd("~/Desktop/WHAMdiscards/Sims/Trial6")
+setwd("~/Desktop/WHAMdiscards/Sims/Trial7")
 
 # Base directories (update if needed)
-sim_base_dir <- "~/Desktop/WHAMdiscards/Sims/Trial6/"
-rds_base_dir <- "~/Desktop/WHAMdiscards/bluefish_growth2_reclength/bluefish_output/"
+sim_base_dir <- "~/Desktop/WHAMdiscards/Sims/Trial7/"
+rds_base_dir <- "~/Desktop/WHAMdiscards/scup_growth2_CAAL/scup_output/"
   
 # Main loop over all models <- form list 
 results_list <- setNames(lapply(model_names, function(mod) {
@@ -522,6 +583,11 @@ results_list <- setNames(lapply(model_names, function(mod) {
   if (mod == "bluefish_combined_LAA2_reclength_2") {est_f <- est_f[, -c(18)]}
   if (mod == "bluefish_combined_LAA2_2_reclength_2"){est_f <- est_f[, -c(28,88)]}
   
+  if (mod == "bluefish_split_LAA1_reclength_2"){est_f <- est_f[, -c(2,26,49,53)]; true_ssb <- true_ssb[, -c(53)]; est_ssb <- est_ssb[, -c(53)]; est_rec <- est_rec[, -c(53)]; true_rec <- true_rec[, -c(53)]}
+  if (mod == "bluefish_split_LAA1_2_reclength_2"){est_f <- est_f[, -c(18,32,60,68)]; true_ssb <- true_ssb[, -c(32)]; est_ssb <- est_ssb[, -c(32)]}
+  if (mod == "bluefish_split_LAA2_reclength_2"){est_f <- est_f[, -c(59)]; true_ssb <- true_ssb[, -c(59)]; est_ssb <- est_ssb[, -c(59)]}
+  if (mod == "bluefish_split_LAA2_2_reclength_2"){est_f <- est_f[, -c(74)]}
+  
   #calculate relative error 
   SSB_rel_resid <- est_ssb / true_ssb - 1
   F_rel_resid   <- est_f / true_f - 1
@@ -585,6 +651,15 @@ results_list <- setNames(lapply(model_names, function(mod) {
   if (mod == "bluefish_combined_LAA2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
   if (mod == "bluefish_combined_LAA2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)}
   
+  if (mod == "bluefish_split_LAA1_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-4);
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  if (mod == "bluefish_split_LAA1_2_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-4)}
+  if (mod == "bluefish_split_LAA2_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  if (mod == "bluefish_split_LAA2_2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  
   # cis
   resid_cis_SSB <- apply(SSB_rel_resid, 1, mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim)
   resid_cis_F   <- apply(F_rel_resid, 1, mean)   + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim)
@@ -627,7 +702,7 @@ results_list <- setNames(lapply(model_names, function(mod) {
   ))
 }), model_names)
 
-saveRDS(results_list, "~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_results_list_reclengthonly_2.rds")
+saveRDS(results_list, "~/Desktop/WHAMdiscards/Sims/Trial7/scup_results_list_CAAL.rds")
 
 # Main loop over all models <- form dataframe 
 results_df <- do.call(rbind, lapply(model_names, function(mod) {
@@ -683,6 +758,11 @@ results_df <- do.call(rbind, lapply(model_names, function(mod) {
   if (mod == "bluefish_combined_LAA2_reclength_2") {est_f <- est_f[, -c(18)]}
   if (mod == "bluefish_combined_LAA2_2_reclength_2"){est_f <- est_f[, -c(28,88)]}
   
+  if (mod == "bluefish_split_LAA1_reclength_2"){est_f <- est_f[, -c(2,26,49,53)]; true_ssb <- true_ssb[, -c(53)]; est_ssb <- est_ssb[, -c(53)]; est_rec <- est_rec[, -c(53)]; true_rec <- true_rec[, -c(53)]}
+  if (mod == "bluefish_split_LAA1_2_reclength_2"){est_f <- est_f[, -c(18,32,60,68)]; true_ssb <- true_ssb[, -c(32)]; est_ssb <- est_ssb[, -c(32)]}
+  if (mod == "bluefish_split_LAA2_reclength_2"){est_f <- est_f[, -c(59)]; true_ssb <- true_ssb[, -c(59)]; est_ssb <- est_ssb[, -c(59)]}
+  if (mod == "bluefish_split_LAA2_2_reclength_2"){est_f <- est_f[, -c(74)]}
+  
   #calculate relative error 
   SSB_rel_resid <- est_ssb / true_ssb - 1
   F_rel_resid   <- est_f / true_f - 1
@@ -746,6 +826,15 @@ results_df <- do.call(rbind, lapply(model_names, function(mod) {
   if (mod == "bluefish_combined_LAA2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
   if (mod == "bluefish_combined_LAA2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-2)}
   
+  if (mod == "bluefish_split_LAA1_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-4);
+  resid_cis_rec = apply(Rec_rel_resid,1,mean) + apply(Rec_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  if (mod == "bluefish_split_LAA1_2_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-4)}
+  if (mod == "bluefish_split_LAA2_reclength_2"){resid_cis_SSB = apply(SSB_rel_resid,1,mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1);
+  resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  if (mod == "bluefish_split_LAA2_2_reclength_2"){resid_cis_F = apply(F_rel_resid,1,mean) + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim-1)}
+  
   # cis
   resid_cis_SSB <- apply(SSB_rel_resid, 1, mean) + apply(SSB_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim)
   resid_cis_F   <- apply(F_rel_resid, 1, mean)   + apply(F_rel_resid,1,sd)*qnorm(0.975)*t(matrix(c(-1,1),2,nyears))/sqrt(nsim)
@@ -793,7 +882,7 @@ results_df <- do.call(rbind, lapply(model_names, function(mod) {
   )
 }))
 
-saveRDS(results_df, "~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_results_df_reclength_2.rds")
+saveRDS(results_df, "~/Desktop/WHAMdiscards/Sims/Trial7/scup_results_df_CAAL.rds")
 
 ## plots
 
@@ -801,6 +890,7 @@ saveRDS(results_df, "~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_results_df_recl
 
 bluefish_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial3/bluefish_results_df.rds")
 #bluefish_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_results_df_reclength.rds") #reclengths only version
+#bluefish_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial6/bluefish_results_df_reclength_2.rds") #reclengths only version
 
 #bluefish_models <- bluefish_models %>% filter(model != "bluefish_combined_VBgrowth1_reclength")
 bluefish_models_SSB <- bluefish_models %>% filter(metric == "SSB")
@@ -861,6 +951,26 @@ custom_x_labels <- c(
   "bluefish_combined_LAA2_2_reclength" = "Nonpar. LAA 2_2"
 )
 
+custom_x_labels <- c(
+  "bluefish_split_agestructured" = "Age structured",
+  "bluefish_split_VBgrowth1_reclength_2" = "VB growth 1",
+  "bluefish_split_VBgrowth2_reclength_2" = "VB growth 2",
+  "bluefish_split_Richards1_reclength_2" = "Richards 1",
+  "bluefish_split_Richards2_reclength_2" = "Richards 2", 
+  "bluefish_split_LAA1_reclength_2" = "Nonpar. LAA 1",
+  "bluefish_split_LAA1_2_reclength_2" = "Nonpar. LAA 1_2",
+  "bluefish_split_LAA2_reclength_2" = "Nonpar. LAA 2",
+  "bluefish_split_LAA2_2_reclength_2" = "Nonpar. LAA 2_2",
+  "bluefish_combined_agestructured" = "Age structured",
+  "bluefish_combined_VBgrowth1_reclength_2" = "VB growth 1",
+  "bluefish_combined_VBgrowth2_reclength_2" = "VB growth 2",
+  "bluefish_combined_Richards1_reclength_2" = "Richards 1",
+  "bluefish_combined_Richards2_reclength_2" = "Richards 2", 
+  "bluefish_combined_LAA1_reclength_2" = "Nonpar. LAA 1",
+  "bluefish_combined_LAA1_2_reclength_2" = "Nonpar. LAA 1_2",
+  "bluefish_combined_LAA2_reclength_2" = "Nonpar. LAA 2",
+  "bluefish_combined_LAA2_2_reclength_2" = "Nonpar. LAA 2_2"
+)
 #  boxplot relative error ssb
 
 ggplot(bluefish_models_SSB, aes(x = model, y = mean_bias, fill = model)) +
@@ -1114,6 +1224,28 @@ custom_x_labels <- c(
   "scup_combined_LAA2_2" = "Nonpar. LAA 2_2"
 )
 
+custom_x_labels <- c(
+  "bluefish_combined_agestructured" = "Age structured",
+  "bluefish_combined_VBgrowth1_reclength_2" = "VB growth 1",
+  "bluefish_combined_VBgrowth2_reclength_2" = "VB growth 2",
+  "bluefish_combined_Richards1_reclength_2" = "Richards 1",
+  "bluefish_combined_Richards2_reclength_2" = "Richards 2", 
+  "bluefish_combined_LAA1_reclength_2" = "Nonpar. LAA 1",
+  "bluefish_combined_LAA1_2_reclength_2" = "Nonpar. LAA 1_2",
+  "bluefish_combined_LAA2_reclength_2" = "Nonpar. LAA 2",
+  "bluefish_combined_LAA2_2_reclength_2" = "Nonpar. LAA 2_2",
+  "scup_combined_agestructured" = "Age structured",
+  "scup_combined_VBgrowth1" = "VB growth 1",
+  "scup_combined_VBgrowth2" = "VB growth 2",
+  "scup_combined_Richards1" = "Richards 1",
+  "scup_combined_Richards2" = "Richards 2", 
+  "scup_combined_LAA1" = "Nonpar. LAA 1",
+  "scup_combined_LAA1_2" = "Nonpar. LAA 1_2",
+  "scup_combined_LAA2" = "Nonpar. LAA 2",
+  "scup_combined_LAA2_2" = "Nonpar. LAA 2_2"
+)
+
+
 # boxplot relative error SSB
 
 ggplot(combined_models_SSB, aes(x = model, y = mean_bias, fill = model)) +
@@ -1241,6 +1373,27 @@ custom_x_labels <- c(
   "bluefish_split_LAA1_2_reclength" = "Nonpar. LAA 1_2",
   "bluefish_split_LAA2_reclength" = "Nonpar. LAA 2",
   "bluefish_split_LAA2_2_reclength" = "Nonpar. LAA 2_2",
+  "scup_split_agestructured" = "Age structured",
+  "scup_split_VBgrowth1" = "VB growth 1",
+  "scup_split_VBgrowth2" = "VB growth 2",
+  "scup_split_Richards1" = "Richards 1",
+  "scup_split_Richards2" = "Richards 2", 
+  "scup_split_LAA1" = "Nonpar. LAA 1",
+  "scup_split_LAA1_2" = "Nonpar. LAA 1_2",
+  "scup_split_LAA2" = "Nonpar. LAA 2",
+  "scup_split_LAA2_2" = "Nonpar. LAA 2_2"
+)
+
+custom_x_labels <- c(
+  "bluefish_split_agestructured" = "Age structured",
+  "bluefish_split_VBgrowth1_reclength_2" = "VB growth 1",
+  "bluefish_split_VBgrowth2_reclength_2" = "VB growth 2",
+  "bluefish_split_Richards1_reclength_2" = "Richards 1",
+  "bluefish_split_Richards2_reclength_2" = "Richards 2", 
+  "bluefish_split_LAA1_reclength_2" = "Nonpar. LAA 1",
+  "bluefish_split_LAA1_2_reclength_2" = "Nonpar. LAA 1_2",
+  "bluefish_split_LAA2_reclength_2" = "Nonpar. LAA 2",
+  "bluefish_split_LAA2_2_reclength_2" = "Nonpar. LAA 2_2",
   "scup_split_agestructured" = "Age structured",
   "scup_split_VBgrowth1" = "VB growth 1",
   "scup_split_VBgrowth2" = "VB growth 2",
@@ -1538,6 +1691,122 @@ ggplot(timevarying_models_Recruitment, aes(x = model, y = mean_bias, fill = mode
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) + 
   labs(
     title = "Relative Rec Error Across Years:  Time varying growth pars",
+    x = "Model Name",
+    y = "Relative Residuals"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "none" 
+  )
+
+## marginal age-length compositions vs. CAAL
+
+scup_models <- readRDS("~/Desktop/WHAMdiscards/Sims/Trial7/scup_results_df_CAAL.rds")
+
+scup_models_SSB <- scup_models %>% filter(metric == "SSB")
+scup_models_F <- scup_models %>% filter(metric == "F")
+scup_models_Rec <- scup_models %>% filter(metric == "Recruitment") 
+
+scup_models_names <- c(unique(scup_models$model[grep("scup", scup_models$model, ignore.case = TRUE)]))
+
+combined_models <- unique(scup_models_names[grep("combined", scup_models_names, ignore.case = TRUE)]) 
+split_models   <- unique(scup_models_names[grep("split", scup_models_names, ignore.case = TRUE)])
+
+sep_xintercept <- length(combined_models) + 0.5
+
+model_colors <- c(
+  setNames(rep("white", length(combined_models)), combined_models),
+  setNames(rep("gray", length(split_models)), split_models)
+)
+
+custom_x_labels <- c(
+  "scup_split_agestructured" = "Age structured",
+  "scup_split_VBgrowth1" = "VB growth 1",
+  "scup_split_VBgrowth2" = "VB growth 2",
+  "scup_split_Richards1" = "Richards 1",
+  "scup_split_Richards2" = "Richards 2", 
+  "scup_split_VBgrowth1_CAAL" = "VB growth 1 CAAL",
+  "scup_split_VBgrowth2_CAAL" = "VB growth 2 CAAL",
+  "scup_split_Richards1_CAAL" = "Richards 1 CAAL",
+  "scup_split_Richards2_CAAL" = "Richards 2 CAAL", 
+
+  "scup_combined_agestructured" = "Age structured",
+  "scup_combined_VBgrowth1" = "VB growth 1",
+  "scup_combined_VBgrowth2" = "VB growth 2",
+  "scup_combined_Richards1" = "Richards 1",
+  "scup_combined_Richards2" = "Richards 2", 
+  "scup_combined_VBgrowth1_CAAL" = "VB growth 1 CAAL",
+  "scup_combined_VBgrowth2_CAAL" = "VB growth 2 CAAL",
+  "scup_combined_Richards1_CAAL" = "Richards 1 CAAL",
+  "scup_combined_Richards2_CAAL" = "Richards 2 CAAL"
+
+)
+
+# boxplot relative error SSB
+
+ggplot(scup_models_SSB, aes(x = model, y = mean_bias, fill = model)) +
+  geom_boxplot(alpha = 0.7, outlier.size = 1.5) +
+  scale_fill_manual(values = model_colors) +
+  scale_x_discrete(labels = custom_x_labels) +
+  geom_vline(xintercept = sep_xintercept, linetype = "dashed", color = "gray30", linewidth = 0.8) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray30", linewidth = 0.8) + 
+  annotate("text", x = length(combined_models) / 2 + 0.5, y = max(scup_models_SSB$mean_bias, na.rm = TRUE), 
+           label = "Combined Models", fontface = "bold", vjust = -0.5) +
+  annotate("text", x = length(combined_models) + (length(split_models) / 2) + 0.5, y = max(scup_models_SSB$mean_bias, na.rm = TRUE), 
+           label = "Split Models", fontface = "bold", vjust = -0.5) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) + 
+  labs(
+    title = "Relative SSB Error Across Years: Scup",
+    x = "Model Name",
+    y = "Relative Residuals"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "none" 
+  )
+
+# boxplot relative error F
+
+ggplot(scup_models_F, aes(x = model, y = mean_bias, fill = model)) +
+  geom_boxplot(alpha = 0.7, outlier.size = 1.5) +
+  scale_fill_manual(values = model_colors) +
+  scale_x_discrete(labels = custom_x_labels) +
+  geom_vline(xintercept = sep_xintercept, linetype = "dashed", color = "gray30", linewidth = 0.8) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray30", linewidth = 0.8) + 
+  annotate("text", x = length(combined_models) / 2 + 0.5, y = max(scup_models_F$mean_bias, na.rm = TRUE), 
+           label = "Combined Models", fontface = "bold", vjust = -0.5) +
+  annotate("text", x = length(combined_models) + (length(split_models) / 2) + 0.5, y = max(scup_models_F$mean_bias, na.rm = TRUE), 
+           label = "Split Models", fontface = "bold", vjust = -0.5) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) + 
+  #ylim(-0.2,1)+
+  labs(
+    title = "Relative F Error Across Years: Scup",
+    x = "Model Name",
+    y = "Relative Residuals"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "none" 
+  )
+
+#  boxplot relative error recruitment 
+
+ggplot(scup_models_Rec, aes(x = model, y = mean_bias, fill = model)) +
+  geom_boxplot(alpha = 0.7, outlier.size = 1.5) +
+  scale_fill_manual(values = model_colors) +
+  scale_x_discrete(labels = custom_x_labels) +
+  geom_vline(xintercept = sep_xintercept, linetype = "dashed", color = "gray30", linewidth = 0.8) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray30", linewidth = 0.8) + 
+  annotate("text", x = length(combined_models) / 2 + 0.5, y = max(scup_models_Rec$mean_bias, na.rm = TRUE), 
+           label = "Combined Models", fontface = "bold", vjust = -0.5) +
+  annotate("text", x = length(combined_models) + (length(split_models) / 2) + 0.5, y = max(scup_models_Rec$mean_bias, na.rm = TRUE), 
+           label = "Split Models", fontface = "bold", vjust = -0.5) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) + 
+  labs(
+    title = "Relative Recruitment Error Across Years: Scup",
     x = "Model Name",
     y = "Relative Residuals"
   ) +
